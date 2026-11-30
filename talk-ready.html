@@ -327,6 +327,44 @@ html.live-reference main.wrap>section{margin-top:10px!important}
 html.live-reference main.wrap>section[aria-live="polite"]{margin-top:0!important}
 html.live-reference .foot{display:none!important}
 
+
+/* v2.4.0 — Dedicated readable Talk Ready live guide */
+#liveFocus{display:none}
+html.live-reference body{padding:10px 12px 24px!important;background:#F2F5FA!important}
+html.live-reference main.wrap>section[aria-live="polite"]{padding:16px!important;margin:0 auto 16px!important;max-width:900px!important;max-height:calc(100dvh - 20px);overflow-y:auto;overscroll-behavior:contain}
+html.live-reference #liveFocus{display:block;margin:0 0 16px;padding:16px;border:1px solid rgba(255,255,255,.92);border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(239,244,255,.92));box-shadow:0 12px 34px rgba(38,57,94,.10)}
+html.live-reference .live-focus-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+html.live-reference .live-focus-label{font-size:.72rem;font-weight:800;letter-spacing:.12em;color:#526b9c}
+html.live-reference .live-focus-count{font-size:.75rem;color:#64748b;font-weight:700}
+html.live-reference .live-focus-en{font-family:"Lexend",system-ui,sans-serif;font-size:clamp(1.35rem,4vw,2rem);font-weight:700;line-height:1.45;letter-spacing:-.02em;color:#1c3156;overflow-wrap:anywhere;margin:2px 0 8px}
+html.live-reference .live-focus-ja{font-size:1rem;line-height:1.65;color:#52627c;margin:0 0 12px}
+html.live-reference .live-focus-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+html.live-reference .live-focus-actions button{font:inherit;font-size:.82rem;font-weight:700;min-height:40px;padding:7px 13px;border:1px solid #d8e1f0;border-radius:12px;background:#fff;color:#385486;cursor:pointer}
+html.live-reference .live-focus-actions .live-speak{background:#345b9e;border-color:#345b9e;color:white}
+html.live-reference .live-focus-actions button:disabled{opacity:.4}
+html.live-reference .live-list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:12px 2px 8px}
+html.live-reference .live-list-head strong{font-size:.9rem;color:#344d7c}
+html.live-reference .live-list-head span{font-size:.72rem;color:#687891}
+html.live-reference .hint{font-size:.78rem;line-height:1.55;margin:0 2px 12px}
+html.live-reference .sub{font-size:.86rem;margin:12px 2px 8px}
+html.live-reference ol.phrases{display:grid;gap:7px;max-height:30dvh;overflow-y:auto;padding:2px 4px 8px 2px;overscroll-behavior:contain}
+html.live-reference .phrase{position:relative;grid-template-columns:minmax(0,1fr) 42px;gap:3px 8px;padding:11px 10px;border:1px solid #dce5f2;border-radius:13px;background:rgba(255,255,255,.88);cursor:pointer}
+html.live-reference .phrase.live-selected{border:2px solid #6c8ed0;background:#edf3ff;box-shadow:0 4px 14px rgba(69,104,170,.12)}
+html.live-reference .phrase .en{font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+html.live-reference .phrase .ja{font-size:.83rem;line-height:1.45}
+html.live-reference .phrase .say{grid-row:1/3;grid-column:2;width:40px;height:40px;align-self:center}
+html.live-reference #resultTitle{font-size:.85rem;color:#52627c}
+html.live-reference #jaToggle{display:none}
+html.live-reference .ask-h{margin-top:14px}
+@media(max-width:520px){
+ html.live-reference body{padding:7px 7px 14px!important}
+ html.live-reference main.wrap>section[aria-live="polite"]{padding:11px!important;border-radius:17px;max-height:calc(100dvh - 14px)}
+ html.live-reference #liveFocus{padding:13px;border-radius:16px}
+ html.live-reference .live-focus-en{font-size:clamp(1.25rem,5.2vw,1.7rem)}
+ html.live-reference ol.phrases{max-height:27dvh}
+ html.live-reference .phrase{padding:9px 8px}
+}
+
 /* v2.3.1 — Keep phrases visible with a compact live recorder dock */
 body.tr-recording{padding-bottom:250px}
 #trRecorder.is-docked{
@@ -375,6 +413,7 @@ body.tr-recording{padding-bottom:250px}
   </section>
 
   <section aria-live="polite">
+    <div id="liveFocus" aria-label="選択中のフレーズ"></div>
     <div class="bar">
       <h2 id="resultTitle" style="margin:0"></h2>
       <button class="toggle" id="jaToggle" type="button">日本語訳を隠す</button>
@@ -734,6 +773,19 @@ function renderControls(){
   const L=LEVELS.find(l=>l.id===level);
   $("levelNote").innerHTML=`<b>${L.id} ${L.ja}</b>:${L.desc}`;
 }
+let liveSelectedIndex=0;
+let liveFontScale=1;
+function renderLiveFocus(list){
+  if(!liveMode)return;
+  const p=list[Math.max(0,Math.min(liveSelectedIndex,list.length-1))];
+  const focus=$("liveFocus");
+  if(!p||!focus)return;
+  focus.innerHTML=`<div class="live-focus-top"><span class="live-focus-label">SELECTED PHRASE</span><span class="live-focus-count">${liveSelectedIndex+1} / ${list.length}</span></div>
+    <div class="live-focus-en" style="font-size:calc(clamp(1.35rem,4vw,2rem) * ${liveFontScale})">${markup(p.en)}</div>
+    <p class="live-focus-ja">${esc(plain(p.ja))}</p>
+    <div class="live-focus-actions"><button class="live-speak" type="button" data-live-speak="${liveSelectedIndex}">▶ 英文を読み上げ</button><button type="button" data-live-size="down" aria-label="英文を小さく">A−</button><button type="button" data-live-size="up" aria-label="英文を大きく">A＋</button></div>`;
+  document.querySelectorAll("html.live-reference .phrase").forEach((el,i)=>el.classList.toggle("live-selected",i===liveSelectedIndex));
+}
 function renderPhrases(){
   const t=THEMES.find(x=>x.id===theme);
   $("resultTitle").textContent=`${t.ja} × ${level}`;
@@ -748,6 +800,9 @@ function renderPhrases(){
   document.body.classList.toggle("hide-ja",hideJa);
   $("jaToggle").textContent=hideJa?"日本語訳を表示":"日本語訳を隠す";
   $("exportNote").textContent=hideJa?"表示中のフレーズを画像(PNG)にします(日本語訳なし)。":"表示中のフレーズを画像(PNG)にします。";
+  const all=[...s,...a];
+  liveSelectedIndex=Math.min(liveSelectedIndex,all.length-1);
+  renderLiveFocus(all);
 }
 function render(){renderControls();renderPhrases()}
 
@@ -941,6 +996,12 @@ async function exportImage(){
 })();
 
 document.addEventListener("click",e=>{
+  const liveSpeak=e.target.closest("[data-live-speak]");
+  if(liveSpeak){const i=+liveSpeak.dataset.liveSpeak;const btn=document.querySelector('.say[data-i="'+i+'"]');if(btn)speak(i,btn);return}
+  const liveSize=e.target.closest("[data-live-size]");
+  if(liveSize&&liveMode){liveFontScale=Math.max(.8,Math.min(1.6,liveFontScale+(liveSize.dataset.liveSize==="up"?.15:-.15)));renderLiveFocus(cur());return}
+  const livePhrase=e.target.closest("html.live-reference .phrase");
+  if(livePhrase){const all=[...document.querySelectorAll("html.live-reference .phrase")];liveSelectedIndex=all.indexOf(livePhrase);renderLiveFocus(cur());return}
   const c=e.target.closest(".chip");
   if(c){theme=c.dataset.t;store.set("tr-theme",theme);return render()}
   const s=e.target.closest(".stair");
