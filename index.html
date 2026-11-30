@@ -394,6 +394,7 @@ body:before{
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 
+/* v2.3.3 — Show only the Talk Ready theme matching the active conversation */
 /* v2.3.2 — Keep the existing Talk Ready page visible during scoring */
 .talk-ready-live-slot{display:block;margin:20px 0 8px;padding:16px;border:1px solid rgba(255,255,255,.82);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.3));box-shadow:0 18px 50px rgba(54,66,108,.08),inset 0 1px 0 #fff}
 .talk-ready-live-slot[hidden]{display:none}
@@ -690,23 +691,36 @@ body[data-ti-theme="disney25"] .grade-emblem{background:linear-gradient(145deg,#
 <footer class="footer">TALK INSIGHT · CONVERSATION INTELLIGENCE · v2.3.1</footer></main>
 <script>
 const $=id=>document.getElementById(id);let active=1,recognition=null,manualMode=false,turns=[],timer=null,startAt=0,seconds=180,elapsed=0,interim='',replayTimer=null,replayIndex=0;
+const talkReadyThemeIds={
+ '自己紹介':'intro','趣味':'hobby','学校生活':'school','週末の予定':'weekend','旅行':'travel',
+ '食べ物':'food','音楽':'music','映画・ドラマ':'movies','スポーツ':'sports','家族':'family',
+ '友達':'friends','将来の夢':'future','買い物':'shopping','天気・季節':'weather','健康':'health',
+ '地元・住んでいる町':'hometown','動物・ペット':'animals','テクノロジー・スマホ':'tech','環境問題':'environment','日本の文化':'culture'
+};
 function showTalkReadyDuringScoring(){
  const panel=$('talkReadyPanel'),slot=$('talkReadyLiveSlot');
  if(!panel||!slot)return;
+ const topic=$('theme').value;
+ const themeId=talkReadyThemeIds[topic];
+ if(!themeId){slot.hidden=true;return}
  slot.hidden=false;
  slot.appendChild(panel);
  panel.classList.add('talk-ready-live');
  panel.style.setProperty('display','block','important');
  const frame=panel.querySelector('.talk-ready-frame');
- if(frame){frame.style.display='block';frame.style.width='100%';frame.style.height=window.matchMedia('(max-width:720px)').matches?'560px':'520px';}
-
+ if(frame){
+  frame.style.display='block';frame.style.width='100%';
+  frame.style.height=window.matchMedia('(max-width:720px)').matches?'560px':'520px';
+  frame.src='talk-ready.html?v=2.3.0&live=1&liveTheme='+encodeURIComponent(themeId);
+ }
 }
 function restoreTalkReadyAfterScoring(){
  const panel=$('talkReadyPanel'),setup=$('setup'),slot=$('talkReadyLiveSlot');
  if(!panel||!setup)return;
  panel.classList.remove('talk-ready-live');
- panel.style.removeProperty('display');
- panel.style.display='none';
+ panel.style.removeProperty('display');panel.style.display='none';
+ const frame=panel.querySelector('.talk-ready-frame');
+ if(frame)frame.src='talk-ready.html?v=2.3.0';
  setup.parentNode.insertBefore(panel,setup);
  if(slot)slot.hidden=true;
 }
