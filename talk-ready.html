@@ -317,6 +317,16 @@ section h2{color:#14243A}
 @media(max-width:600px){.record-card{padding:20px 14px;border-radius:18px}.record-wave{gap:3px;height:76px}.record-wave i{width:3px}.record-action{min-height:48px;padding:0 18px}}
 
 
+/* Embedded live reference: retain phrase and CEFR views, hide unrelated controls */
+html.live-reference body{padding:10px 12px 18px!important;background:#F3F6FA!important}
+html.live-reference .wrap>h1,html.live-reference .wrap>.lead{display:none!important}
+html.live-reference main.wrap>section:first-of-type,
+html.live-reference #trRecorder,html.live-reference section.export{display:none!important}
+html.live-reference .wrap{padding:0!important}
+html.live-reference main.wrap>section{margin-top:10px!important}
+html.live-reference main.wrap>section[aria-live="polite"]{margin-top:0!important}
+html.live-reference .foot{display:none!important}
+
 /* v2.3.1 — Keep phrases visible with a compact live recorder dock */
 body.tr-recording{padding-bottom:250px}
 #trRecorder.is-docked{
@@ -698,7 +708,11 @@ C2:["What gets lost when a concept is translated into another language?|概念�
 };
 
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let theme=store.get("tr-theme")||"intro";
+const liveParams=new URLSearchParams(location.search);
+const liveMode=liveParams.get("live")==="1";
+const requestedLiveTheme=liveParams.get("liveTheme");
+let theme=(liveMode&&requestedLiveTheme&&THEMES.some(t=>t.id===requestedLiveTheme)?requestedLiveTheme:store.get("tr-theme"))||"intro";
+if(liveMode)document.documentElement.classList.add("live-reference");
 let level=store.get("tr-level")||"A2";
 if(!P[theme])theme="intro";
 if(!LEVELS.find(l=>l.id===level))level="A2";
