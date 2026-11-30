@@ -226,6 +226,68 @@ section{
 .phrase{background:rgba(255,255,255,.25)}
 .export{background:linear-gradient(120deg,rgba(255,222,112,.24),rgba(170,139,246,.22),rgba(113,211,166,.18),rgba(117,171,250,.22))}
 
+
+/* v2.2.1 — Restore the original navy / soft-blue / yellow palette */
+:root{
+ --bg:#F3F6FA;--surface:#FFFFFF;--ink:#14243A;--muted:#43546B;
+ --line:#C6D1DF;--accent:#174F86;--accent-ink:#FFFFFF;
+ --mark:#FFE36A;--mark-ink:#14243A;--step:#D5DFEB;
+ color-scheme:light;
+}
+:root[data-theme="dark"]{
+ --bg:#F3F6FA;--surface:#FFFFFF;--ink:#14243A;--muted:#43546B;
+ --line:#C6D1DF;--accent:#174F86;--accent-ink:#FFFFFF;
+ --mark:#FFE36A;--mark-ink:#14243A;--step:#D5DFEB;
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]){
+  --bg:#F3F6FA;--surface:#FFFFFF;--ink:#14243A;--muted:#43546B;
+  --line:#C6D1DF;--accent:#174F86;--accent-ink:#FFFFFF;
+  --mark:#FFE36A;--mark-ink:#14243A;--step:#D5DFEB;
+ }
+}
+body{
+ background:#F3F6FA!important;
+ background-image:none!important;
+ color:#14243A;
+}
+h1{
+ background:none!important;-webkit-text-fill-color:#174F86!important;
+ color:#174F86!important;
+}
+.lead{color:#43546B}
+section{
+ background:#FFFFFF!important;
+ border:1px solid #C6D1DF!important;
+ box-shadow:0 5px 18px rgba(25,45,75,.055)!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+section h2{color:#14243A}
+.chip,.stair,.toggle,.say{
+ background:#FFFFFF!important;color:#14243A!important;
+ border:1.5px solid #C6D1DF!important;box-shadow:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.chip[aria-pressed="true"],.stair[aria-pressed="true"]{
+ background:#174F86!important;border-color:#174F86!important;color:#FFFFFF!important;
+}
+.stair{background:#D5DFEB!important}
+.stair[aria-pressed="true"]{background:#174F86!important}
+.phrase{
+ background:#F3F6FA!important;border:1px solid #C6D1DF!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.en{color:#14243A}
+.ja,.level-note,.export-note,.foot{color:#43546B}
+.sub,.tag{color:#174F86}
+.say{color:#174F86!important}
+.say.playing{background:#174F86!important;color:#FFFFFF!important}
+.export{background:transparent!important;border:0!important;box-shadow:none!important}
+.export-btn{
+ background:#174F86!important;color:#FFFFFF!important;border:0!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+
 </style>
 </head>
 <body>
