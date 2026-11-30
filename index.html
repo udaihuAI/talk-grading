@@ -696,11 +696,16 @@ function showTalkReadyDuringScoring(){
  slot.hidden=false;
  slot.appendChild(panel);
  panel.classList.add('talk-ready-live');
+ panel.style.setProperty('display','block','important');
+ const frame=panel.querySelector('.talk-ready-frame');
+ if(frame){frame.style.display='block';frame.style.width='100%';frame.style.height=window.matchMedia('(max-width:720px)').matches?'560px':'520px';}
+
 }
 function restoreTalkReadyAfterScoring(){
  const panel=$('talkReadyPanel'),setup=$('setup'),slot=$('talkReadyLiveSlot');
  if(!panel||!setup)return;
  panel.classList.remove('talk-ready-live');
+ panel.style.removeProperty('display');
  panel.style.display='none';
  setup.parentNode.insertBefore(panel,setup);
  if(slot)slot.hidden=true;
