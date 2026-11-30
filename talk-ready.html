@@ -316,6 +316,36 @@ section h2{color:#14243A}
 .record-download{display:inline-block;margin-top:12px;color:#174F86;font-weight:700;text-decoration:none}
 @media(max-width:600px){.record-card{padding:20px 14px;border-radius:18px}.record-wave{gap:3px;height:76px}.record-wave i{width:3px}.record-action{min-height:48px;padding:0 18px}}
 
+
+/* v2.3.1 — Keep phrases visible with a compact live recorder dock */
+body.tr-recording{padding-bottom:250px}
+#trRecorder.is-docked{
+ position:fixed;z-index:50;left:50%;bottom:max(12px,env(safe-area-inset-bottom));
+ transform:translateX(-50%);width:min(760px,calc(100% - 24px));
+ margin:0;padding:12px 16px;border-radius:18px;
+ box-shadow:0 12px 38px rgba(20,36,58,.22);
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;
+ align-items:center;text-align:left;
+}
+#trRecorder.is-docked .record-head{grid-column:1/-1;margin:0;align-items:center}
+#trRecorder.is-docked .record-head h2{font-size:.92rem}
+#trRecorder.is-docked .record-kicker{font-size:.65rem}
+#trRecorder.is-docked .record-time{font-size:2rem;margin:0;grid-column:1;grid-row:2}
+#trRecorder.is-docked .record-wave{grid-column:1;grid-row:3;height:42px;margin:0;max-width:none;justify-content:flex-start}
+#trRecorder.is-docked .record-wave i{width:3px}
+#trRecorder.is-docked .record-actions{grid-column:2;grid-row:2/4;gap:7px;flex-direction:column}
+#trRecorder.is-docked .record-action{min-height:39px;min-width:112px;padding:0 13px;font-size:.82rem}
+#trRecorder.is-docked .record-note{display:none}
+#trRecorder.is-docked .record-playback{display:none!important}
+@media(max-width:520px){
+ body.tr-recording{padding-bottom:220px}
+ #trRecorder.is-docked{width:calc(100% - 16px);bottom:max(8px,env(safe-area-inset-bottom));padding:10px 12px;gap:3px 9px}
+ #trRecorder.is-docked .record-time{font-size:1.8rem}
+ #trRecorder.is-docked .record-wave{height:34px;gap:2px}
+ #trRecorder.is-docked .record-wave i{width:2px}
+ #trRecorder.is-docked .record-action{min-width:94px;min-height:36px;padding:0 9px;font-size:.76rem}
+}
+
 </style>
 </head>
 <body>
@@ -864,8 +894,10 @@ async function exportImage(){
  function stopClock(){if(tick){clearInterval(tick);tick=null}}
  function closeMic(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(audioContext){audioContext.close().catch(()=>{});audioContext=null}analyser=null;if(raf)cancelAnimationFrame(raf);raf=0;resetWave()}
  function setState(value){state.textContent=value;card.classList.toggle("is-recording",value==="録音中");card.classList.toggle("is-paused",value==="一時停止中")}
+ function setDock(active){card.classList.toggle("is-docked",active);document.body.classList.toggle("tr-recording",active)}
+
  start.addEventListener("click",async()=>{
-  if(recorder&&recorder.state==="paused"){recorder.resume();startedAt=Date.now();tick=setInterval(()=>paint(elapsed+Date.now()-startedAt),200);pause.textContent="一時停止";pause.disabled=false;stop.disabled=false;start.disabled=true;setState("録音中");note.textContent="録音を再開しました。";return}
+  if(recorder&&recorder.state==="paused"){recorder.resume();setDock(true);startedAt=Date.now();tick=setInterval(()=>paint(elapsed+Date.now()-startedAt),200);pause.textContent="一時停止";pause.disabled=false;stop.disabled=false;start.disabled=true;setState("録音中");note.textContent="録音を再開しました。";return}
   try{
    if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error("このブラウザは録音に対応していません。");
    stream=await navigator.mediaDevices.getUserMedia({audio:true});
@@ -874,20 +906,20 @@ async function exportImage(){
    playback.classList.remove("show");audio.removeAttribute("src");if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=null;
    recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
    recorder.onstop=()=>{
-    stopClock();paint(elapsed);closeMic();
+    stopClock();paint(elapsed);closeMic();setDock(false);
     const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});blobUrl=URL.createObjectURL(blob);
     audio.src=blobUrl;const ext=(blob.type.includes("mp4")?"m4a":"webm");download.href=blobUrl;download.download="TalkReady-recording."+ext;
     playback.classList.add("show");setState("録音完了");start.disabled=false;start.textContent="● もう一度録音";pause.disabled=true;stop.disabled=true;note.textContent="録音が完了しました。下のプレーヤーで確認・保存できます。";
    };
    recorder.start(250);startedAt=Date.now();tick=setInterval(()=>paint(elapsed+Date.now()-startedAt),200);
    if(window.AudioContext||window.webkitAudioContext){const AC=window.AudioContext||window.webkitAudioContext;audioContext=new AC();const source=audioContext.createMediaStreamSource(stream);analyser=audioContext.createAnalyser();analyser.fftSize=128;source.connect(analyser);animate()}
-   setState("録音中");start.disabled=true;pause.disabled=false;stop.disabled=false;pause.textContent="一時停止";start.textContent="● 録音中";note.textContent="声に合わせて波形が動きます。";
+   setState("録音中");setDock(true);start.disabled=true;pause.disabled=false;stop.disabled=false;pause.textContent="一時停止";start.textContent="● 録音中";note.textContent="声に合わせて波形が動きます。";
   }catch(err){closeMic();setState("待機中");note.textContent=err?.name==="NotAllowedError"?"マイクの使用が許可されませんでした。ブラウザの設定を確認してください。":(err?.message||"録音を開始できませんでした。")}
  });
  pause.addEventListener("click",()=>{
   if(!recorder)return;
-  if(recorder.state==="recording"){recorder.pause();elapsed+=Date.now()-startedAt;stopClock();paint(elapsed);setState("一時停止中");pause.textContent="再開";note.textContent="一時停止中です。再開ボタンで続けられます。"}
-  else if(recorder.state==="paused"){recorder.resume();startedAt=Date.now();tick=setInterval(()=>paint(elapsed+Date.now()-startedAt),200);setState("録音中");pause.textContent="一時停止";note.textContent="録音を再開しました。"}
+  if(recorder.state==="recording"){recorder.pause();elapsed+=Date.now()-startedAt;stopClock();paint(elapsed);setState("一時停止中");setDock(true);pause.textContent="再開";note.textContent="一時停止中です。再開ボタンで続けられます。"}
+  else if(recorder.state==="paused"){recorder.resume();setDock(true);startedAt=Date.now();tick=setInterval(()=>paint(elapsed+Date.now()-startedAt),200);setState("録音中");pause.textContent="一時停止";note.textContent="録音を再開しました。"}
  });
  stop.addEventListener("click",()=>{if(recorder&&(recorder.state==="recording"||recorder.state==="paused")){if(recorder.state==="recording"){elapsed+=Date.now()-startedAt;stopClock()}recorder.stop();start.disabled=true;pause.disabled=true;stop.disabled=true;note.textContent="録音データを準備しています…"}});
  window.addEventListener("pagehide",closeMic);
