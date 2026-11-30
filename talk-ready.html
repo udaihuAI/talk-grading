@@ -874,7 +874,7 @@ async function exportImage(){
    playback.classList.remove("show");audio.removeAttribute("src");if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=null;
    recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
    recorder.onstop=()=>{
-    stopClock();elapsed+=Date.now()-startedAt;paint(elapsed);closeMic();
+    stopClock();paint(elapsed);closeMic();
     const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});blobUrl=URL.createObjectURL(blob);
     audio.src=blobUrl;const ext=(blob.type.includes("mp4")?"m4a":"webm");download.href=blobUrl;download.download="TalkReady-recording."+ext;
     playback.classList.add("show");setState("録音完了");start.disabled=false;start.textContent="● もう一度録音";pause.disabled=true;stop.disabled=true;note.textContent="録音が完了しました。下のプレーヤーで確認・保存できます。";
