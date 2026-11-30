@@ -394,6 +394,14 @@ body:before{
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 
+/* v2.3.2 — Keep the existing Talk Ready page visible during scoring */
+.talk-ready-live-slot{display:block;margin:20px 0 8px;padding:16px;border:1px solid rgba(255,255,255,.82);border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.3));box-shadow:0 18px 50px rgba(54,66,108,.08),inset 0 1px 0 #fff}
+.talk-ready-live-slot[hidden]{display:none}
+.talk-ready-live-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;color:#354d91;font-size:10px;font-weight:800;letter-spacing:1.2px}
+.talk-ready-live-heading small{font-size:10px;font-weight:500;letter-spacing:0;color:#596780}
+#talkReadyPanel.talk-ready-live{display:block!important;width:100%;max-width:none;margin:0;padding:0!important;border:0;background:transparent;box-shadow:none;overflow:hidden!important}
+#talkReadyPanel.talk-ready-live .talk-ready-frame{display:block;width:100%;height:520px;border:0;border-radius:15px;background:#f7f9fb}
+@media(max-width:720px){.talk-ready-live-slot{padding:11px;border-radius:17px}.talk-ready-live-heading{align-items:flex-start;flex-direction:column;gap:4px}#talkReadyPanel.talk-ready-live .talk-ready-frame{height:560px}}
 /* v2.0.3 — true perimeter sweep: animate conic-gradient angle, not the panel */
 @property --liquid-frame-angle{
  syntax:"<angle>";
@@ -634,7 +642,7 @@ body[data-ti-theme="disney25"] .grade-emblem{background:linear-gradient(145deg,#
 <button class="primary" id="start">START CONVERSATION</button>
 <p class="hint">会話開始時にマイクの利用を確認します。話者1・話者2を切り替えてください。音声認識が使えない場合は、手動入力に自動で切り替わります。</p>
 </section>
-<section id="record" class="glass panel record"><div class="heading">03 / LIVE CONVERSATION</div><div id="activeTopic" style="margin:8px 0 14px;font-size:11px;font-weight:800;letter-spacing:.7px;color:#405b9c"></div><div class="record-ring"><div><div class="mic">REC</div><div id="timer" class="timer">00:00</div><div class="rec-label">RECORDING</div></div></div>
+<section id="record" class="glass panel record"><div class="heading">03 / LIVE CONVERSATION</div><div id="talkReadyLiveSlot" class="talk-ready-live-slot" hidden><div class="talk-ready-live-heading"><span>TALK READY / LIVE REFERENCE</span><small>採点中も英文・日本語訳を確認できます</small></div></div><div id="activeTopic" style="margin:8px 0 14px;font-size:11px;font-weight:800;letter-spacing:.7px;color:#405b9c"></div><div class="record-ring"><div><div class="mic">REC</div><div id="timer" class="timer">00:00</div><div class="rec-label">RECORDING</div></div></div>
 <div id="activeName" style="font-weight:800;font-size:13px">話者1の発言を記録中</div>
 <div class="speakerbar"><button id="speaker1" class="speaker active">話者 01</button><button id="speaker2" class="speaker">話者 02</button></div><section class="live-dashboard"><div class="live-head"><span>LIVE ANALYTICS</span><b id="liveStatus">ANALYZING</b></div><div class="live-stats"><div><strong id="liveTurns">0</strong><small>発言ターン</small></div><div><strong id="liveQuestions">0</strong><small>質問回数</small></div><div><strong id="liveBalance">--</strong><small>発言バランス</small></div><div><strong id="liveReactions">0</strong><small>反応表現</small></div></div><div class="live-bars"><div><span>話者 01</span><div class="bar-track"><i id="liveBar1"></i></div><b id="liveCount1">0</b></div><div><span>話者 02</span><div class="bar-track"><i id="liveBar2"></i></div><b id="liveCount2">0</b></div></div><div class="mission-live"><div><small>MISSION TRACKER</small><b id="missionLiveTitle">フリーミッション</b></div><span id="missionProgress">0 / 0</span></div><div class="bar-track mission-track"><i id="missionBar"></i></div><p id="missionTip">会話を始めると、達成状況がここに表示されます。</p></section>
 <p class="hint" id="captureHint">話す人が変わったら、上のボタンを押して話者を切り替えてね。</p><div id="manualEntry" class="manual-entry" style="display:none"><label for="manualText">発言を入力して記録</label><textarea id="manualText" rows="3" maxlength="500" placeholder="今の話者の発言を入力してください"></textarea><button id="addManualTurn" class="primary" type="button">この発言を記録</button></div>
@@ -682,6 +690,21 @@ body[data-ti-theme="disney25"] .grade-emblem{background:linear-gradient(145deg,#
 <footer class="footer">TALK INSIGHT · CONVERSATION INTELLIGENCE · v2.3.1</footer></main>
 <script>
 const $=id=>document.getElementById(id);let active=1,recognition=null,manualMode=false,turns=[],timer=null,startAt=0,seconds=180,elapsed=0,interim='',replayTimer=null,replayIndex=0;
+function showTalkReadyDuringScoring(){
+ const panel=$('talkReadyPanel'),slot=$('talkReadyLiveSlot');
+ if(!panel||!slot)return;
+ slot.hidden=false;
+ slot.appendChild(panel);
+ panel.classList.add('talk-ready-live');
+}
+function restoreTalkReadyAfterScoring(){
+ const panel=$('talkReadyPanel'),setup=$('setup'),slot=$('talkReadyLiveSlot');
+ if(!panel||!setup)return;
+ panel.classList.remove('talk-ready-live');
+ panel.style.display='none';
+ setup.parentNode.insertBefore(panel,setup);
+ if(slot)slot.hidden=true;
+}
 function setSpeaker(n){if(n===2&&$('playMode')?.value==='solo')return;active=n;$('speaker1').classList.toggle('active',n===1);$('speaker2').classList.toggle('active',n===2);$('activeName').textContent=(n===1?$('name1').value:$('name2').value)+' の発言を記録中'}
 $('speaker1').onclick=()=>setSpeaker(1);$('speaker2').onclick=()=>setSpeaker(2);
 function drawLog(){updateLiveAnalysis();if(!turns.length){$('transcript').innerHTML='<div class="empty">会話がここに文字起こしされます。</div>';return}$('transcript').innerHTML=turns.map(t=>'<div class="turn '+(t.speaker===2?'s2':'')+'"><b>'+escapeHtml(t.name)+'：</b>'+escapeHtml(t.text)+'</div>').join('')+(interim?'<div class="turn" style="opacity:.5">'+escapeHtml(interim)+'</div>':'');$('transcript').scrollTop=$('transcript').scrollHeight}
@@ -776,7 +799,7 @@ function beginSession(useVoice,SR){
  $("manualText").value="";
  elapsed=0;
  if($("playMode").value==="solo")setSpeaker(1);
- startAt=Date.now();$("setup").style.display="none";$("result").classList.remove("show");$("record").classList.add("show");
+ startAt=Date.now();$("setup").style.display="none";$("result").classList.remove("show");$("record").classList.add("show");showTalkReadyDuringScoring();
  if(useVoice){
   try{
    recognition=new SR();recognition.lang="ja-JP";recognition.continuous=true;recognition.interimResults=true;
@@ -795,7 +818,7 @@ function addManualTurn(){
  turns.push({speaker:active,name:active===1?$("name1").value:$("name2").value,text,time:Math.floor((Date.now()-startAt)/1000)});
  $("manualText").value="";drawLog();
 }
-function finish(){clearInterval(timer);stopRecognition();$('record').classList.remove('show');$('result').classList.add('show');$('total').innerHTML='…<small> / 100</small>';$('aiStatus').textContent='LOCAL ANALYZING';$('summary').textContent='アプリ内で会話の特徴を分析しています…';$('names').textContent=$('playMode').value==='solo'?$('name1').value:$('name1').value+' × '+$('name2').value;$('log').textContent=turns.map(t=>t.name+'：'+t.text).join('\n');if(!turns.length){$('aiStatus').textContent='NO TRANSCRIPT';$('summary').textContent='会話を文字起こしできませんでした。ChromeまたはEdgeでマイクを確認して、もう一度試してください。';$('total').innerHTML='--<small> / 100</small>';return}gradeWithAI()}
+function finish(){clearInterval(timer);stopRecognition();restoreTalkReadyAfterScoring();$('record').classList.remove('show');$('result').classList.add('show');$('total').innerHTML='…<small> / 100</small>';$('aiStatus').textContent='LOCAL ANALYZING';$('summary').textContent='アプリ内で会話の特徴を分析しています…';$('names').textContent=$('playMode').value==='solo'?$('name1').value:$('name1').value+' × '+$('name2').value;$('log').textContent=turns.map(t=>t.name+'：'+t.text).join('\n');if(!turns.length){$('aiStatus').textContent='NO TRANSCRIPT';$('summary').textContent='会話を文字起こしできませんでした。ChromeまたはEdgeでマイクを確認して、もう一度試してください。';$('total').innerHTML='--<small> / 100</small>';return}gradeWithAI()}
 function localAnalyze(){
  const clean=turns.map(t=>({...t,text:String(t.text||'').trim()})).filter(t=>t.text);
  const a=clean.filter(t=>t.speaker===1),b=clean.filter(t=>t.speaker===2);
@@ -947,7 +970,7 @@ function syncPlayMode(){const solo=$('playMode').value==='solo';$('name2Field').
 function syncTheme(){const custom=$('theme').value==='その他';$('customThemeField').style.display=custom?'block':'none';$('customTheme').required=custom}
 function syncDuration(){const custom=$('duration').value==='custom';$('customDurationField').style.display=custom?'block':'none';$('customDuration').required=custom}
 $('playMode').onchange=syncPlayMode;$('theme').onchange=syncTheme;$('duration').onchange=syncDuration;syncPlayMode();syncTheme();syncDuration();
-$('addManualTurn').onclick=addManualTurn;$('manualText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addManualTurn()}});$('mission').onchange=updateLiveAnalysis;$('missionLevel').onchange=updateLiveAnalysis;$('replayStart').onclick=replayStart;$('replayStop').onclick=replayStop;$('start').onclick=start;$('finish').onclick=finish;$('cancel').onclick=()=>{clearInterval(timer);stopRecognition();$('record').classList.remove('show');$('setup').style.display='block'};$('retry').onclick=()=>{$('result').classList.remove('show');$('setup').style.display='block'};
+$('addManualTurn').onclick=addManualTurn;$('manualText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addManualTurn()}});$('mission').onchange=updateLiveAnalysis;$('missionLevel').onchange=updateLiveAnalysis;$('replayStart').onclick=replayStart;$('replayStop').onclick=replayStop;$('start').onclick=start;$('finish').onclick=finish;$('cancel').onclick=()=>{clearInterval(timer);stopRecognition();restoreTalkReadyAfterScoring();$('record').classList.remove('show');$('setup').style.display='block'};$('retry').onclick=()=>{$('result').classList.remove('show');$('setup').style.display='block'};
 
 const tutorialSteps=[
  {visual:"01",title:"テーマを選ぼう",text:"話す人数やテーマ、会話時間を設定します。",example:"2人で話すなら「2人」を選択。テーマは20種類から選べます。"},
