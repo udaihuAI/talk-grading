@@ -813,7 +813,7 @@ function beginSession(useVoice,SR){
  const topic=$("theme").value==="その他"?$("customTheme").value.trim():$("theme").value;
  $("activeTopic").textContent="TOPIC / "+topic;
  $("manualEntry").style.display=manualMode?"block":"none";
- $("captureHint").textContent=manualMode?"このWebカードでは音声認識が使えないため、発言を入力して記録します。":"話す人が変わったら、上のボタンで話者を切り替えてください。";
+ $("captureHint").textContent=manualMode?"このWebカードでは音声認識が使えないため、発言を入力して記録します。":"英語で話してください。話す人が変わったら、上のボタンで話者を切り替えてください。";
  $("liveStatus").textContent=manualMode?"MANUAL INPUT":"VOICE INPUT";
  $("manualText").value="";
  elapsed=0;
@@ -821,7 +821,7 @@ function beginSession(useVoice,SR){
  startAt=Date.now();$("setup").style.display="none";$("result").classList.remove("show");$("record").classList.add("show");showTalkReadyDuringScoring();
  if(useVoice){
   try{
-   recognition=new SR();recognition.lang="ja-JP";recognition.continuous=true;recognition.interimResults=true;
+   recognition=new SR();recognition.lang="en-US";recognition.continuous=true;recognition.interimResults=true;
    recognition.onresult=e=>{interim="";for(let i=e.resultIndex;i<e.results.length;i++){const text=e.results[i][0].transcript;if(e.results[i].isFinal&&text.trim()){turns.push({speaker:active,name:active===1?$("name1").value:$("name2").value,text:text.trim(),time:Math.floor((Date.now()-startAt)/1000)})}else interim+=text}drawLog()};
    recognition.onerror=e=>{if(e.error!=="no-speech"){$("aiStatus").textContent="音声認識エラー："+e.error;$("captureHint").textContent="音声認識が停止しました。入力欄から発言を手動で記録できます。";$("manualEntry").style.display="block";manualMode=true;$("liveStatus").textContent="MANUAL INPUT"}};
    recognition.onend=()=>{if($("record").classList.contains("show")&&recognition&&!manualMode){try{recognition.start()}catch(e){$("manualEntry").style.display="block";manualMode=true;$("liveStatus").textContent="MANUAL INPUT"}}};
