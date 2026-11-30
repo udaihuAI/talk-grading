@@ -557,7 +557,65 @@ body[data-ti-theme="disney25"] .grade-emblem{background:linear-gradient(145deg,#
 body[data-ti-theme="classic"]{background:linear-gradient(115deg,#ffe66d 0%,#b68aff 34%,#70dda0 67%,#65b9ff 100%)}
 .diagnosis-list{display:grid;gap:8px;margin:14px 0}.diagnosis-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;border-radius:12px;background:rgba(255,255,255,.38)}.diagnosis-row b,.diagnosis-row small{display:block}.diagnosis-row small{font-size:10px;color:var(--muted);margin-top:3px}.diagnosis-row strong{font-size:10px;white-space:nowrap;color:var(--blue)}.diagnosis-focus{padding:12px;border-radius:12px;background:rgba(255,220,130,.25);line-height:1.8}
 @media print{body{background:#fff!important}.app>*:not(#result){display:none!important}#result{display:block!important;box-shadow:none!important;background:#fff!important;color:#111!important}#result .record-controls{display:none!important}}
-\n</style></head>
+\n
+/* v2.4.1 — Calm visual refinement */
+:root{
+  --ink:#263449;
+  --muted:#748196;
+  --blue:#627da8;
+  --cyan:#7faeb8;
+  --glass:rgba(250,252,255,.78);
+  --line:rgba(255,255,255,.9);
+  --shadow:0 10px 32px rgba(43,60,86,.08);
+}
+body,body[data-ti-theme="classic"]{
+  background:linear-gradient(135deg,#e9eef4 0%,#e7edf2 52%,#edf1f5 100%);
+  background-attachment:fixed;
+}
+body:before{opacity:.07;background-size:24px 24px}
+.hero h1{
+  background:linear-gradient(100deg,#536b91,#668d9a);
+  color:transparent;background-clip:text;
+}
+.eyebrow,.heading{color:#7185a3}
+.glass{
+  background:rgba(255,255,255,.78);
+  border-color:rgba(255,255,255,.92);
+  box-shadow:0 10px 32px rgba(43,60,86,.08),inset 0 1px 0 rgba(255,255,255,.9);
+  backdrop-filter:blur(18px) saturate(112%);
+  -webkit-backdrop-filter:blur(18px) saturate(112%);
+}
+.panel:before{opacity:.28;filter:blur(24px)}
+.tab{border-color:#dce3ec;background:rgba(255,255,255,.68);color:#68778d}
+.tab.active{color:#435f87;background:#fff;box-shadow:0 3px 10px rgba(43,60,86,.08)}
+.primary{
+  background:linear-gradient(105deg,#637fa8,#79a6b0);
+  border-color:rgba(255,255,255,.85);
+  box-shadow:0 5px 14px rgba(76,105,143,.16);
+}
+.primary:hover{filter:brightness(1.02);transform:translateY(-1px)}
+.logo{color:#5d769c;background:linear-gradient(145deg,#fff,#e8eef5);box-shadow:0 3px 12px rgba(75,98,132,.1)}
+.livepill{color:#557f79;background:#e7f1ed;border-color:#dce9e4;box-shadow:none}
+.topic{background:linear-gradient(145deg,#fff,#f1f4f8);border-color:#e4eaf1;box-shadow:inset 0 1px 0 #fff}
+.softbtn{border-color:#e1e7ef;background:#f8fafc;color:#5c718f}
+.field input,.field select{border-color:#e1e7ef;background:#fbfcfe;box-shadow:none}
+.field input:focus,.field select:focus{border-color:#9aadc8;box-shadow:0 0 0 3px rgba(105,133,171,.12)}
+.record-ring{background:radial-gradient(circle at 35% 25%,#fff,#e8edf4);box-shadow:0 0 0 7px rgba(255,255,255,.55),0 9px 24px rgba(73,96,130,.12)}
+.timer{color:#627da8}
+.progress-card,.progress-kpi,.history-item,.achievement{border-color:#e4eaf1;background:rgba(246,249,252,.82)}
+.progress-card h3,.progress-kpi b,.history-item b{color:#526b91}
+body[data-ti-theme="disney25"]{
+  background:linear-gradient(135deg,#e9edf4 0%,#e5eaf1 55%,#eee9df 100%);
+  --ink:#29364b;--muted:#748196;--blue:#7186a5;--cyan:#9aaeb9;
+  --glass:rgba(255,255,255,.82);--line:rgba(255,255,255,.92);
+  --shadow:0 10px 32px rgba(43,60,86,.09);
+}
+body[data-ti-theme="disney25"] .logo{color:#61799d;background:linear-gradient(145deg,#fff,#e8edf4);border-color:#fff}
+body[data-ti-theme="disney25"] .livepill{color:#617b76;background:#e7f1ed;border-color:#dce9e4}
+body[data-ti-theme="disney25"] .primary{background:linear-gradient(105deg,#687fa2,#91a8b1);color:#fff}
+body[data-ti-theme="disney25"] .grade-emblem{background:linear-gradient(145deg,#526d96,#9babb9);color:#fff}
+
+</style></head>
 <body><div id="maintenanceScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#07152b,#0b2d52);color:#e7f4ff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Noto Sans JP',sans-serif"><div style="max-width:560px"><div style="font:700 11px monospace;letter-spacing:4px;color:#64caff">TALK INSIGHT / SYSTEM MAINTENANCE</div><div style="font-size:42px;margin:22px">⚙</div><h1 style="font-size:26px">メンテナンス中</h1><p id="maintenanceText" style="line-height:2;color:#b8d4f2">ただいまメンテナンスを行っています。</p><p style="font:10px monospace;color:#7298c0">PLEASE TRY AGAIN LATER</p></div></div><main class="app">
 <header class="nav"><div class="nav-orbit orbit-one" aria-hidden="true"></div><div class="nav-orbit orbit-two" aria-hidden="true"></div><div class="brand"><div class="logo" id="adminLogo" role="button" tabindex="0" aria-label="TALK INSIGHT">TI</div><div><strong>TALK INSIGHT</strong><small>CONVERSATION INTELLIGENCE</small></div></div><div class="nav-actions"><button class="tutorial-help" id="openTutorial" type="button">使い方</button><button class="settings-toggle" id="openSettings" aria-label="設定を開く"><span class="settings-glyph" aria-hidden="true"></span></button><div class="livepill">SYSTEM READY</div></div></header>
 <section class="hero"><div class="eyebrow">LISTEN · CONNECT · COMMUNICATE</div><h1>Talk, Together.</h1><p>2人の会話を、5つの視点から分析。</p></section>
