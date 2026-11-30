@@ -1001,7 +1001,7 @@ document.addEventListener("click",e=>{
   const liveSize=e.target.closest("[data-live-size]");
   if(liveSize&&liveMode){liveFontScale=Math.max(.8,Math.min(1.6,liveFontScale+(liveSize.dataset.liveSize==="up"?.15:-.15)));renderLiveFocus(cur());return}
   const livePhrase=e.target.closest("html.live-reference .phrase");
-  if(livePhrase){const all=[...document.querySelectorAll("html.live-reference .phrase")];liveSelectedIndex=all.indexOf(livePhrase);renderLiveFocus(cur());return}
+  if(livePhrase&&!e.target.closest(".say")){const all=[...document.querySelectorAll("html.live-reference .phrase")];liveSelectedIndex=all.indexOf(livePhrase);renderLiveFocus(cur());return}
   const c=e.target.closest(".chip");
   if(c){theme=c.dataset.t;store.set("tr-theme",theme);return render()}
   const s=e.target.closest(".stair");
