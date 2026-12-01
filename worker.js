@@ -1,7 +1,7 @@
 // TALK INSIGHT Cloudflare Worker
 // Secrets: GEMINI_API_KEY, ADMIN_PASSWORD, ADMIN_TOKEN_SECRET
 // KV binding: TALK_INSIGHT_KV
-// Optional variable: GEMINI_MODEL (default: gemini-2.5-flash)
+// Optional variables: GEMINI_MODEL (default: gemini-3.5-flash-lite), GEMINI_FALLBACK_MODEL (default: gemini-3.1-flash-lite)
 // Never place API keys in index.html or commit them to GitHub.
 
 const SITE_ORIGIN = "https://udaihuai.github.io";
@@ -205,22 +205,54 @@ export default {
         "会話テーマ：" + String(body.theme || "フリートーク") +
         "。時間：" + Number(body.duration || 0) + "秒。" +
         "話者別コメントも具体的に。\\n" + schemaDescription;
-      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
-      const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" +
-        encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY);
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: instructions }] },
-          contents: [{ role: "user", parts: [{ text: "会話ログ：\\n" + transcript }] }],
-          generationConfig: { responseMimeType: "application/json", temperature: 0.3, maxOutputTokens: 1400 }
-        })
+      const primaryModel = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+      const fallbackModel = env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite";
+      const requestBody = JSON.stringify({
+        systemInstruction: { parts: [{ text: instructions }] },
+        contents: [{ role: "user", parts: [{ text: "会話ログ：\\n" + transcript }] }],
+        generationConfig: { responseMimeType: "application/json", temperature: 0.3, maxOutputTokens: 1400 }
       });
-      const data = await response.json();
-      if (!response.ok) {
-        const message = data.error?.message || "Gemini API error";
-        return json({ ok: false, error: message, quotaExceeded: response.status === 429 }, response.status === 429 ? 429 : 502);
+      const transientStatuses = new Set([404, 429, 500, 502, 503, 504]);
+      const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+      let response = null;
+      let data = null;
+      let activeModel = primaryModel;
+      let lastError = "Gemini API error";
+      // Retry temporary congestion, then switch to a lightweight backup model.
+      for (const model of [...new Set([primaryModel, fallbackModel])]) {
+        activeModel = model;
+        const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/" +
+          encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(env.GEMINI_API_KEY);
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            response = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: requestBody,
+              signal: AbortSignal.timeout(25000)
+            });
+            data = await response.json();
+            if (response.ok) break;
+            lastError = data.error?.message || "Gemini API error";
+            if (!transientStatuses.has(response.status)) break;
+          } catch (e) {
+            lastError = e.message || "Geminiへの接続に失敗しました";
+            response = null;
+          }
+          if (attempt < 2) await wait([800, 1800][attempt]);
+        }
+        if (response?.ok) break;
+        if (response && !transientStatuses.has(response.status)) break;
+      }
+      if (!response?.ok) {
+        const status = response?.status || 502;
+        return json({
+          ok: false,
+          error: lastError,
+          quotaExceeded: status === 429,
+          retryable: !response || transientStatuses.has(status),
+          attemptedModels: [...new Set([primaryModel, fallbackModel])]
+        }, status === 429 ? 429 : 502);
       }
       const output = data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("");
       if (!output) throw new Error("AI response text not found");
@@ -236,7 +268,7 @@ export default {
       if (typeof result.detailed_diagnosis !== "string") result.detailed_diagnosis = result.summary;
       // KV counters are approximate under simultaneous requests; keep the monthly cap conservative.
       await env.TALK_INSIGHT_KV.put(usageKey, String(used + 1), { expirationTtl: 60 * 60 * 24 * 40 });
-      return json({ ok: true, result, usage: { used: used + 1, limit } });
+      return json({ ok: true, result, model: activeModel, usage: { used: used + 1, limit } });
     } catch (e) {
       return json({ ok: false, error: e.message || "Request failed" }, 500);
     }
