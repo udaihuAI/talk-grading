@@ -1,7 +1,7 @@
 // TALK INSIGHT Cloudflare Worker
 // Secrets: GEMINI_API_KEY, ADMIN_PASSWORD, ADMIN_TOKEN_SECRET
 // KV binding: TALK_INSIGHT_KV
-// Optional variables: GEMINI_MODEL (default: gemini-3.5-flash-lite), GEMINI_FALLBACK_MODEL (default: gemini-3.1-flash-lite)
+// Optional variables: GEMINI_MODEL (default: gemini-3.1-flash-lite), GEMINI_FALLBACK_MODEL (default: gemini-3.5-flash)
 // Never place API keys in index.html or commit them to GitHub.
 
 const SITE_ORIGIN = "https://udaihuai.github.io";
@@ -94,7 +94,7 @@ export default {
         kvConfigured: !!env.TALK_INSIGHT_KV,
         geminiConfigured: !!env.GEMINI_API_KEY,
         adminConfigured: !!(env.ADMIN_PASSWORD && env.ADMIN_TOKEN_SECRET),
-        model: env.GEMINI_MODEL || "gemini-3.5-flash-lite", fallbackModel: env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite"
+        model: env.GEMINI_MODEL || "gemini-3.5-flash", fallbackModel: env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash"
       });
     }
 
@@ -205,8 +205,8 @@ export default {
         "会話テーマ：" + String(body.theme || "フリートーク") +
         "。時間：" + Number(body.duration || 0) + "秒。" +
         "話者別コメントも具体的に。\\n" + schemaDescription;
-      const primaryModel = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-      const fallbackModel = env.GEMINI_FALLBACK_MODEL || "gemini-3.1-flash-lite";
+      const primaryModel = env.GEMINI_MODEL || "gemini-3.1-flash-lite";
+      const fallbackModel = env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash";
       const requestBody = JSON.stringify({
         systemInstruction: { parts: [{ text: instructions }] },
         contents: [{ role: "user", parts: [{ text: "会話ログ：\\n" + transcript }] }],
