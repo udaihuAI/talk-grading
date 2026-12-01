@@ -94,7 +94,7 @@ export default {
         kvConfigured: !!env.TALK_INSIGHT_KV,
         geminiConfigured: !!env.GEMINI_API_KEY,
         adminConfigured: !!(env.ADMIN_PASSWORD && env.ADMIN_TOKEN_SECRET),
-        model: env.GEMINI_MODEL || "gemini-3.5-flash", fallbackModel: env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash"
+        model: env.GEMINI_MODEL || "gemini-3.1-flash-lite", fallbackModel: env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash"
       });
     }
 
