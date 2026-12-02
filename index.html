@@ -154,7 +154,7 @@ body:before{opacity:.12;background-size:22px 22px}
 .orbit-two{width:12px;height:12px;right:151px;top:29px;border-radius:4px}
 @media(max-width:720px){.hero h1{letter-spacing:-1.8px}.orbit-one{right:116px}.orbit-two{right:100px}}
 
-/* v1.5.0 — Live Analytics, Missions, Replay & Coaching */
+/* Live Analytics, Replay & Coaching */
 .live-dashboard{margin:20px 0 8px;padding:17px;border:1px solid rgba(255,255,255,.76);border-radius:18px;background:rgba(255,255,255,.32);backdrop-filter:blur(20px);text-align:left}
 .live-head{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.7px;color:#3d5797;font-weight:800}
 .live-head b{font-size:8px;color:#397e71;letter-spacing:1px}
@@ -166,12 +166,6 @@ body:before{opacity:.12;background-size:22px 22px}
 .bar-track{height:7px;background:rgba(70,90,140,.12);border-radius:20px;overflow:hidden}
 .bar-track i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#526fcb,#53aab7);transition:width .3s ease}
 .live-bars b{font-size:10px;text-align:right;color:#344f9b}
-.mission-live{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:17px;padding-top:13px;border-top:1px solid rgba(255,255,255,.55)}
-.mission-live small{display:block;font-size:8px;letter-spacing:1.5px;color:#6276a4;margin-bottom:4px}
-.mission-live b{font-size:11px;color:#344f9b}
-.mission-live>span{font-size:12px;font-weight:800;color:#344f9b;white-space:nowrap}
-.mission-track{margin-top:8px}
-#missionTip{font-size:10px;color:#536078;line-height:1.7;margin:9px 0 0}
 .replay-screen{padding:20px;border-radius:15px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.36);min-height:116px;display:flex;flex-direction:column;justify-content:center;gap:9px}
 .replay-screen span{font-size:8px;letter-spacing:1.7px;color:#6378ac;font-weight:800}
 .replay-screen b{font-size:14px;line-height:1.8;color:#263b78}
@@ -286,7 +280,7 @@ body:before{opacity:.16;background-image:radial-gradient(rgba(255,255,255,.95) 1
 .live-stats{gap:12px;margin:18px 0}.live-stats>div{padding:18px 12px;border-radius:17px;background:linear-gradient(145deg,#fff,rgba(246,247,253,.9));border:1px solid #edf0f7;box-shadow:0 5px 15px rgba(55,62,96,.04)}
 .live-stats strong{font-size:clamp(25px,3vw,34px);color:#303c62}.live-stats small{font-size:10px;color:#737d91}
 .live-bars>div{grid-template-columns:72px 1fr 32px;gap:12px;margin:12px 0;font-size:10px}.bar-track{height:10px;background:#eceef5}.bar-track i{background:linear-gradient(90deg,var(--accent-yellow),var(--accent-purple),var(--accent-green),var(--accent-blue))}.live-bars b{font-size:11px;color:#465173}
-.mission-live{padding-top:17px}.mission-live b,.mission-live>span{color:var(--accent-purple)}
+
 .transcript,.stat,.feedback,.config,.replay-screen{background:rgba(255,255,255,.76);border:1px solid #fff;box-shadow:0 8px 22px rgba(55,62,96,.04)}
 .stat{border-radius:17px;padding:18px 12px}.stat b{color:var(--accent-purple);font-size:26px}.feedback h3{color:var(--accent-blue)}.rank{color:var(--accent-green)}.score{font-size:clamp(60px,8vw,86px)}
 .settings-screen{max-width:980px}.settings-card{background:rgba(255,255,255,.76);border:1px solid #fff;border-radius:22px;box-shadow:0 9px 25px rgba(55,62,96,.045)}
@@ -635,7 +629,7 @@ body:before{opacity:.16;background-image:radial-gradient(rgba(255,255,255,.95) 1
 .tab.active{color:#125b9b}
 .field input:focus,.field select:focus{border-color:#64b6e8;box-shadow:0 0 0 4px rgba(40,139,205,.15)}
 .primary{background:linear-gradient(105deg,#1266ad 0%,#168fc4 55%,#56b6df 100%);box-shadow:0 12px 30px rgba(20,105,171,.25)}
-.timer,.score,.stat b,.live-stats strong,.live-bars b,.mission-live>span,.mission-live b{color:#1769ad}
+.timer,.score,.stat b,.live-stats strong,.live-bars b{color:#1769ad}
 .speaker.active{background:rgba(205,235,255,.78);border-color:rgba(45,135,194,.55);color:#145b99}
 .turn b{color:#1769ad}.rank{color:#397cae}
 .record-ring{background:radial-gradient(circle at 35% 25%,rgba(255,255,255,.96),rgba(187,226,250,.82))}
@@ -668,7 +662,7 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 }
 .tab.active{color:#075a9e;border-color:rgba(112,195,239,.65)}
 .primary{background:linear-gradient(105deg,#075da9 0%,#087fc7 48%,#36b8e9 100%);box-shadow:0 13px 32px rgba(8,105,177,.29),inset 0 1px 0 rgba(255,255,255,.38)}
-.timer,.score,.stat b,.live-stats strong,.live-bars b,.mission-live>span,.mission-live b{color:#0872bd}
+.timer,.score,.stat b,.live-stats strong,.live-bars b{color:#0872bd}
 .rank,.grade-kicker,.grade-title,.settings-card h3{color:#155f9d}
 .speaker.active{background:linear-gradient(135deg,rgba(208,239,255,.92),rgba(151,211,246,.58));border-color:rgba(27,128,194,.55);color:#075b9f}
 .record-ring{background:radial-gradient(circle at 32% 24%,#fff 0%,#d9f1ff 58%,#9ed6f5 100%);box-shadow:0 0 0 9px rgba(255,255,255,.45),0 18px 42px rgba(13,103,170,.2)}
@@ -723,7 +717,7 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 <div class="field" id="name2Field"><label>話者2の名前</label><input id="name2" maxlength="18" value="話者 2"></div>
 <div class="field"><label>会話テーマ（20テーマ）</label><select id="theme"><option value="自己紹介">自己紹介</option><option value="趣味">趣味</option><option value="学校生活">学校生活</option><option value="週末の予定">週末の予定</option><option value="旅行">旅行</option><option value="食べ物">食べ物</option><option value="音楽">音楽</option><option value="映画・ドラマ">映画・ドラマ</option><option value="スポーツ">スポーツ</option><option value="家族">家族</option><option value="友達">友達</option><option value="将来の夢">将来の夢</option><option value="買い物">買い物</option><option value="天気・季節">天気・季節</option><option value="健康">健康</option><option value="地元・住んでいる町">地元・住んでいる町</option><option value="動物・ペット">動物・ペット</option><option value="テクノロジー・スマホ">テクノロジー・スマホ</option><option value="環境問題">環境問題</option><option value="日本の文化">日本の文化</option><option value="その他">その他</option></select></div>
 <div class="field" id="customThemeField" style="display:none"><label>テーマを入力</label><input id="customTheme" maxlength="80" placeholder="話したい内容を入力してください"></div>
-<div class="field"><label>会話時間</label><select id="duration"><option value="60">1分</option><option value="180" selected>3分</option><option value="300">5分</option><option value="600">10分</option><option value="custom">カスタム</option></select></div><div class="field" id="customDurationField" style="display:none"><label for="customDuration">時間を分単位で入力（1〜180分）</label><input id="customDuration" type="number" min="1" max="180" step="1" value="15" inputmode="numeric" placeholder="例：7"></div><div class="field"><label>お題ミッション</label><select id="mission"><option value="free">フリーミッション</option><option value="question">質問マスター：質問を3回する</option><option value="listen">聞き上手：相手への反応を3回する</option><option value="deep">深掘り名人：理由や具体例を加える</option><option value="balance">バランス：交互に4回以上話す</option></select></div><div class="field"><label>ミッション難易度</label><select id="missionLevel"><option value="1">LEVEL 1 / BASIC</option><option value="2" selected>LEVEL 2 / STANDARD</option><option value="3">LEVEL 3 / ADVANCED</option></select></div></div>
+<div class="field"><label>会話時間</label><select id="duration"><option value="60">1分</option><option value="180" selected>3分</option><option value="300">5分</option><option value="600">10分</option><option value="custom">カスタム</option></select></div><div class="field" id="customDurationField" style="display:none"><label for="customDuration">時間を分単位で入力（1〜180分）</label><input id="customDuration" type="number" min="1" max="180" step="1" value="15" inputmode="numeric" placeholder="例：7"></div></div>
 <div><h2 class="heading">02 / LOCAL EVALUATION</h2><div class="topic"><small>ANALYSIS TARGET</small><h3>会話の特徴を多角的に分析</h3><p>自然さ・発言バランス・質問・返答・反応表現・話題の広がりを、会話ログから分析します。</p><div class="topic-foot"><span style="font-size:10px;color:#6b82b7">LOCAL ANALYSIS ENGINE</span></div></div>
 <p class="hint" style="margin-top:15px"><b>API不要のChatGPT採点に対応。</b> 会話終了後に採点指示をコピーしてChatGPTに貼り付け、結果を戻せます。詳細設定は右上の設定から。</p></div></div>
 <button class="primary" id="start">START CONVERSATION</button>
@@ -731,7 +725,7 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 </section>
 <section id="record" class="glass panel record"><div class="heading">03 / LIVE CONVERSATION</div><div id="talkReadyLiveSlot" class="talk-ready-live-slot" hidden><div class="talk-ready-live-heading"><span>TALK READY / LIVE REFERENCE</span><small>採点中も英文・日本語訳を確認できます</small></div></div><div id="activeTopic" style="margin:8px 0 14px;font-size:11px;font-weight:800;letter-spacing:.7px;color:#405b9c"></div><div class="record-ring"><div><div class="mic">REC</div><div id="timer" class="timer">00:00</div><div class="rec-label">RECORDING</div></div></div>
 <div id="activeName" style="font-weight:800;font-size:13px">話者1の発言を記録中</div>
-<div class="speakerbar"><button id="speaker1" class="speaker active">話者 01</button><button id="speaker2" class="speaker">話者 02</button></div><section class="live-dashboard"><div class="live-head"><span>LIVE ANALYTICS</span><b id="liveStatus">ANALYZING</b></div><div class="live-stats"><div><strong id="liveTurns">0</strong><small>発言ターン</small></div><div><strong id="liveQuestions">0</strong><small>質問回数</small></div><div><strong id="liveBalance">--</strong><small>発言バランス</small></div><div><strong id="liveReactions">0</strong><small>反応表現</small></div></div><div class="live-bars"><div><span>話者 01</span><div class="bar-track"><i id="liveBar1"></i></div><b id="liveCount1">0</b></div><div><span>話者 02</span><div class="bar-track"><i id="liveBar2"></i></div><b id="liveCount2">0</b></div></div><div class="mission-live"><div><small>MISSION TRACKER</small><b id="missionLiveTitle">フリーミッション</b></div><span id="missionProgress">0 / 0</span></div><div class="bar-track mission-track"><i id="missionBar"></i></div><p id="missionTip">会話を始めると、達成状況がここに表示されます。</p></section>
+<div class="speakerbar"><button id="speaker1" class="speaker active">話者 01</button><button id="speaker2" class="speaker">話者 02</button></div><section class="live-dashboard"><div class="live-head"><span>LIVE ANALYTICS</span><b id="liveStatus">ANALYZING</b></div><div class="live-stats"><div><strong id="liveTurns">0</strong><small>発言ターン</small></div><div><strong id="liveQuestions">0</strong><small>質問回数</small></div><div><strong id="liveBalance">--</strong><small>発言バランス</small></div><div><strong id="liveReactions">0</strong><small>反応表現</small></div></div><div class="live-bars"><div><span>話者 01</span><div class="bar-track"><i id="liveBar1"></i></div><b id="liveCount1">0</b></div><div><span>話者 02</span><div class="bar-track"><i id="liveBar2"></i></div><b id="liveCount2">0</b></div></div></section>
 <p class="hint" id="captureHint">話す人が変わったら、上のボタンを押して話者を切り替えてね。</p><div id="manualEntry" class="manual-entry" style="display:none"><label for="manualText">発言を入力して記録</label><textarea id="manualText" rows="3" maxlength="500" placeholder="今の話者の発言を入力してください"></textarea><button id="addManualTurn" class="primary" type="button">この発言を記録</button></div>
 <div id="transcript" class="transcript"><div class="empty">会話の記録がここに表示されます。</div></div>
 <div class="record-controls"><button id="finish" class="stop">会話を終了して採点</button><button id="cancel" class="softbtn">キャンセル</button></div></section>
@@ -744,10 +738,10 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 <div class="feedback"><h3>10 / HISTORY　最近の会話記録</h3><div id="scoreHistory" class="history-list"><p class="history-empty">採点結果がここに保存されます（この端末のブラウザ内）。</p></div></div>
 <div class="feedback"><h3>11 / ACHIEVEMENTS　実績・称号</h3><div id="achievementList" class="achievement-list"></div></div>
 <div class="feedback"><h3>01 / SUMMARY　総合講評</h3><p id="summary">分析結果を待っています。</p></div><div class="feedback"><h3>02 / STRENGTHS　良かったところ</h3><ul id="good"></ul></div><div class="feedback"><h3>03 / NEXT STEP　改善アドバイス</h3><ul id="advice"></ul></div><div class="feedback"><h3>04 / SPEAKER REVIEW　話者別コメント</h3><div id="speakers"></div></div><div class="feedback"><h3>05 / TRANSCRIPT　会話ログ</h3><div id="log" style="font-size:11px;line-height:1.9;white-space:pre-wrap;max-height:220px;overflow:auto"></div></div><div class="feedback"><h3>06 / CONVERSATION REPLAY　会話リプレイ</h3><p>録音音声ではなく、文字起こしを発言順・経過時間に沿って再生します。</p><div class="replay-screen" id="replayScreen"><span>REPLAY READY</span><b id="replayText">会話ログを時間順に振り返れます。</b><small id="replayMeta">00:00 / 00:00</small></div><div class="record-controls"><button class="softbtn" id="replayStart">リプレイ開始</button><button class="softbtn" id="replayStop">停止</button></div></div><div class="feedback"><h3>07 / AI COACH　会話コーチ</h3><p id="coachIntro">会話の分析結果から、次に試すと効果的な練習を提案します。</p><ul id="coachList"></ul></div><div class="feedback"><h3>08 / SKILL PROFILE　会話スキル診断</h3><p>5つの観点から、今回の会話スキルを診断します。</p><div id="skillProfile" class="skill-profile"></div></div><div class="feedback" id="detailDiagnosis"><h3>10 / DEEP DIAGNOSIS　会話の詳細診断</h3><div id="diagnosisBody"></div><div class="record-controls"><button class="softbtn" id="downloadReport" type="button">成績レポートを保存</button><button class="softbtn" id="printReport" type="button">レポートを印刷</button></div></div>
-<div class="feedback"><h3>09 / MISSION RESULT　ミッション結果</h3><p id="missionResult">ミッションの達成状況を表示します。</p></div>
+
 <div class="feedback" id="manualAI" style="display:none"><h3>CHATGPT HANDOFF / API不要の採点</h3><p>①採点指示をコピー → ②ChatGPTを開いて貼り付け → ③返ってきたJSONを下に貼り付けて反映。</p><div class="record-controls"><button class="softbtn" id="copyPrompt">採点指示をコピー</button><button class="softbtn" id="openChatGPT">ChatGPTを開く</button></div><textarea id="aiReply" rows="7" placeholder="ChatGPTの回答（JSON）をここに貼り付け" style="width:100%;margin-top:12px;padding:13px;border:1px solid rgba(255,255,255,.8);border-radius:13px;background:rgba(255,255,255,.48);font:12px monospace;color:var(--ink)"></textarea><button class="primary" id="applyAI" style="margin-top:10px">採点結果を反映</button><textarea id="promptText" aria-label="採点指示" readonly style="position:absolute;left:-9999px;top:-9999px"></textarea></div><button class="primary" id="retry" style="margin-top:18px">NEW CONVERSATION</button></section>
 <section id="settings" class="glass panel settings-screen" style="display:none"><div class="settings-head"><div><div class="heading">SYSTEM PREFERENCES</div><h2 style="margin:0 0 5px">設定</h2><p class="hint" style="margin:0">アプリの動作や情報を管理します。</p></div><button class="softbtn" id="closeSettings">← 戻る</button></div><div class="settings-card"><h3>評価方法</h3><p>通常はGemini AIが会話ログを読み取り、会話の長さや文字起こしの誤りにも配慮して評価します。AIに接続できない場合は、ブラウザ内のルールベース採点に自動で切り替わります。</p><div class="settings-line"><span>通常の採点</span><b>Gemini AI（Cloudflare Worker経由）</b></div><div class="settings-line"><span>AI利用不可の場合</span><b>ローカル自動分析</b></div><div class="settings-line"><span>AI採点時の送信内容</span><b>会話ログ・話者名・テーマ・時間</b></div><div class="settings-line"><span>AIモデル</span><b>Gemini 2.5 Flash（初期設定）</b></div><p style="margin-top:10px">AI採点では会話ログがCloudflare Workerを経由してGemini APIへ送信されます。ローカル採点に切り替わった場合は外部AIへ送信せず、発言回数・質問・反応表現・文章の特徴などを使った簡易的な参考評価になります。</p><h3 style="margin-top:18px">評価項目</h3><p>自然な表現／対話のバランス／質問する力／聞いて返す力／話題を広げる力の5項目を、それぞれ100点満点で評価します。総合点も100点満点です。</p><p>ランクは総合点・各項目とも同じ基準で表示します。</p><div class="settings-line"><span>S</span><b>95〜100点</b></div><div class="settings-line"><span>A+ / A / A−</span><b>90〜94 / 85〜89 / 80〜84点</b></div><div class="settings-line"><span>B+ / B / B−</span><b>75〜79 / 70〜74 / 65〜69点</b></div><div class="settings-line"><span>C+ / C / C−</span><b>60〜64 / 55〜59 / 50〜54点</b></div><div class="settings-line"><span>D+ / D / D−</span><b>45〜49 / 40〜44 / 35〜39点</b></div><div class="settings-line"><span>F</span><b>0〜34点</b></div></div><div class="settings-card"><h3>更新履歴</h3>
-<div class="release-list" aria-label="更新履歴"><div class="release"><time>2026.11.13 · v2.3.1</time><b>アプリ情報と評価方法を最新化</b><ul><li>Gemini AIによる通常採点とローカル採点への切替を明記</li><li>会話ログの送信先・送信内容を明記</li><li>5つの評価項目とランク基準を掲載</li></ul></div><div class="release"><time>2026.11.13 · v2.3.0</time><b>評価レポートをランク制に刷新</b><ul><li>S〜Fの細かなランク表示に対応</li><li>総合ランクと5項目のランクを表示</li><li>AI採点・通常採点の項目別スコアを100点満点に統一</li></ul></div><div class="release"><time>2026.11.12 · v2.2.0</time><b>開発者向け管理コンソールを追加</b><ul><li>ロゴ5回クリックで管理者メニューを起動</li><li>機能・採点・デザイン・データ管理の初期画面を追加</li><li>ローカル設定のバックアップと開発者診断に対応</li></ul></div>
+<div class="release-list" aria-label="更新履歴"><div class="release"><time>2026.12.02 · v2.3.2</time><b>ミッション機能を廃止</b><ul><li>ミッション設定・難易度を削除</li><li>会話中のミッション表示を削除</li><li>採点結果からミッション結果を削除</li></ul></div><div class="release"><time>2026.11.13 · v2.3.1</time><b>アプリ情報と評価方法を最新化</b><ul><li>Gemini AIによる通常採点とローカル採点への切替を明記</li><li>会話ログの送信先・送信内容を明記</li><li>5つの評価項目とランク基準を掲載</li></ul></div><div class="release"><time>2026.11.13 · v2.3.0</time><b>評価レポートをランク制に刷新</b><ul><li>S〜Fの細かなランク表示に対応</li><li>総合ランクと5項目のランクを表示</li><li>AI採点・通常採点の項目別スコアを100点満点に統一</li></ul></div><div class="release"><time>2026.11.12 · v2.2.0</time><b>開発者向け管理コンソールを追加</b><ul><li>ロゴ5回クリックで管理者メニューを起動</li><li>機能・採点・デザイン・データ管理の初期画面を追加</li><li>ローカル設定のバックアップと開発者診断に対応</li></ul></div>
 <div class="release"><time>2026.11.12 · v2.1.5</time><b>設定画面の横幅を拡大</b><ul><li>設定画面を広く表示</li><li>大画面でも余白を抑えて見やすく改善</li><li>スマートフォンでは画面幅に合わせて表示</li></ul></div><div class="release"><time>2026.11.12 · v2.1.4</time><b>設定画面のデザインを復元</b><ul><li>設定画面のレイアウトを整理</li><li>更新履歴をスクロール表示に変更</li><li>アプリ情報を見やすく改善</li></ul></div><div class="release"><time>2026.11.12 · v2.1.0</time><b>iOS風リキッドグラスを強化</b><ul><li>ガラス素材の透明度を向上</li><li>背景のぼかしと彩度を調整</li><li>内側の反射光を追加</li><li>各画面のデザインを統一</li></ul></div><div class="release"><time>2026.11.12 · v2.0.3</time><b>外枠を一周する光の動きを修正</b><ul><li>外枠の光の動きを修正</li><li>パネル自体は回転しない方式に変更</li><li>光が角丸の外周を一周するよう改善</li></ul></div><div class="release"><time>2026.11.12 · v2.0.2</time><b>外枠に回転するきらめきを追加</b><ul><li>外枠に光のアニメーションを追加</li><li>黄色・紫・緑・青・白の光を採用</li><li>光がゆっくり巡る演出に変更</li></ul></div><div class="release"><time>2026.11.12 · v2.0.1</time><b>iPad横画面とリキッドグラスを改善</b><ul><li>iPad横画面のレイアウトを改善</li><li>画面幅に合わせて表示を調整</li><li>背景や入力欄にガラス表現を追加</li></ul></div><div class="release"><time>2026.11.12 · v2.0.0</time><b>デザインを全面リニューアル</b><ul><li>デザインを全面リニューアル</li><li>4色をアクセントカラーに採用</li><li>リアルタイム分析を大型化</li><li>設定と英会話練習画面のデザインを統一</li></ul></div><div class="release"><time>2026.11.12 · v1.9.0</time><b>はじめてガイドを追加</b><ul><li>初回起動時のガイドを追加</li><li>使い方を4ステップで案内</li><li>ヘッダーから再確認できるよう改善</li></ul></div>
 <div class="release"><time>2026.11.12 · v1.8.1</time><b>音声認識の案内を改善</b><ul><li>マイク利用条件の案内を改善</li><li>手動入力での採点結果表示を追加</li></ul></div>
 <div class="release"><time>2026.11.12 · v1.8.0</time><b>iPad・ロイロWebカードに最適化</b><ul><li>iPad・ロイロWebカードに対応</li><li>タッチ操作と縦画面表示を改善</li><li>手動入力モードを追加</li></ul></div>
@@ -815,41 +809,6 @@ $('speaker1').onclick=()=>setSpeaker(1);$('speaker2').onclick=()=>setSpeaker(2);
 function drawLog(){updateLiveAnalysis();if(!turns.length){$('transcript').innerHTML='<div class="empty">会話がここに文字起こしされます。</div>';return}$('transcript').innerHTML=turns.map(t=>'<div class="turn '+(t.speaker===2?'s2':'')+'"><b>'+escapeHtml(t.name)+'：</b>'+escapeHtml(t.text)+'</div>').join('')+(interim?'<div class="turn" style="opacity:.5">'+escapeHtml(interim)+'</div>':'');$('transcript').scrollTop=$('transcript').scrollHeight}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-const missionData={
- free:{title:'フリーミッション',goal:0,unit:'',tip:'自由なテーマで自然な会話を楽しみましょう。'},
- question:{title:'質問マスター',goal:3,unit:'質問',tip:'相手の考えや経験を引き出す質問をしてみましょう。'},
- listen:{title:'聞き上手',goal:3,unit:'反応',tip:'相手の発言を受けて、内容に合った反応を返しましょう。'},
- deep:{title:'深掘り名人',goal:2,unit:'深掘り発言',tip:'「なぜなら」「例えば」などを使い、理由や具体例を加えましょう。'},
- balance:{title:'バランス',goal:8,unit:'発言ターン',tip:'2人が交互に話し、合計8ターン以上を目指しましょう。'}
-};
-function missionCount(){
- const id=$('mission')?.value||'free';const data=missionData[id]||missionData.free;
- if(id==='free')return 0;
- if(id==='question')return turns.filter(t=>/[？?]|(なぜ|どうして|どう思う|どんな|いつ|どこ|誰|何が)/.test(t.text)).length;
- if(id==='listen')return turns.filter((t,i)=>i>0&&['そうなんだ','なるほど','たしかに','わかる','それで','でも','だから','いいね','すごい','どういう','私も','僕も','そう思う'].some(w=>t.text.includes(w))).length;
- if(id==='deep')return turns.filter(t=>/(なぜなら|理由は|例えば|たとえば|具体的には|というのも)/.test(t.text)).length;
- return turns.length;
-}
-function updateLiveAnalysis(){
- if(!$('liveTurns'))return;
- const n1=turns.filter(t=>t.speaker===1).length,n2=turns.filter(t=>t.speaker===2).length,total=turns.length;
- const q=turns.filter(t=>/[？?]|(なぜ|どうして|どう思う|どんな|いつ|どこ|誰|何が)/.test(t.text)).length;
- const reacts=turns.filter((t,i)=>i>0&&['そうなんだ','なるほど','たしかに','わかる','それで','でも','だから','いいね','すごい','どういう','私も','僕も','そう思う'].some(w=>t.text.includes(w))).length;
- $('liveTurns').textContent=total;$('liveQuestions').textContent=q;$('liveReactions').textContent=reacts;
- $('liveCount1').textContent=n1;$('liveCount2').textContent=n2;
- $('liveBalance').textContent=$('playMode')?.value==='solo'?(total?'100%':'--'):(total?Math.round(Math.min(n1,n2)/Math.max(n1,n2,1)*100)+'%':'--');
- $('liveBar1').style.width=(total?n1/total*100:0)+'%';$('liveBar2').style.width=(total?n2/total*100:0)+'%';
- const id=$('mission')?.value||'free',m=missionData[id]||missionData.free,count=missionCount(),base=m.goal,level=Number($('missionLevel')?.value||2),goal=base?Math.max(1,base+(level===1?-1:level===3?2:0)):0;
- $('missionLiveTitle').textContent=m.title;$('missionProgress').textContent=goal?Math.min(count,goal)+' / '+goal:'自由練習';
- $('missionBar').style.width=goal?Math.min(100,count/goal*100)+'%':'0%';
- $('missionTip').textContent=goal?(count>=goal?'MISSION COMPLETE — 目標を達成しました。':m.tip):m.tip;
-}
-function missionSummary(){
- const id=$('mission')?.value||'free',m=missionData[id]||missionData.free,count=missionCount(),level=Number($('missionLevel')?.value||2);
- if(!m.goal)return 'フリーミッションを選択しました。自由な会話に挑戦できています。';
- const goal=m.goal+(level===1?-1:level===3?2:0),done=count>=Math.max(1,goal);
- return m.title+'：'+(done?'達成':'未達成')+'（'+count+' / '+Math.max(1,goal)+' '+m.unit+'）。'+(done?'目標をクリアしました。次は相手の発言をさらに深掘りしてみましょう。':'次回は「'+m.tip+'」を意識して再挑戦しましょう。');
-}
 function replayStart(){
  if(!turns.length)return;
  clearInterval(replayTimer);replayIndex=0;
@@ -1071,11 +1030,11 @@ $('copyPrompt').onclick=async()=>{const p=makePrompt();$('promptText').value=p;t
 $('openChatGPT').onclick=()=>window.open('https://chatgpt.com/','_blank','noopener');
 $('applyAI').onclick=()=>{try{let raw=$('aiReply').value.trim().replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,'');const data=JSON.parse(raw);renderAI(data);$('manualAI').style.display='none'}catch(e){alert('JSONを読み取れませんでした。ChatGPTに「指定したJSON形式だけで返して」と伝えて、回答をもう一度貼り付けてください。')}};
 
-function syncPlayMode(){const solo=$('playMode').value==='solo';$('name2Field').style.display=solo?'none':'block';$('speaker2').style.display=solo?'none':'';if(solo){$('mission').querySelector('option[value="balance"]').disabled=true;if($('mission').value==='balance')$('mission').value='free';setSpeaker(1)}else{$('mission').querySelector('option[value="balance"]').disabled=false}updateLiveAnalysis()}
+function syncPlayMode(){const solo=$('playMode').value==='solo';$('name2Field').style.display=solo?'none':'block';$('speaker2').style.display=solo?'none':'';if(solo)setSpeaker(1)}
 function syncTheme(){const custom=$('theme').value==='その他';$('customThemeField').style.display=custom?'block':'none';$('customTheme').required=custom}
 function syncDuration(){const custom=$('duration').value==='custom';$('customDurationField').style.display=custom?'block':'none';$('customDuration').required=custom}
 $('playMode').onchange=syncPlayMode;$('theme').onchange=syncTheme;$('duration').onchange=syncDuration;syncPlayMode();syncTheme();syncDuration();
-$('addManualTurn').onclick=addManualTurn;$('manualText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addManualTurn()}});$('mission').onchange=updateLiveAnalysis;$('missionLevel').onchange=updateLiveAnalysis;$('replayStart').onclick=replayStart;$('replayStop').onclick=replayStop;$('start').onclick=start;$('finish').onclick=finish;$('cancel').onclick=()=>{clearInterval(timer);stopRecognition();restoreTalkReadyAfterScoring();$('record').classList.remove('show');$('setup').style.display='block'};$('retry').onclick=()=>{$('result').classList.remove('show');$('setup').style.display='block'};
+$('addManualTurn').onclick=addManualTurn;$('manualText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addManualTurn()}});$('replayStart').onclick=replayStart;$('replayStop').onclick=replayStop;$('start').onclick=start;$('finish').onclick=finish;$('cancel').onclick=()=>{clearInterval(timer);stopRecognition();restoreTalkReadyAfterScoring();$('record').classList.remove('show');$('setup').style.display='block'};$('retry').onclick=()=>{$('result').classList.remove('show');$('setup').style.display='block'};
 
 const tutorialSteps=[
  {visual:"01",title:"テーマを選ぼう",text:"話す人数やテーマ、会話時間を設定します。",example:"2人で話すなら「2人」を選択。テーマは20種類から選べます。"},
@@ -1149,7 +1108,6 @@ $('adminLogo').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e
   const hide=(enabled,selector)=>{if(enabled===false)document.querySelectorAll(selector).forEach(el=>el.style.display='none')};
   hide(f['Talk Ready'],'#tabTalkReady, #talkReadyPanel');
   hide(f['会話分析'],'#tabAnalysis, #setup');
-  hide(f['ミッション機能'],'#mission');
   hide(f['スキル分析'],'#skillProfile');
   hide(f['手動文字入力'],'#manualEntry');
   if(f['採点・評価']===false){const start=document.getElementById('start');if(start){start.disabled=true;start.textContent='SCORING DISABLED';}}
