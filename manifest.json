@@ -1,0 +1,19 @@
+{
+  "name": "TALK INSIGHT",
+  "short_name": "TALK INSIGHT",
+  "description": "会話を記録・分析し、成長をサポートするツール",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef6ff",
+  "theme_color": "#064B91",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
