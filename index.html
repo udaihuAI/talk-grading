@@ -846,7 +846,7 @@ function buildSkillProfile(r){
 
 function stopRecognition(){if(recognition){try{recognition.stop()}catch(e){}recognition=null}}
 async function start(){
- if(!$("privacyConsent").checked){alert("AI送信に関する説明を確認してください。同意しない場合は設定からローカル分析を利用できます。");return}
+ window.tiLocalOnly=!$("privacyConsent").checked
  if($("theme").value==="その他"&&!$("customTheme").value.trim()){$("customTheme").focus();alert("その他のテーマを入力してください。");return}
  if($("duration").value==="custom"){const mins=Number($("customDuration").value);if(!Number.isInteger(mins)||mins<1||mins>180){$("customDuration").focus();alert("会話時間は1〜180分の整数で入力してください。");return}}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -934,6 +934,7 @@ const AI_PREF_KEY='talkInsightAIPreferencesV1';
 function readAIPrefs(){try{return JSON.parse(localStorage.getItem(AI_PREF_KEY)||'{}')}catch(e){return {}}}
 async function gradeWithAI(){
  $('manualAI').style.display='none';
+ if(window.tiLocalOnly){const local=localAnalyze();renderAI(local);$('aiStatus').textContent='LOCAL ANALYSIS（外部AI送信なし）';return}
  $('aiStatus').textContent='GEMINI AI ANALYZING';
  $('summary').textContent='Gemini AIが会話内容を分析しています…';
  const fallback=()=>{const result=localAnalyze();renderAI(result);$('aiStatus').textContent='LOCAL ANALYSIS（AI利用不可・通常採点）';};
