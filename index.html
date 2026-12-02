@@ -1117,31 +1117,36 @@ $('installPWA').onclick=()=>alert('Safari：共有ボタン →「ホーム画�
 let pwaPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwaPrompt=e;$('installPWA').textContent='アプリをインストール'});$('installPWA').addEventListener('click',async()=>{if(pwaPrompt){await pwaPrompt.prompt();pwaPrompt=null}});
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA cache unavailable',e)));
 
-/* Load shared admin settings before revealing the public app. */
+/* Load shared admin settings with a strict timeout; never leave the public app locked. */
 (async()=>{
- const screen=document.getElementById('maintenanceScreen'),app=document.querySelector('.app');
+ const screen=document.getElementById('maintenanceScreen'),app=document.querySelector('.app'),loader=document.getElementById('appLoader');
  app.style.visibility='hidden';
+ let maintenance=false;
  try{
-  const r=await fetch('https://talk-insight-api.kouei20130525.workers.dev/settings',{cache:'no-store'});
-  const d=await r.json(),shared=d.settings?.settings||d.settings||{};
+  const request=fetch('https://talk-insight-api.kouei20130525.workers.dev/settings',{cache:'no-store'});
+  const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error('Settings request timeout')),3500));
+  const response=await Promise.race([request,timeout]);
+  const d=await response.json(),shared=d.settings?.settings||d.settings||{};
   if(d.ok&&shared.maintenanceMode){
    document.getElementById('maintenanceText').textContent=shared.maintenanceMessage||'ただいまメンテナンスを行っています。';
-   screen.style.display='flex';app.style.display='none';const boot=document.getElementById('appLoader');if(boot)boot.classList.add('done');return;
+   screen.style.display='flex';app.style.display='none';maintenance=true;
+  }else{
+   const f=shared.features||{};window.tiAdminAIPreferences=shared.aiPreferences||{};
+   const preset=shared.design?.themePreset;
+   if(['classic','disney25'].includes(preset))document.body.dataset.tiTheme=preset;
+   const hide=(enabled,selector)=>{if(enabled===false)document.querySelectorAll(selector).forEach(el=>el.style.display='none')};
+   hide(f['Talk Ready'],'#tabTalkReady, #talkReadyPanel');
+   hide(f['会話分析'],'#tabAnalysis, #setup');
+   hide(f['スキル分析'],'#skillProfile');
+   hide(f['手動文字入力'],'#manualEntry');
+   if(shared.aiEnabled===false||f['AI採点']===false){
+    const hint=document.querySelector('#setup .hint');if(hint)hint.textContent='AI採点は停止中です。会話の記録とローカル参考分析は利用できます。';
+   }
   }
-  const f=shared.features||{};window.tiAdminAIPreferences=shared.aiPreferences||{};
-  const preset=shared.design?.themePreset;
-  if(['classic','disney25'].includes(preset))document.body.dataset.tiTheme=preset;
-  const hide=(enabled,selector)=>{if(enabled===false)document.querySelectorAll(selector).forEach(el=>el.style.display='none')};
-  hide(f['Talk Ready'],'#tabTalkReady, #talkReadyPanel');
-  hide(f['会話分析'],'#tabAnalysis, #setup');
-  hide(f['スキル分析'],'#skillProfile');
-  hide(f['手動文字入力'],'#manualEntry');
-  if(f['採点・評価']===false){const start=document.getElementById('start');if(start){start.disabled=true;start.textContent='SCORING DISABLED';}}
-  if(shared.aiEnabled===false||f['AI採点']===false){
-   const hint=document.querySelector('#setup .hint');if(hint)hint.textContent='AI採点は管理者によって停止されています。会話の記録とローカル参考分析は利用できます。';
-  }
- }catch(e){console.warn('Shared settings unavailable',e);}
- app.style.visibility='visible';
- const loader=document.getElementById('appLoader');if(loader){const elapsed=Date.now()-(window.tiBootStartedAt||Date.now());setTimeout(()=>loader.classList.add('done'),Math.max(1800-elapsed,0));}
+ }catch(e){console.warn('Shared settings unavailable; continuing with local defaults.',e);}
+ finally{
+  if(!maintenance){app.style.display='';app.style.visibility='visible';}
+  if(loader){const elapsed=Date.now()-(window.tiBootStartedAt||Date.now());setTimeout(()=>loader.classList.add('done'),Math.max(1800-elapsed,0));}
+ }
 })();
 </script></body></html>
