@@ -860,13 +860,24 @@ function buildSkillProfile(r){
 }
 
 function stopRecognition(){if(recognition){try{recognition.stop()}catch(e){}recognition=null}}
-function start(){
+async function start(){
  window.tiLocalOnly=!$("privacyConsent").checked;
  if($("theme").value==="その他"&&!$("customTheme").value.trim()){$("customTheme").focus();alert("その他のテーマを入力してください。");return}
  if($("duration").value==="custom"){const mins=Number($("customDuration").value);if(!Number.isInteger(mins)||mins<1||mins>180){$("customDuration").focus();alert("会話時間は1〜180分の整数で入力してください。");return}}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- // 先に会話画面へ遷移。マイク許可待ちで設定画面に取り残されないようにする
- beginSession(!!SR,SR);
+ let voiceReady=!!SR;
+ if(voiceReady){
+  try{
+   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error("マイクAPIを利用できません");
+   const test=await navigator.mediaDevices.getUserMedia({audio:true});
+   test.getTracks().forEach(track=>track.stop());
+  }catch(error){
+   voiceReady=false;
+   console.warn("Microphone permission unavailable; switching to manual input.",error);
+  }
+ }
+ // マイクの許可確認が終わってから会話画面へ移動
+ beginSession(voiceReady,SR);
 }
 function beginSession(useVoice,SR){
  manualMode=!useVoice;
