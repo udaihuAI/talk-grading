@@ -816,6 +816,20 @@ function restoreTalkReadyAfterScoring(){
 }
 function setSpeaker(n){if(n===2&&$('playMode')?.value==='solo')return;active=n;$('speaker1').classList.toggle('active',n===1);$('speaker2').classList.toggle('active',n===2);$('activeName').textContent=(n===1?$('name1').value:$('name2').value)+' の発言を記録中'}
 $('speaker1').onclick=()=>setSpeaker(1);$('speaker2').onclick=()=>setSpeaker(2);
+function updateLiveAnalysis(){
+ const put=(id,value)=>{const el=$(id);if(el)el.textContent=String(value)};
+ const bar=(id,value)=>{const el=$(id);if(el)el.style.width=Math.max(0,Math.min(100,value))+"%"};
+ const total=turns.length;
+ const first=turns.filter(t=>t.speaker===1).length;
+ const second=turns.filter(t=>t.speaker===2).length;
+ const questions=turns.filter(t=>/[?？]|\\b(what|why|how|when|where|who|which|do you|are you|can you)\\b/i.test(t.text||"")).length;
+ const reactions=turns.filter(t=>/\\b(yes|really|right|great|nice|i see|that'?s|me too|oh|wow|そうなんだ|なるほど|たしかに|いいね)\\b/i.test(t.text||"")).length;
+ const balance=total?Math.round(Math.min(first,second)/Math.max(first,second||1)*100):0;
+ put("liveTurns",total);put("liveQuestions",questions);put("liveReactions",reactions);
+ put("liveBalance",total?(first===second?"50 : 50":first>second?Math.round(first/total*100)+" : "+Math.round(second/total*100):Math.round(first/total*100)+" : "+Math.round(second/total*100)):"--");
+ put("liveCount1",first);put("liveCount2",second);
+ bar("liveBar1",total?first/total*100:0);bar("liveBar2",total?second/total*100:0);
+}
 function drawLog(){updateLiveAnalysis();if(!turns.length){$('transcript').innerHTML='<div class="empty">会話がここに文字起こしされます。</div>';return}$('transcript').innerHTML=turns.map(t=>'<div class="turn '+(t.speaker===2?'s2':'')+'"><b>'+escapeHtml(t.name)+'：</b>'+escapeHtml(t.text)+'</div>').join('')+(interim?'<div class="turn" style="opacity:.5">'+escapeHtml(interim)+'</div>':'');$('transcript').scrollTop=$('transcript').scrollHeight}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
