@@ -15,5 +15,6 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "version": "2.4.1"
 }
