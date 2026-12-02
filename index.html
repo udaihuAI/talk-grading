@@ -778,7 +778,7 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
   <div class="tutorial-actions"><button class="tutorial-skip" id="tutorialSkip" type="button">スキップ</button><button class="tutorial-back" id="tutorialBack" type="button" hidden>戻る</button><button class="tutorial-next" id="tutorialNext" type="button">次へ</button></div>
  </section>
 </div>
-<footer class="footer">TALK INSIGHT · CONVERSATION INTELLIGENCE · v2.4.2</footer></main>
+<footer class="footer">TALK INSIGHT · CONVERSATION INTELLIGENCE · v2.4.6</footer></main>
 <script>
 const $=id=>document.getElementById(id);let active=1,recognition=null,manualMode=false,turns=[],timer=null,startAt=0,seconds=180,elapsed=0,interim='',replayTimer=null,replayIndex=0;
 const talkReadyThemeIds={
@@ -822,9 +822,8 @@ function updateLiveAnalysis(){
  const total=turns.length;
  const first=turns.filter(t=>t.speaker===1).length;
  const second=turns.filter(t=>t.speaker===2).length;
- const questions=turns.filter(t=>/[?？]|\\b(what|why|how|when|where|who|which|do you|are you|can you)\\b/i.test(t.text||"")).length;
- const reactions=turns.filter(t=>/\\b(yes|really|right|great|nice|i see|that'?s|me too|oh|wow|そうなんだ|なるほど|たしかに|いいね)\\b/i.test(t.text||"")).length;
- const balance=total?Math.round(Math.min(first,second)/Math.max(first,second||1)*100):0;
+ const questions=turns.filter(t=>/[?？]|\b(what|why|how|when|where|who|which|do you|are you|can you)\b/i.test(t.text||"")).length;
+ const reactions=turns.filter(t=>/\b(yes|really|right|great|nice|i see|that'?s|me too|oh|wow|そうなんだ|なるほど|たしかに|いいね)\b/i.test(t.text||"")).length;
  put("liveTurns",total);put("liveQuestions",questions);put("liveReactions",reactions);
  put("liveBalance",total?(first===second?"50 : 50":first>second?Math.round(first/total*100)+" : "+Math.round(second/total*100):Math.round(first/total*100)+" : "+Math.round(second/total*100)):"--");
  put("liveCount1",first);put("liveCount2",second);
