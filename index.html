@@ -643,6 +643,64 @@ body:before{opacity:.16;background-image:radial-gradient(rgba(255,255,255,.95) 1
 .release:before{background:#258ac5;box-shadow:0 0 0 4px rgba(37,138,197,.14)}
 .bar-track i{background:linear-gradient(90deg,#176fc1,#65c3e8)}
 
+
+/* v2.4.2 — Jubilee Blue expansion & signature mark */
+:root{
+ --ink:#12345b;--muted:#527393;--blue:#0878ce;--cyan:#39b9ec;
+ --glass:rgba(226,244,255,.34);--line:rgba(255,255,255,.82);
+ --shadow:0 24px 75px rgba(12,83,145,.17);
+}
+body{
+ background:
+  radial-gradient(ellipse at 8% 8%,rgba(255,255,255,.98),transparent 30%),
+  radial-gradient(ellipse at 88% 12%,rgba(93,190,244,.58),transparent 34%),
+  radial-gradient(ellipse at 12% 88%,rgba(91,177,235,.38),transparent 36%),
+  radial-gradient(ellipse at 92% 92%,rgba(20,111,190,.30),transparent 38%),
+  linear-gradient(125deg,#e4f5ff 0%,#b9e2fa 34%,#8bc9f0 68%,#dcefff 100%);
+ background-attachment:fixed;
+}
+body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1px,transparent 1px);background-size:18px 18px}
+.hero h1{background:linear-gradient(100deg,#064b91 0%,#087dc8 43%,#36b9e9 75%,#8ad8f7 100%);color:transparent;background-clip:text}
+.eyebrow,.heading,.topic small,.feedback h3,.live-head{color:#126ba9}
+.glass,.panel,.settings-card,.live-dashboard,.stat,.feedback,.transcript,.config,.topic,.progress-card,.replay-screen{
+ border-color:rgba(255,255,255,.78);
+ box-shadow:0 22px 68px rgba(15,83,137,.12),inset 0 1px 0 rgba(255,255,255,.86);
+}
+.tab.active{color:#075a9e;border-color:rgba(112,195,239,.65)}
+.primary{background:linear-gradient(105deg,#075da9 0%,#087fc7 48%,#36b8e9 100%);box-shadow:0 13px 32px rgba(8,105,177,.29),inset 0 1px 0 rgba(255,255,255,.38)}
+.timer,.score,.stat b,.live-stats strong,.live-bars b,.mission-live>span,.mission-live b{color:#0872bd}
+.rank,.grade-kicker,.grade-title,.settings-card h3{color:#155f9d}
+.speaker.active{background:linear-gradient(135deg,rgba(208,239,255,.92),rgba(151,211,246,.58));border-color:rgba(27,128,194,.55);color:#075b9f}
+.record-ring{background:radial-gradient(circle at 32% 24%,#fff 0%,#d9f1ff 58%,#9ed6f5 100%);box-shadow:0 0 0 9px rgba(255,255,255,.45),0 18px 42px rgba(13,103,170,.2)}
+.bar-track i{background:linear-gradient(90deg,#0871bd,#27b6e8,#91def8)}
+.live-dashboard{background:linear-gradient(125deg,rgba(255,255,255,.62),rgba(192,230,252,.32) 55%,rgba(104,190,238,.22))}
+.live-stats>div{background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(194,230,250,.34));border-color:rgba(255,255,255,.9)}
+.logo{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:52px;height:52px;border-radius:17px;
+ display:grid;place-items:center;
+ font-size:0;color:transparent;
+ background:linear-gradient(145deg,#f8fdff 0%,#b8e6ff 38%,#168bd0 100%);
+ border:1px solid rgba(255,255,255,.98);
+ box-shadow:0 9px 24px rgba(7,91,157,.25),inset 0 1px 0 #fff,inset 0 -5px 12px rgba(0,75,140,.16);
+}
+.logo:before{
+ content:"";position:absolute;inset:5px;border-radius:12px;
+ border:1px solid rgba(255,255,255,.62);
+ background:linear-gradient(145deg,rgba(255,255,255,.44),rgba(255,255,255,.04));
+}
+.logo:after{
+ content:"TI";position:relative;z-index:1;
+ font:800 17px/1 'DM Sans',sans-serif;letter-spacing:-1.5px;
+ color:#075596;text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+.logo:hover{transform:translateY(-2px) rotate(-3deg);box-shadow:0 13px 30px rgba(7,91,157,.3),inset 0 1px 0 #fff}
+.logo{transition:transform .22s ease,box-shadow .22s ease}
+.nav-orbit{border-color:rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(106,194,241,.2));box-shadow:inset 0 1px 1px #fff,0 16px 36px rgba(10,91,151,.16)}
+.livepill{color:#075f91;background:rgba(222,246,255,.72);border-color:rgba(255,255,255,.9);box-shadow:0 7px 22px rgba(15,100,156,.09)}
+.settings-toggle{color:#0868aa}
+@media(prefers-reduced-motion:reduce){.logo{transition:none}}
+
 </style></head>
 <body><div id="maintenanceScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#07152b,#0b2d52);color:#e7f4ff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Noto Sans JP',sans-serif"><div style="max-width:560px"><div style="font:700 11px monospace;letter-spacing:4px;color:#64caff">TALK INSIGHT / SYSTEM MAINTENANCE</div><div style="font-size:42px;margin:22px">⚙</div><h1 style="font-size:26px">メンテナンス中</h1><p id="maintenanceText" style="line-height:2;color:#b8d4f2">ただいまメンテナンスを行っています。</p><p style="font:10px monospace;color:#7298c0">PLEASE TRY AGAIN LATER</p></div></div><main class="app">
 <header class="nav"><div class="nav-orbit orbit-one" aria-hidden="true"></div><div class="nav-orbit orbit-two" aria-hidden="true"></div><div class="brand"><div class="logo" id="adminLogo" role="button" tabindex="0" aria-label="TALK INSIGHT">TI</div><div><strong>TALK INSIGHT</strong><small>CONVERSATION INTELLIGENCE</small></div></div><div class="nav-actions"><button class="tutorial-help" id="openTutorial" type="button">使い方</button><button class="settings-toggle" id="openSettings" aria-label="設定を開く"><span class="settings-glyph" aria-hidden="true"></span></button><div class="livepill">SYSTEM READY</div></div></header>
