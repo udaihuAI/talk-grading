@@ -211,10 +211,11 @@ export default {
       }).join("\n");
       const mode = body.mode === "solo" ? "solo" : "pair";
       const prefs = body.preferences && typeof body.preferences === "object" ? body.preferences : {};
-      const focus = Array.isArray(prefs.focus) ? prefs.focus.map(x => String(x).slice(0,40)).slice(0,5).join("、") : "";
-      const detail = ["concise","standard","detailed"].includes(prefs.adviceDetail) ? prefs.adviceDetail : "standard";
-      const strictness = ["gentle","standard","strict"].includes(prefs.strictness) ? prefs.strictness : "standard";
-      const custom = typeof prefs.customInstructions === "string" ? prefs.customInstructions.replace(/[<>]/g,"").slice(0,500) : "";
+      const focus = Array.isArray(prefs.focus) ? prefs.focus.map(x => String(x).slice(0,40)).slice(0,5).join("、") : (typeof prefs.focus === "string" && prefs.focus !== "balanced" ? prefs.focus.slice(0,120) : "");
+      const detail = ["concise","standard","detailed"].includes(prefs.adviceDetail) ? prefs.adviceDetail : (prefs.tone === "detailed" ? "detailed" : "standard");
+      const strictness = ["gentle","standard","strict"].includes(prefs.strictness) ? prefs.strictness : (prefs.strictness === "strict" ? "strict" : "standard");
+      const customRaw = typeof prefs.customInstructions === "string" ? prefs.customInstructions : (typeof prefs.custom === "string" ? prefs.custom : "");
+      const custom = customRaw.replace(/[<>]/g,"").slice(0,500);
       const instructions = [
         "あなたは会話コミュニケーションの専門評価者です。中学生にも理解できる自然な日本語で、厳密かつ公平に評価してください。",
         "評価対象は会話の内容とやり取りです。音声の文字起こしテキストしか渡されていないため、発音・声量・声色・滑舌・表情は評価しないでください。",
