@@ -187,7 +187,7 @@ export default {
       const totalChars = body.turns.reduce((n, t) => n + String(t?.text || "").length, 0);
       if (totalChars > 16000 || body.turns.some(t => !t || typeof t.text !== "string" || t.text.length > 2000))
         return json({ ok: false, error: "会話ログが長すぎるか、形式が不正です（合計16,000文字まで）" }, 400);
-      if (!await rateLimit("score:" + clientKey, 30, 60))
+      if (!await rateLimit("score:" + clientKey, 120, 60))
         return json({ ok: false, error: "短時間の利用回数が上限に達しました。1分後に再試行してください。" }, 429);
 
       const settingsRecord = await readSettings();
