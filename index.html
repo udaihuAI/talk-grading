@@ -977,7 +977,7 @@ async function gradeWithAI(){
     speaker1:$('name1').value||'話者1',
     speaker2:$('name2').value||'話者2',
     theme:$('theme').value==='その他'?$('customTheme').value:$('theme').value,
-    duration:Math.max(0,Math.floor((Date.now()-startAt)/1000)),preferences:window.tiAdminAIPreferences||{}
+    duration:Math.max(0,Math.floor((Date.now()-startAt)/1000)),mode:$("playMode")?.value==="solo"?"solo":"pair",preferences:window.tiAdminAIPreferences||{}
    })
   });
   const data=await response.json();
