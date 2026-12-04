@@ -1,5 +1,5 @@
-const CACHE='talk-insight-cache-beta-1.0.0';
-const CORE=['./','./index.html','./manifest.json','./icon.svg','./updates.html'];
+const CACHE='talk-insight-cache-beta-1.0.0-r2';
+const CORE=['./','./index.html','./manifest.json','./icon.svg','./updates.html','./credits.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
