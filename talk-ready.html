@@ -289,39 +289,11 @@ section h2{color:#14243A}
 }
 
 
-/* v2.3.0 — Apple-inspired live recording screen */
-.record-card{margin:24px 0;padding:24px 20px;background:#fff;border:1px solid #C6D1DF;border-radius:22px;box-shadow:0 12px 34px rgba(25,45,75,.08);text-align:center}
-.record-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;text-align:left}
-.record-kicker{font-size:.78rem;font-weight:700;letter-spacing:.12em;color:#174F86}
-.record-state{display:inline-flex;align-items:center;gap:7px;color:#43546B;font-size:.82rem;font-weight:700}
-.record-dot{width:8px;height:8px;border-radius:50%;background:#AAB7C6}
-.record-card.is-recording .record-dot{background:#E34B55;box-shadow:0 0 0 5px rgba(227,75,85,.12);animation:recordPulse 1.4s infinite}
-.record-card.is-paused .record-dot{background:#E3A52F;box-shadow:none;animation:none}
-@keyframes recordPulse{50%{box-shadow:0 0 0 9px rgba(227,75,85,0)}}
-.record-time{font-family:"Lexend",system-ui,sans-serif;font-size:clamp(2.8rem,10vw,4.2rem);font-weight:500;letter-spacing:-.055em;line-height:1.15;color:#14243A;font-variant-numeric:tabular-nums;margin:12px 0 18px}
-.record-wave{height:92px;display:flex;align-items:center;justify-content:center;gap:4px;overflow:hidden;margin:0 auto 20px;max-width:520px}
-.record-wave i{display:block;width:4px;height:7px;border-radius:8px;background:#B7C9DD;transition:height .08s linear,background .2s}
-.record-card.is-recording .record-wave i{background:#174F86}
-.record-card.is-paused .record-wave i{background:#D5DFEB}
-.record-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
-.record-action{font:inherit;font-weight:700;border:0;border-radius:999px;min-height:50px;padding:0 22px;cursor:pointer}
-.record-start{background:#174F86;color:#fff;min-width:160px}
-.record-secondary{background:#EEF3F8;color:#174F86;border:1px solid #C6D1DF}
-.record-stop{background:#FCEBED;color:#B8323C}
-.record-action:disabled{opacity:.42;cursor:not-allowed}
-.record-note{min-height:1.5em;margin:14px 0 0;color:#43546B;font-size:.86rem}
-.record-playback{display:none;margin-top:18px;padding-top:18px;border-top:1px solid #E2E8F0}
-.record-playback.show{display:block}
-.record-playback audio{width:100%;max-width:520px}
-.record-download{display:inline-block;margin-top:12px;color:#174F86;font-weight:700;text-decoration:none}
-@media(max-width:600px){.record-card{padding:20px 14px;border-radius:18px}.record-wave{gap:3px;height:76px}.record-wave i{width:3px}.record-action{min-height:48px;padding:0 18px}}
-
-
 /* Embedded live reference: retain phrase and CEFR views, hide unrelated controls */
 html.live-reference body{padding:10px 12px 18px!important;background:#F3F6FA!important}
 html.live-reference .wrap>h1,html.live-reference .wrap>.lead{display:none!important}
 html.live-reference main.wrap>section:first-of-type,
-html.live-reference #trRecorder,html.live-reference section.export{display:none!important}
+html.live-reference section.export{display:none!important}
 html.live-reference .wrap{padding:0!important}
 html.live-reference main.wrap>section{margin-top:10px!important}
 html.live-reference main.wrap>section[aria-live="polite"]{margin-top:0!important}
@@ -365,35 +337,6 @@ html.live-reference .ask-h{margin-top:14px}
  html.live-reference .phrase{padding:9px 8px}
 }
 
-/* v2.3.1 — Keep phrases visible with a compact live recorder dock */
-body.tr-recording{padding-bottom:250px}
-#trRecorder.is-docked{
- position:fixed;z-index:50;left:50%;bottom:max(12px,env(safe-area-inset-bottom));
- transform:translateX(-50%);width:min(760px,calc(100% - 24px));
- margin:0;padding:12px 16px;border-radius:18px;
- box-shadow:0 12px 38px rgba(20,36,58,.22);
- display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;
- align-items:center;text-align:left;
-}
-#trRecorder.is-docked .record-head{grid-column:1/-1;margin:0;align-items:center}
-#trRecorder.is-docked .record-head h2{font-size:.92rem}
-#trRecorder.is-docked .record-kicker{font-size:.65rem}
-#trRecorder.is-docked .record-time{font-size:2rem;margin:0;grid-column:1;grid-row:2}
-#trRecorder.is-docked .record-wave{grid-column:1;grid-row:3;height:42px;margin:0;max-width:none;justify-content:flex-start}
-#trRecorder.is-docked .record-wave i{width:3px}
-#trRecorder.is-docked .record-actions{grid-column:2;grid-row:2/4;gap:7px;flex-direction:column}
-#trRecorder.is-docked .record-action{min-height:39px;min-width:112px;padding:0 13px;font-size:.82rem}
-#trRecorder.is-docked .record-note{display:none}
-#trRecorder.is-docked .record-playback{display:none!important}
-@media(max-width:520px){
- body.tr-recording{padding-bottom:220px}
- #trRecorder.is-docked{width:calc(100% - 16px);bottom:max(8px,env(safe-area-inset-bottom));padding:10px 12px;gap:3px 9px}
- #trRecorder.is-docked .record-time{font-size:1.8rem}
- #trRecorder.is-docked .record-wave{height:34px;gap:2px}
- #trRecorder.is-docked .record-wave i{width:2px}
- #trRecorder.is-docked .record-action{min-width:94px;min-height:36px;padding:0 9px;font-size:.76rem}
-}
-
 </style>
 </head>
 <body>
@@ -426,25 +369,6 @@ body.tr-recording{padding-bottom:250px}
     <p class="foot" id="foot"></p>
   </section>
 
-
-  <section class="record-card" id="trRecorder" aria-label="音声録音">
-    <div class="record-head">
-      <div><div class="record-kicker">VOICE MEMO</div><h2 style="margin:3px 0 0">スピーキング録音</h2></div>
-      <div class="record-state" aria-live="polite"><span class="record-dot"></span><span id="trRecordState">待機中</span></div>
-    </div>
-    <div class="record-time" id="trRecordTime">00:00</div>
-    <div class="record-wave" id="trRecordWave" aria-label="音声波形"></div>
-    <div class="record-actions">
-      <button class="record-action record-start" id="trRecordStart" type="button">● 録音を開始</button>
-      <button class="record-action record-secondary" id="trRecordPause" type="button" disabled>一時停止</button>
-      <button class="record-action record-stop" id="trRecordStop" type="button" disabled>終了</button>
-    </div>
-    <p class="record-note" id="trRecordNote">マイクを許可すると、録音時間と音声の波形をリアルタイムで表示します。</p>
-    <div class="record-playback" id="trRecordPlayback">
-      <audio id="trRecordAudio" controls playsinline></audio>
-      <div><a class="record-download" id="trRecordDownload" download="TalkReady-recording.webm">録音データを保存</a></div>
-    </div>
-  </section>
 
   <section class="export">
     <button class="export-btn" id="exportBtn" type="button">
@@ -943,57 +867,6 @@ async function exportImage(){
 }
 
 
-/* Talk Ready voice memo recorder */
-(()=>{
- const card=$("trRecorder"),wave=$("trRecordWave"),time=$("trRecordTime"),state=$("trRecordState");
- const start=$("trRecordStart"),pause=$("trRecordPause"),stop=$("trRecordStop"),note=$("trRecordNote");
- const playback=$("trRecordPlayback"),audio=$("trRecordAudio"),download=$("trRecordDownload");
- if(!card)return;
- const bars=Array.from({length:57},()=>{const b=document.createElement("i");wave.appendChild(b);return b});
- let stream=null,recorder=null,chunks=[],audioContext=null,analyser=null,raf=0,startedAt=0,elapsed=0,tick=null,blobUrl=null;
- const fmt=ms=>{const sec=Math.floor(ms/1000);return String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0")};
- function paint(ms){time.textContent=fmt(ms)}
- function animate(){
-  if(!analyser)return;
-  const data=new Uint8Array(analyser.frequencyBinCount);analyser.getByteFrequencyData(data);
-  bars.forEach((bar,i)=>{const v=data[Math.floor(i/data.length*data.length)]||0;const h=6+Math.max(0,(v-8))*0.72;bar.style.height=Math.min(58,h)+"px"});
-  raf=requestAnimationFrame(animate);
- }
- function resetWave(){bars.forEach((b,i)=>b.style.height=(7+Math.abs(Math.sin(i*.55))*5)+"px")}
- function stopClock(){if(tick){clearInterval(tick);tick=null}}
- function closeMic(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}if(audioContext){audioContext.close().catch(()=>{});audioContext=null}analyser=null;if(raf)cancelAnimationFrame(raf);raf=0;resetWave()}
- function setState(value){state.textContent=value;card.classList.toggle("is-recording",value==="録音中");card.classList.toggle("is-paused",value==="一時停止中")}
- function setDock(active){card.classList.toggle("is-docked",active);document.body.classList.toggle("tr-recording",active)}
-
- start.addEventListener("click",async()=>{
-  if(recorder&&recorder.state==="paused"){recorder.resume();setDock(true);startedAt=Date.now();tick=setInterval(()=>paint(elapsed+Date.now()-startedAt),200);pause.textContent="一時停止";pause.disabled=false;stop.disabled=false;start.disabled=true;setState("録音中");note.textContent="録音を再開しました。";return}
-  try{
-   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error("このブラウザは録音に対応していません。");
-   stream=await navigator.mediaDevices.getUserMedia({audio:true});
-   const mime=["audio/webm;codecs=opus","audio/mp4","audio/webm"].find(t=>MediaRecorder.isTypeSupported(t));
-   recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined);chunks=[];elapsed=0;paint(0);
-   playback.classList.remove("show");audio.removeAttribute("src");if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=null;
-   recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
-   recorder.onstop=()=>{
-    stopClock();paint(elapsed);closeMic();setDock(false);
-    const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});blobUrl=URL.createObjectURL(blob);
-    audio.src=blobUrl;const ext=(blob.type.includes("mp4")?"m4a":"webm");download.href=blobUrl;download.download="TalkReady-recording."+ext;
-    playback.classList.add("show");setState("録音完了");start.disabled=false;start.textContent="● もう一度録音";pause.disabled=true;stop.disabled=true;note.textContent="録音が完了しました。下のプレーヤーで確認・保存できます。";
-   };
-   recorder.start(250);startedAt=Date.now();tick=setInterval(()=>paint(elapsed+Date.now()-startedAt),200);
-   if(window.AudioContext||window.webkitAudioContext){const AC=window.AudioContext||window.webkitAudioContext;audioContext=new AC();const source=audioContext.createMediaStreamSource(stream);analyser=audioContext.createAnalyser();analyser.fftSize=128;source.connect(analyser);animate()}
-   setState("録音中");setDock(true);start.disabled=true;pause.disabled=false;stop.disabled=false;pause.textContent="一時停止";start.textContent="● 録音中";note.textContent="声に合わせて波形が動きます。";
-  }catch(err){closeMic();setState("待機中");note.textContent=err?.name==="NotAllowedError"?"マイクの使用が許可されませんでした。ブラウザの設定を確認してください。":(err?.message||"録音を開始できませんでした。")}
- });
- pause.addEventListener("click",()=>{
-  if(!recorder)return;
-  if(recorder.state==="recording"){recorder.pause();elapsed+=Date.now()-startedAt;stopClock();paint(elapsed);setState("一時停止中");setDock(true);pause.textContent="再開";note.textContent="一時停止中です。再開ボタンで続けられます。"}
-  else if(recorder.state==="paused"){recorder.resume();setDock(true);startedAt=Date.now();tick=setInterval(()=>paint(elapsed+Date.now()-startedAt),200);setState("録音中");pause.textContent="一時停止";note.textContent="録音を再開しました。"}
- });
- stop.addEventListener("click",()=>{if(recorder&&(recorder.state==="recording"||recorder.state==="paused")){if(recorder.state==="recording"){elapsed+=Date.now()-startedAt;stopClock()}recorder.stop();start.disabled=true;pause.disabled=true;stop.disabled=true;note.textContent="録音データを準備しています…"}});
- window.addEventListener("pagehide",closeMic);
- resetWave();
-})();
 
 document.addEventListener("click",e=>{
   const liveSpeak=e.target.closest("[data-live-speak]");
