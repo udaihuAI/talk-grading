@@ -717,6 +717,25 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 #appLoader{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#123f70,#06142a 72%);color:#eaf7ff;transition:opacity .35s ease,visibility .35s ease}#appLoader.done{opacity:0;visibility:hidden;pointer-events:none}.loader-inner{text-align:center;width:min(340px,86vw)}.loader-mark{width:76px;height:76px;margin:0 auto 22px;border:1px solid #73cfff88;border-radius:24px;display:grid;place-items:center;box-shadow:0 0 45px #1b9ce755,inset 0 0 22px #62caff22;animation:loaderFloat 1.8s ease-in-out infinite}.loader-mark svg{width:46px;height:46px}.loader-title{font-size:15px;letter-spacing:3px;font-weight:800}.loader-sub{font:9px monospace;letter-spacing:2px;color:#8fcdf1;margin-top:8px}.loader-track{height:3px;background:#193c5b;border-radius:8px;overflow:hidden;margin:25px 0 10px}.loader-track i{display:block;width:35%;height:100%;background:linear-gradient(90deg,#0878ce,#8ad8f7);animation:loaderProgress 1.3s ease-in-out infinite}.loader-status{font-size:10px;color:#a9c9e2}@keyframes loaderProgress{0%{transform:translateX(-110%)}100%{transform:translateX(340%)}}@keyframes loaderFloat{50%{transform:translateY(-5px);box-shadow:0 0 58px #1b9ce777,inset 0 0 22px #62caff22}}#analysisLoader{position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;background:#06152be8;backdrop-filter:blur(16px);color:#eaf7ff}#analysisLoader.show{display:flex}#analysisLoader .loader-inner{padding:30px;border:1px solid #58bdf477;border-radius:24px;background:linear-gradient(145deg,#0b2b4c,#07172e);box-shadow:0 25px 90px #0007}
 @media print{#appLoader,#analysisLoader{display:none!important}}
 
+/* Unified header action button height */
+.nav-actions .tutorial-help,
+.nav-actions .settings-toggle{
+  height:40px;
+  min-height:40px;
+  box-sizing:border-box;
+}
+.nav-actions .settings-toggle{
+  width:40px;
+}
+@media(max-width:720px){
+  .nav-actions .tutorial-help,
+  .nav-actions .settings-toggle{
+    height:40px;
+    min-height:40px;
+  }
+  .nav-actions .settings-toggle{width:40px}
+}
+
 /* Classroom group-use guidance */
 .classroom-audio-note{margin:10px 0 14px;padding:12px 14px;border:1px solid rgba(42,132,195,.2);border-radius:14px;background:linear-gradient(120deg,rgba(224,244,255,.82),rgba(255,255,255,.66));color:#234f78;font-size:12px;line-height:1.7;text-align:left}
 .classroom-audio-note strong{display:block;margin-bottom:3px;color:#075b9f;font-size:12px;letter-spacing:.04em}
