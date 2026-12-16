@@ -1355,7 +1355,7 @@ const support=document.createElement('div');support.className='settings-card';su
 const help=document.createElement('div');help.className='settings-card';help.innerHTML='<h3>ヘルプ・更新情報</h3><p>使い方やアプリの変更内容を確認できます。</p><div class="settings-support-actions"><button class="softbtn" id="settingsOpenTutorial" type="button">使い方ガイド</button><a class="softbtn" href="./updates.html">更新履歴</a><a class="softbtn" href="./credits.html">クレジット</a></div>';panels.support.append(help);
 layout.append(nav,content);root.append(layout);
 document.getElementById('settingsOpenTutorial')?.addEventListener('click',()=>document.getElementById('openTutorial')?.click());
-const about=panels.about.querySelector('.settings-line b');if(about&&about.textContent==='Beta 1.0.3')about.textContent='Beta 1.0.6';
+panels.about.querySelectorAll('.settings-line').forEach(row=>{if(row.querySelector('span')?.textContent.trim()==='バージョン'){const value=row.querySelector('b');if(value)value.textContent='Beta 1.0.6';}});
 const open=document.getElementById('openFeedback');open?.addEventListener('click',()=>{const m=document.getElementById('feedbackModal');m.hidden=false;document.body.style.overflow='hidden';document.getElementById('feedbackType').focus()});
 })();
 </script></body></html>
