@@ -250,7 +250,7 @@ async function refreshFeedbackInbox(){
  try{
   const res=await fetch(base.replace(/\/$/,'')+'/admin/feedback',{headers:{Authorization:'Bearer '+token}});
   const data=await res.json();if(!res.ok||!data.ok)throw Error(data.error||'取得できませんでした');
-  status.textContent=data.items.length+'件';const items=Array.isArray(data.items)?data.items:[];$('feedbackTotal').textContent=items.length.toLocaleString();$('feedbackBugs').textContent=items.filter(x=>String(x.type||'').includes('不具合')).length.toLocaleString();$('feedbackIdeas').textContent=items.filter(x=>/提案|要望/.test(String(x.type||''))).length.toLocaleString();
+  status.textContent=data.items.length+'件';const items=Array.isArray(data.items)?data.items:[];$('feedbackTotal').textContent=items.length.toLocaleString();$('feedbackBugs').textContent=items.filter(x=>/不具合|bug|error/i.test(String(x.type||''))).length.toLocaleString();$('feedbackIdeas').textContent=items.filter(x=>/提案|要望|feature|suggest|request/i.test(String(x.type||''))).length.toLocaleString();
   if(!data.items.length){box.innerHTML='<div class="item muted">まだフィードバックは届いていません。</div>';return}
   box.innerHTML=data.items.map(x=>'<article class="item"><div class="row" style="justify-content:space-between"><b>'+escapeFeedback(x.type)+'</b><small class="muted">'+new Date(x.createdAt).toLocaleString('ja-JP')+'</small></div><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+escapeFeedback(x.message)+'</p><small class="muted">Version '+escapeFeedback(x.version||'')+' · '+escapeFeedback(x.page||'')+'</small></article>').join('');
  }catch(e){status.textContent='取得失敗';box.textContent=e.message}
