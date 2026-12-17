@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#064B91">
+<title>プライバシーポリシー — TALK INSIGHT</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px 16px 48px;color:#19334f;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;background:linear-gradient(145deg,#dcecff,#f5faff 55%,#dff5ff);line-height:1.85}.wrap{max-width:820px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-size:13px;font-weight:900;letter-spacing:2px;color:#064b91}.top a,.back{color:#155d99;text-decoration:none;font-size:12px;font-weight:700;padding:9px 13px;border:1px solid #ffffffd9;border-radius:12px;background:#ffffffa8}.hero,.content{border:1px solid #ffffffd9;border-radius:22px;background:#ffffffb8;box-shadow:0 12px 35px #164c8210;backdrop-filter:blur(20px)}.hero{padding:25px;margin-bottom:12px}.kicker{font-size:9px;font-weight:900;letter-spacing:3px;color:#3982b6}.hero h1{margin:7px 0;color:#064b91;font-size:clamp(25px,5vw,34px)}.hero p{margin:0;color:#61768d;font-size:12px}.content{padding:25px}.notice{padding:13px 15px;border-radius:14px;background:#eaf4ff;color:#365879;font-size:12px;margin-bottom:20px}.section{padding:17px 0;border-top:1px solid #dce8f4}.section:first-of-type{border-top:0}.section h2{margin:0 0 8px;color:#124d80;font-size:16px}.section p,.section li{font-size:13px;color:#40566e}.section ul{padding-left:1.4em;margin:7px 0}.section li{margin:5px 0}.date{font-size:11px;color:#71859b}.foot{margin-top:18px;text-align:center;font-size:10px;color:#71859b}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">TALK INSIGHT</div><a href="./index.html">アプリへ戻る</a></header>
+<section class="hero"><div class="kicker">PRIVACY / DATA PROTECTION</div><h1>プライバシーポリシー</h1><p>TALK INSIGHTにおける情報の取り扱いについて説明します。</p></section>
+<article class="content">
+<div class="notice">このポリシーは、TALK INSIGHTのWebアプリで取り扱う情報について説明するものです。AI採点を利用する前に内容を確認してください。</div>
+<p class="date">制定日：2026年12月17日</p>
+<section class="section"><h2>1. 基本方針</h2><p>TALK INSIGHT（以下「本サービス」）は、会話の振り返りや学習支援を目的として、必要な範囲で情報を取り扱います。利用者は、他人の個人情報や公開する許可のない情報を会話に含めないようにしてください。</p></section>
+<section class="section"><h2>2. 取り扱う情報</h2><ul><li><b>会話の文字情報：</b>音声認識または手入力によって記録された発言内容、話者名、テーマ、会話時間など。</li><li><b>マイク：</b>会話中の音声入力。ブラウザ内で音量を波形表示に利用します。</li><li><b>利用・設定情報：</b>アニメーション設定、AI確認画面の表示設定、採点履歴など。採点履歴は端末のブラウザ内に最大30件保存します。</li><li><b>フィードバック：</b>利用者が送信した報告の種類、本文、画面情報、アプリのバージョン。</li><li><b>通信に伴う情報：</b>サービス提供に必要な範囲で、接続先サービスがIPアドレス、通信日時、ブラウザ情報等を取り扱う場合があります。</li></ul></section>
+<section class="section"><h2>3. 音声認識と音声データ</h2><p>本サービスは、対応ブラウザの音声認識機能を利用して発言を文字に変換します。音声認識の処理先やデータの取り扱いは、利用するブラウザ・音声認識サービスの仕様およびプライバシーポリシーに従います。本サービス側で音声認識サービスの処理内容を完全に制御することはできません。</p><p>本サービスの波形表示はブラウザ内で音量を解析するためのもので、波形表示のために音声ファイルを本サービスのサーバーへ保存する仕組みではありません。マイクの利用を許可しない場合や音声認識が使えない場合は、手入力を利用できます。</p></section>
+<section class="section"><h2>4. AI採点で送信される情報</h2><p>AI採点に同意した場合、会話の文字情報（発言内容・話者名）、テーマ、会話時間、採点に必要な設定情報が、Cloudflare Workerを経由してGoogleのGemini APIへ送信され、分析に利用されます。音声ファイルそのものをGeminiへ送る仕組みではありません。</p><p>「同意せず開始（ローカル分析）」を選ぶと、会話内容を外部AI採点へ送信せず、端末内の処理で分析します。AI採点を利用しない場合でも、ブラウザの音声認識機能自体は別途外部サービスで処理されることがあります。</p></section>
+<section class="section"><h2>5. 保存と管理</h2><p>採点履歴や一部の設定は、ブラウザのlocalStorageに保存されます。採点履歴は最新の最大30件を保存する仕様です。ブラウザのサイトデータを消去すると、これらの情報も消える場合があります。</p><p>AI採点のリクエストはCloudflare Workerを経由します。フィードバックはCloudflare Workerを通じて送信・管理されます。サーバー側のログや保存情報の具体的な保持期間は、各サービスの設定・運用および提供事業者のポリシーに従います。現時点で、本ポリシーでは一律の保存期間を保証しません。</p></section>
+<section class="section"><h2>6. 第三者サービス</h2><ul><li><b>Cloudflare：</b>AI採点リクエストの中継、フィードバックの受付・管理、サービス運用に利用します。</li><li><b>Google Gemini API：</b>利用者がAI採点に同意した場合の会話分析に利用します。</li><li><b>ブラウザ提供元等の音声認識機能：</b>音声を文字に変換するために利用します。処理条件は利用環境によって異なります。</li></ul><p>各事業者による情報の取り扱いについては、それぞれの公式ポリシー・利用条件も確認してください。</p></section>
+<section class="section"><h2>7. 利用目的と第三者提供</h2><p>情報は、会話の文字起こし・採点・結果表示、利用者からの問い合わせへの対応、不具合調査、サービスの維持・改善のために利用します。法令に基づく場合を除き、利用者の情報を販売することを目的としていません。機能の提供に必要な範囲で、上記の外部サービスへ情報を送信します。</p></section>
+<section class="section"><h2>8. 利用者ができること</h2><ul><li>AI採点の確認画面で、AI採点またはローカル分析を選択できます。</li><li>設定からAI採点の確認画面の表示方法を変更できます。</li><li>マイク利用を許可しない、またはブラウザの設定から許可を取り消すことができます。</li><li>ブラウザのサイトデータを消去して、端末内の設定・採点履歴を削除できます。</li><li>フィードバックを送る際は、氏名・住所・学校名など不要な個人情報を書かないでください。</li></ul></section>
+<section class="section"><h2>9. 子どもの利用について</h2><p>未成年の利用者は、学校や家庭のルールを確認し、必要に応じて保護者・先生と相談して利用してください。他人の会話を録音・文字起こし・送信する場合は、事前に相手の了承を得てください。</p></section>
+<section class="section"><h2>10. ポリシーの変更</h2><p>機能や外部サービスの変更に応じて、本ポリシーを改定することがあります。重要な変更がある場合は、本サービス上で案内します。改定後の内容は、このページに掲載した時点から適用します。</p></section>
+<section class="section"><h2>11. お問い合わせ</h2><p>本ポリシーや情報の取り扱いに関する問い合わせは、本サービス内の「設定」→「サポート」→「ご意見・フィードバック」から送信してください。個人情報や機密情報は、問い合わせ本文に記載しないでください。</p></section>
+</article><p class="foot">TALK INSIGHT · PRIVACY POLICY</p>
+</main></body></html>
