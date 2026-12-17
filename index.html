@@ -1299,7 +1299,7 @@ $('privacyAgreeStart').onclick=()=>beginAfterConsent(false);
 $('privacyLocalStart').onclick=()=>beginAfterConsent(true);
 $('privacyNeverShow').onclick=()=>beginAfterConsent(true,true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!privacyModal.hidden)closePrivacyModal()});
-$('addManualTurn').onclick=addManualTurn;$('manualText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addManualTurn()}});$('replayStart').onclick=replayStart;$('replayStop').onclick=replayStop;$('start').onclick=start;$('finish').onclick=finish;$('cancel').onclick=()=>{clearInterval(timer);stopRecognition();stopWaveform();restoreTalkReadyAfterScoring();$('record').classList.remove('show');$('setup').style.display='block'};$('retry').onclick=()=>{$('result').classList.remove('show');$('setup').style.display='block'};
+$('addManualTurn').onclick=addManualTurn;$('manualText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addManualTurn()}});$('replayStart').onclick=replayStart;$('replayStop').onclick=replayStop;/* START handler is assigned above to show the consent dialog first. */$('finish').onclick=finish;$('cancel').onclick=()=>{clearInterval(timer);stopRecognition();stopWaveform();restoreTalkReadyAfterScoring();$('record').classList.remove('show');$('setup').style.display='block'};$('retry').onclick=()=>{$('result').classList.remove('show');$('setup').style.display='block'};
 
 const tutorialSteps=[
  {visual:"01",title:"テーマを選ぼう",text:"話す人数やテーマ、会話時間を設定します。",example:"2人で話すなら「2人」を選択。テーマは20種類から選べます。"},
