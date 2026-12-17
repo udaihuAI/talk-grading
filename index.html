@@ -822,18 +822,17 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 .ti-motion-soft *, .ti-motion-soft *::before, .ti-motion-soft *::after{animation-duration:1.25s!important;transition-duration:.28s!important}
 .ti-motion-rich *, .ti-motion-rich *::before, .ti-motion-rich *::after{animation-duration:.9s!important;transition-duration:.22s!important}
 .ti-motion-settings{display:grid;gap:12px;margin-top:12px}
-.ti-motion-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 15px;border:1px solid #d8e8f5;border-radius:15px;background:linear-gradient(135deg,#f8fcff,#edf6ff);min-height:66px}
-.ti-motion-row>span{min-width:0;flex:1}
-.ti-motion-row b{display:block;font-size:12px;color:#174c7c}.ti-motion-row small{display:block;margin-top:4px;font-size:10px;color:#58718a;line-height:1.6}
+
+.ti-motion-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px;border:1px solid #d8e8f5;border-radius:15px;background:linear-gradient(135deg,#f8fcff,#edf6ff);min-height:78px}
+.ti-motion-row>span{display:block;min-width:0;width:100%;writing-mode:horizontal-tb;word-break:keep-all;overflow-wrap:normal}
+.ti-motion-row b{display:block;font-size:13px;color:#174c7c;white-space:normal}.ti-motion-row small{display:block;margin-top:5px;font-size:11px;color:#58718a;line-height:1.65;white-space:normal}
 .ti-motion-row select{width:132px;max-width:42%;padding:10px 30px 10px 11px;border:1px solid #c8dceb;border-radius:11px;background:#fff;color:#173c60;font:12px 'Noto Sans JP';flex:none}
-.ti-switch{appearance:none;-webkit-appearance:none;position:relative;width:54px;height:30px;min-width:54px;flex:none;margin:0;border:1px solid #b8cce0;border-radius:99px;background:#cbd8e5;cursor:pointer;outline:none;box-shadow:inset 0 2px 4px rgba(24,55,88,.12);transition:background .24s ease,border-color .24s ease,box-shadow .24s ease}
-.ti-switch::before{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(15,43,75,.25);transition:transform .24s cubic-bezier(.2,.8,.2,1),width .18s ease}
-.ti-switch:checked{background:linear-gradient(110deg,#0878ce,#36b9e9);border-color:#168bd0;box-shadow:inset 0 1px 3px rgba(0,45,90,.16),0 0 0 3px rgba(54,185,233,.12)}
-.ti-switch:checked::before{transform:translateX(24px)}
-.ti-switch:focus-visible{box-shadow:0 0 0 4px rgba(8,120,206,.22)}
-.ti-switch:active::before{width:26px}
+.ti-motion-toggle{min-width:88px;padding:11px 18px;border:1px solid #0b69ae;border-radius:9px;background:#0878ce;color:#fff;font:700 13px 'Noto Sans JP';letter-spacing:.04em;cursor:pointer;box-shadow:0 3px 8px rgba(8,80,145,.16)}
+.ti-motion-toggle[aria-pressed="false"]{background:#fff;color:#47627b;border-color:#b8cbdc;box-shadow:none}
+.ti-motion-toggle:focus-visible{outline:3px solid rgba(8,120,206,.25);outline-offset:2px}
+.ti-motion-toggle:active{transform:translateY(1px)}
 .ti-motion-note{font-size:10px!important;color:#5b7188!important;margin:9px 0 0!important;line-height:1.7}
-@media(max-width:720px){.ti-motion-row{align-items:center}.ti-motion-row select{max-width:45%}}
+@media(max-width:720px){.ti-motion-row{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:13px}.ti-motion-row select{max-width:45%}.ti-motion-toggle{min-width:78px;padding:10px 13px}}
 /* More visible, coordinated Jubilee Blue motion */
 .hero{animation:tiHeroEnter .7s cubic-bezier(.2,.75,.25,1) both}
 .hero h1{background-size:180% 100%;animation:tiTitleGlow 8s ease-in-out infinite alternate}
@@ -1422,7 +1421,7 @@ groups.forEach(([id,label,desc],i)=>{const btn=document.createElement('button');
 const cardTitle=el=>el.querySelector('h3')?.textContent||'';
 cards.forEach(card=>{const title=cardTitle(card);let group=title.includes('プライバシー')?'privacy':title==='評価方法'?'ai':title==='アプリとして使う'?'app':title==='このアプリについて'||title==='アプリ情報'?'about':'about';panels[group].append(card)});
 const design=document.createElement('div');design.className='settings-card';design.innerHTML='<h3>Jubilee Blue</h3><p>ジュビリーブルーを基調としたガラスデザインです。文字の読みやすさを優先し、入力欄やカードには十分なコントラストを確保しています。</p><div class="settings-line"><span>テーマ</span><b>Jubilee Blue</b></div><div class="settings-line"><span>表示</span><b>Liquid Glass</b></div>';panels.design.append(design);
-const motion=document.createElement('div');motion.className='settings-card';motion.innerHTML='<h3>アニメーション・動き</h3><p>画面の動き方を調整できます。設定はこの端末に保存されます。</p><div class="ti-motion-settings"><label class="ti-motion-row"><span><b>アニメーションを有効にする</b><small>画面切り替えやカードの動きをまとめてオン・オフ</small></span><input class="ti-switch" id="tiMotionEnabled" type="checkbox" checked></label><label class="ti-motion-row"><span><b>動きの強さ</b><small>控えめ・標準・豊かから選択</small></span><select id="tiMotionLevel"><option value="soft">控えめ</option><option value="normal" selected>標準</option><option value="rich">豊か</option></select></label></div><p class="ti-motion-note">端末側で「視差効果を減らす」などが有効な場合は、端末の設定を優先します。</p>';
+const motion=document.createElement('div');motion.className='settings-card';motion.innerHTML='<h3>アニメーション・動き</h3><p>画面の動き方を調整できます。設定はこの端末に保存されます。</p><div class="ti-motion-settings"><div class="ti-motion-row"><span><b>アニメーション</b><small>画面切り替えやカードの動きをまとめて設定</small></span><button class="ti-motion-toggle" id="tiMotionEnabled" type="button" aria-pressed="true">ON</button></div><label class="ti-motion-row"><span><b>動きの強さ</b><small>控えめ・標準・豊かから選択</small></span><select id="tiMotionLevel"><option value="soft">控えめ</option><option value="normal" selected>標準</option><option value="rich">豊か</option></select></label></div><p class="ti-motion-note">端末側で「視差効果を減らす」などが有効な場合は、端末の設定を優先します。</p>';
 panels.design.append(motion);
 
 const support=document.createElement('div');support.className='settings-card';support.innerHTML='<h3>ご意見・不具合を送る</h3><p>不具合報告、機能追加の提案、その他の要望を送信できます。</p><button class="primary" id="openFeedback" type="button" style="max-width:280px">フィードバックを送る</button><p style="font-size:10px;margin-top:9px">名前・メールアドレス・録音データは送信されません。</p>';panels.support.append(support);
@@ -1430,7 +1429,7 @@ const help=document.createElement('div');help.className='settings-card';help.inn
 const external=document.createElement('div');external.className='settings-card';external.innerHTML='<h3>外部リンク</h3><p>関連するWebアプリを開きます。</p><div class="settings-support-actions"><a class="softbtn" href="https://talk-ready-ultra.web.app/" target="_blank" rel="noopener noreferrer">Talk Ready Ultra Web App ↗</a></div>';panels.support.append(external);
 layout.append(nav,content);root.append(layout);
 document.getElementById('settingsOpenTutorial')?.addEventListener('click',()=>document.getElementById('openTutorial')?.click());
-panels.about.querySelectorAll('.settings-line').forEach(row=>{if(row.querySelector('span')?.textContent.trim()==='バージョン'){const value=row.querySelector('b');if(value)value.textContent='Beta 1.0.10';}});
+panels.about.querySelectorAll('.settings-line').forEach(row=>{if(row.querySelector('span')?.textContent.trim()==='バージョン'){const value=row.querySelector('b');if(value)value.textContent='Beta 1.0.11';}});
 const open=document.getElementById('openFeedback');open?.addEventListener('click',()=>{const m=document.getElementById('feedbackModal');m.hidden=false;document.body.style.overflow='hidden';document.getElementById('feedbackType').focus()});
 })();
 </script>
@@ -1448,12 +1447,13 @@ const open=document.getElementById('openFeedback');open?.addEventListener('click
   if(!saved.enabled)root.classList.add('ti-motion-off');
   else if(saved.level==='soft')root.classList.add('ti-motion-soft');
   else if(saved.level==='rich')root.classList.add('ti-motion-rich');
-  enabled.checked=saved.enabled;
-  level.value=saved.level;
+  enabled.textContent=saved.enabled?'ON':'OFF';
+  enabled.setAttribute('aria-pressed',String(saved.enabled));
   try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}
  };
  apply();
- enabled.addEventListener('change',()=>{saved.enabled=enabled.checked;apply()});
+ enabled.addEventListener('click',()=>{saved.enabled=!saved.enabled;apply()});
+ level.value=saved.level;
  level.addEventListener('change',()=>{saved.level=level.value;apply()});
  const media=window.matchMedia?.('(prefers-reduced-motion: reduce)');
  if(media?.matches){document.documentElement.classList.add('ti-motion-off')}
