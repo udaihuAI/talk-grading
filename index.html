@@ -859,7 +859,7 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 @media(prefers-reduced-motion:reduce){.hero,.hero h1,.glass,.ti-motion-rich .primary,.ti-motion-rich .record-ring{animation:none!important}.topic,.tab,.softbtn,.speaker,.settings-menu-item,.primary,.settings-card{transition:none!important}}
 
 
-/* Beta 1.0.18 — Series app introduction */
+/* Beta 1.0.19 — Series app introduction */
 #openSeriesIntro{border-color:rgba(255,255,255,.9);background:linear-gradient(110deg,rgba(255,255,255,.72),rgba(218,237,255,.66));color:#174f87;box-shadow:0 7px 20px rgba(25,80,140,.12)}
 .series-dialog{max-width:560px}
 .series-usage{margin:18px 0;padding:16px 18px;border:1px solid #dce7f3;border-radius:16px;background:#fff}
@@ -874,6 +874,58 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 .series-actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:18px}
 .series-actions .primary{width:auto;text-decoration:none;padding:12px 17px;font-size:11px}
 @media(max-width:520px){#openSeriesIntro{font-size:10px;padding:8px 9px}.series-dialog{padding:18px}.series-actions{display:grid;grid-template-columns:1fr 1fr}.series-actions .primary{text-align:center}}
+
+/* Beta 1.0.19 — Editorial / Glass / Ecosystem series showcase */
+.series-showcase-overlay{position:fixed;inset:0;z-index:99999;background:rgba(3,17,38,.78);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);padding:22px;overflow:auto;place-items:center}
+.series-showcase{position:relative;width:min(100%,680px);margin:auto;overflow:hidden;border:1px solid rgba(255,255,255,.8);border-radius:28px;background:#f8fbff;color:#15395f;box-shadow:0 35px 110px rgba(0,15,40,.48);animation:seriesShowcaseIn .62s cubic-bezier(.16,1,.3,1) both}
+.series-showcase-close{position:absolute;z-index:5;right:17px;top:17px;width:38px;height:38px;border:1px solid #ffffff80;border-radius:50%;background:#ffffffc9;color:#174b7d;font-size:25px;line-height:1;cursor:pointer;backdrop-filter:blur(10px)}
+.series-showcase-topline{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:23px 27px;color:#d6edff;font:800 9px sans-serif;letter-spacing:2px}
+.series-showcase-index{opacity:.72}
+.series-showcase-hero{position:relative;isolation:isolate;overflow:hidden;padding:72px 34px 30px;background:radial-gradient(ellipse at 78% 22%,rgba(82,196,255,.38),transparent 35%),linear-gradient(135deg,#062c5b 0%,#07549a 54%,#087dbb 100%);color:white}
+.series-showcase-hero:after{content:"";position:absolute;z-index:-1;inset:-50%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.11) 50%,transparent 58%);transform:translateX(-35%);animation:seriesLightSweep 7s ease-in-out infinite}
+.series-orbit{position:absolute;z-index:-1;border:1px solid rgba(191,232,255,.2);border-radius:50%;pointer-events:none}
+.orbit-one{width:330px;height:330px;right:-95px;top:-150px;animation:seriesOrbit 18s linear infinite}
+.orbit-two{width:220px;height:220px;right:-38px;top:-95px;border-style:dashed;animation:seriesOrbit 26s linear infinite reverse}
+.series-brand-mark{display:flex;align-items:center;gap:10px;margin-bottom:27px;animation:seriesRise .7s .08s both}
+.series-brand-symbol{display:grid;place-items:center;width:43px;height:43px;border:1px solid #b8e4ff99;border-radius:14px;background:#ffffff19;box-shadow:inset 0 1px #ffffff40;font:800 15px sans-serif;letter-spacing:-1px}
+.series-brand-caption,.series-showcase-kicker,.series-label{font:800 9px sans-serif;letter-spacing:2px}
+.series-brand-caption{color:#c7eaff}
+.series-showcase-kicker{color:#9cddff;animation:seriesRise .7s .15s both}
+.series-showcase-hero h2{position:relative;margin:8px 0 4px;font-size:clamp(35px,7vw,54px);line-height:1.05;letter-spacing:-2px;color:#fff;animation:seriesRise .7s .22s both}
+.series-showcase-hero h2 em{font-style:normal;color:#9be2ff}
+.series-showcase-tagline{margin:12px 0 22px;color:#d7f1ff;font:800 10px sans-serif;letter-spacing:3px;animation:seriesRise .7s .29s both}
+.series-showcase-intro{max-width:510px;padding:17px 19px;border:1px solid #ffffff40;border-radius:17px;background:#ffffff12;backdrop-filter:blur(12px);animation:seriesRise .7s .36s both}
+.series-showcase-intro .series-label{color:#a8e2ff}
+.series-showcase-intro p{margin:8px 0 0;color:#f0f8ff;font-size:12px;line-height:1.9}
+.series-showcase-body{padding:27px 30px 25px;background:linear-gradient(180deg,#f9fcff,#edf5fc)}
+.series-editorial-heading>span{font:800 9px sans-serif;letter-spacing:2.4px;color:#3186bf}
+.series-editorial-heading h3{margin:7px 0 4px;font-size:20px;letter-spacing:-.5px;color:#173e67}
+.series-editorial-heading p{margin:0;color:#647b94;font-size:11px}
+.series-project-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.series-project-card{position:relative;min-height:155px;padding:17px;border:1px solid #d7e5f2;border-radius:17px;background:#ffffffd9;box-shadow:0 8px 24px #174a7810;animation:seriesCardIn .7s .4s both;transition:transform .25s,box-shadow .25s}
+.series-project-card:hover{transform:translateY(-4px);box-shadow:0 14px 28px #174a7820}
+.series-project-featured{border-color:#b6daf4;background:linear-gradient(145deg,#fff,#eaf6ff)}
+.series-project-number,.series-project-foot{font:800 8px sans-serif;letter-spacing:1.6px;color:#4388b8}
+.series-project-card h4{margin:12px 0 6px;color:#174c7d;font-size:15px}
+.series-project-card p{margin:0;color:#5c7189;font-size:11px;line-height:1.8}
+.series-project-foot{display:block;margin-top:15px;color:#83a2bd}
+.series-showcase-bottom{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:19px;padding-top:18px;border-top:1px solid #d9e6f2}
+.series-showcase-bottom>div:first-child{display:grid;gap:3px}
+.series-showcase-bottom .series-label{color:#548bb4}
+.series-showcase-bottom strong{font-size:13px;color:#174c7d}
+.series-showcase-bottom small{font-size:10px;color:#8194a8}
+.series-showcase-actions{display:flex;align-items:center;gap:9px}
+.series-dismiss,.series-visit{border-radius:12px;padding:11px 15px;font-size:11px;font-weight:800;cursor:pointer}
+.series-dismiss{border:1px solid #cbdced;background:#fff;color:#315779}
+.series-visit{border:1px solid #0878ce;background:linear-gradient(110deg,#064b91,#0878ce);color:white;text-decoration:none;box-shadow:0 7px 18px #0878ce35;transition:transform .2s,box-shadow .2s}
+.series-visit:hover{transform:translateY(-2px);box-shadow:0 11px 23px #0878ce55}
+@keyframes seriesShowcaseIn{from{opacity:0;transform:translateY(22px) scale(.965);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes seriesRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes seriesCardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes seriesLightSweep{0%,25%{transform:translateX(-45%)}70%,100%{transform:translateX(45%)}}
+@keyframes seriesOrbit{to{transform:rotate(360deg)}}
+@media(max-width:560px){.series-showcase-overlay{padding:10px}.series-showcase{border-radius:22px}.series-showcase-hero{padding:67px 21px 23px}.series-showcase-topline{padding:20px 21px;font-size:8px}.series-showcase-body{padding:22px 18px}.series-project-grid{grid-template-columns:1fr}.series-project-card{min-height:unset}.series-showcase-bottom{align-items:flex-start;flex-direction:column}.series-showcase-actions{width:100%}.series-dismiss,.series-visit{flex:1;text-align:center}.series-showcase-hero h2{font-size:39px}}
+@media(prefers-reduced-motion:reduce){.series-showcase,.series-brand-mark,.series-showcase-kicker,.series-showcase-hero h2,.series-showcase-tagline,.series-showcase-intro,.series-project-card,.series-orbit,.series-showcase-hero:after{animation:none!important;transition:none!important}}
 </style></head>
 <body><script>window.tiBootStartedAt=Date.now();</script><div id="appLoader" aria-live="polite"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">TALK INSIGHT</div><div class="loader-sub">CONVERSATION INTELLIGENCE</div><div class="loader-track"><i></i></div><div class="loader-status">システムを準備しています…</div></div></div><div id="analysisLoader"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">AI ANALYSIS</div><div class="loader-sub">GEMINI / CONVERSATION ENGINE</div><div class="loader-track"><i></i></div><div class="loader-status" id="analysisLoaderText">会話内容を分析しています…</div></div></div><div id="maintenanceScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#07152b,#0b2d52);color:#e7f4ff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Noto Sans JP',sans-serif"><div style="max-width:560px"><div style="font:700 11px monospace;letter-spacing:4px;color:#64caff">TALK INSIGHT / SYSTEM MAINTENANCE</div><div style="font-size:42px;margin:22px">⚙</div><h1 style="font-size:26px">メンテナンス中</h1><p id="maintenanceText" style="line-height:2;color:#b8d4f2">ただいまメンテナンスを行っています。</p><p style="font:10px monospace;color:#7298c0">PLEASE TRY AGAIN LATER</p></div></div><main class="app">
 <header class="nav"><div class="nav-orbit orbit-one" aria-hidden="true"></div><div class="nav-orbit orbit-two" aria-hidden="true"></div><div class="brand"><div class="logo" id="adminLogo" role="button" tabindex="0" aria-label="TALK INSIGHT 管理メニュー"><svg viewBox="0 0 48 48" role="img" aria-label="音声シンボル"><defs><linearGradient id="audioJubilee" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#8AD8F7"/><stop offset=".38" stop-color="#36B9E9"/><stop offset=".72" stop-color="#0878CE"/><stop offset="1" stop-color="#064B91"/></linearGradient></defs><path class="bubble" d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z"/><path class="wave" d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6"/></svg></div><div><strong>TALK INSIGHT</strong><small>CONVERSATION INTELLIGENCE</small></div></div><div class="nav-actions"><button class="tutorial-help" id="openSeriesIntro" type="button" onclick="document.getElementById('seriesAppModal').style.display='grid';document.body.style.overflow='hidden'">系列アプリ</button><button class="tutorial-help" id="openTutorial" type="button">使い方</button><button class="settings-toggle" id="openSettings" aria-label="設定を開く"><span class="settings-glyph" aria-hidden="true"></span></button><div class="livepill">SYSTEM READY</div></div></header>
@@ -923,13 +975,33 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 <button class="primary" id="privacyAgreeStart" type="button">同意して開始</button>
 <button class="softbtn" id="privacyLocalStart" type="button">同意せず開始（ローカル分析）</button>
 </div></section></div>
-<div id="seriesAppModal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(4,20,43,.78);backdrop-filter:blur(12px);padding:18px;overflow:auto;place-items:center" onclick="if(event.target===this){this.style.display='none';document.body.style.overflow=''}"><section role="dialog" aria-modal="true" aria-labelledby="seriesAppTitle" style="position:relative;width:min(100%,580px);margin:auto;padding:28px;border-radius:26px;background:linear-gradient(145deg,#fff,#eef7ff 65%,#e0f4ff);color:#15395f;box-shadow:0 30px 90px #00183288;border:1px solid white"><button type="button" aria-label="閉じる" onclick="document.getElementById('seriesAppModal').style.display='none';document.body.style.overflow=''" style="position:absolute;right:16px;top:14px;border:0;background:#e7f1fc;border-radius:50%;width:36px;height:36px;font-size:24px;color:#24527c;cursor:pointer">×</button><div style="font:800 10px sans-serif;letter-spacing:2px;color:#0878ce">TALK INSIGHT / RELATED SERVICE</div><div style="display:inline-block;margin-top:14px;padding:6px 10px;border-radius:20px;background:#e5f1ff;color:#1765a5;font-size:10px;font-weight:800">DEVELOPED WITH OUR CREATIVE TEAM</div><h2 id="seriesAppTitle" style="font-size:30px;line-height:1.2;margin:14px 0 10px;color:#123f70">Talk Ready Ultra</h2><p style="font-size:13px;line-height:1.9;color:#425b76;margin:0">TALK INSIGHTと同じ開発仲間が制作した系列アプリです。英語での会話練習や表現の準備をサポートし、話す前の準備から実際の会話の振り返りまでをつなぎます。</p><div style="margin:20px 0;padding:17px;border:1px solid #dce7f3;border-radius:17px;background:white"><h3 style="font-size:13px;margin:0 0 12px;color:#203c62">2つのアプリの使い分け</h3><b style="font-size:13px;color:#1765a5">Talk Ready Ultra</b><p style="font-size:12px;color:#526a87">英語表現や会話の準備をして、話す力を伸ばす。</p><hr><b style="font-size:13px;color:#1765a5">TALK INSIGHT</b><p style="font-size:12px;color:#526a87">実際の会話を分析し、話し方やコミュニケーションを振り返る。</p></div><div style="padding:12px 14px;border-radius:13px;background:#f3f8ff;color:#647b94;font-size:11px">外部サイトを新しいタブで開きます<br><b>talk-ready-ultra.web.app</b></div><div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px"><button type="button" onclick="document.getElementById('seriesAppModal').style.display='none';document.body.style.overflow=''" style="border:1px solid #cbdced;background:white;color:#315779;border-radius:12px;padding:12px 18px;font-weight:700">閉じる</button><a href="https://talk-ready-ultra.web.app/" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(110deg,#064b91,#0878ce);color:white;text-decoration:none;border-radius:12px;padding:12px 18px;font-weight:800;font-size:12px">Talk Ready Ultraを開く ↗</a></div></section></div>
+<div id="seriesAppModal" class="series-showcase-overlay" style="display:none" onclick="if(event.target===this){this.style.display='none';document.body.style.overflow=''}">
+<section class="series-showcase" role="dialog" aria-modal="true" aria-labelledby="seriesAppTitle">
+<button class="series-showcase-close" type="button" aria-label="閉じる" onclick="document.getElementById('seriesAppModal').style.display='none';document.body.style.overflow=''">×</button>
+<div class="series-showcase-topline"><span>TALK INSIGHT PRESENTS</span><span class="series-showcase-index">01 / RELATED PROJECT</span></div>
+<div class="series-showcase-hero">
+<div class="series-orbit orbit-one"></div><div class="series-orbit orbit-two"></div>
+<div class="series-brand-mark"><span class="series-brand-symbol">TR</span><span class="series-brand-caption">A COMPANION PROJECT</span></div>
+<div class="series-showcase-kicker">ENGLISH LEARNING EXPERIENCE</div>
+<h2 id="seriesAppTitle">Talk Ready <em>Ultra</em></h2>
+<p class="series-showcase-tagline">PREPARE. PRACTICE. COMMUNICATE.</p>
+<div class="series-showcase-intro"><span class="series-label">FROM THE SAME CREATIVE TEAM</span><p>TALK INSIGHTと同じ開発仲間から生まれた、もうひとつのプロジェクト。英語で伝えるための準備と練習をサポートする、系列サービスです。</p></div>
+</div>
+<div class="series-showcase-body">
+<div class="series-editorial-heading"><span>OUR PROJECTS</span><h3>話す準備から、会話の振り返りまで。</h3><p>目的に合わせて、2つのサービスを使い分けられます。</p></div>
+<div class="series-project-grid">
+<article class="series-project-card series-project-featured"><div class="series-project-number">01 / PREPARE</div><h4>Talk Ready Ultra</h4><p>英語表現や会話の準備を通して、自分の言葉で伝える力を磨く。</p><span class="series-project-foot">ENGLISH PRACTICE</span></article>
+<article class="series-project-card"><div class="series-project-number">02 / REFLECT</div><h4>TALK INSIGHT</h4><p>実際の会話を分析し、話し方やコミュニケーションを振り返る。</p><span class="series-project-foot">CONVERSATION ANALYSIS</span></article>
+</div>
+<div class="series-showcase-bottom"><div><span class="series-label">EXPLORE THE PROJECT</span><strong>Talk Ready Ultra</strong><small>talk-ready-ultra.web.app</small></div><div class="series-showcase-actions"><button type="button" class="series-dismiss" onclick="document.getElementById('seriesAppModal').style.display='none';document.body.style.overflow=''">閉じる</button><a href="https://talk-ready-ultra.web.app/" target="_blank" rel="noopener noreferrer" class="series-visit">サービスを見る <span>↗</span></a></div></div>
+</div>
+</section></div>
 <div class="feedback-backdrop" id="feedbackModal" hidden><section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
 <div class="feedback-dialog-top"><div><span class="feedback-kicker">TALK INSIGHT / FEEDBACK</span><span class="feedback-step">YOUR VOICE MATTERS</span></div><button class="feedback-close" id="closeFeedback" type="button" aria-label="閉じる">×</button></div>
 <div class="feedback-symbol" aria-hidden="true">TI</div><h2 id="feedbackTitle">ご意見・フィードバック</h2><p class="feedback-description">TALK INSIGHTをより良くするため、ご意見をお聞かせください。</p>
 <label class="feedback-label" for="feedbackType">報告の種類</label><select id="feedbackType" class="feedback-control"><option>不具合報告</option><option>機能追加の提案</option><option>その他の要望</option></select>
 <div class="feedback-label-row"><label class="feedback-label" for="feedbackMessage">内容</label><span id="feedbackCount">0 / 3000</span></div><textarea id="feedbackMessage" class="feedback-control feedback-message" rows="6" maxlength="3000" placeholder="起きたこと・追加してほしい機能などを具体的に入力してください。"></textarea>
-<div class="feedback-version" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:11px 13px;border:1px solid rgba(75,105,170,.18);border-radius:10px;background:rgba(235,244,255,.7);color:#334b70;font-size:12px"><span>アプリのバージョン</span><strong id="feedbackVersion">Beta 1.0.18</strong></div>
+<div class="feedback-version" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:11px 13px;border:1px solid rgba(75,105,170,.18);border-radius:10px;background:rgba(235,244,255,.7);color:#334b70;font-size:12px"><span>アプリのバージョン</span><strong id="feedbackVersion">Beta 1.0.19</strong></div>
 <div class="feedback-privacy"><span>i</span><p>名前・メールアドレス・録音データは送信されません。バージョン情報は不具合調査のため送信されます。</p></div><p id="feedbackStatus" class="feedback-status" aria-live="polite">内容を5文字以上入力すると送信できます。</p><button class="feedback-submit" id="sendFeedback" type="button" disabled>送信する →</button></section></div>
 <div class="tutorial-backdrop" id="tutorial" hidden>
  <section class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" aria-describedby="tutorialText">
@@ -1478,7 +1550,7 @@ const help=document.createElement('div');help.className='settings-card';help.inn
 const external=document.createElement('div');external.className='settings-card';external.innerHTML='<h3>外部リンク</h3><p>関連するWebアプリを開きます。</p><div class="settings-support-actions"><a class="softbtn" href="https://talk-ready-ultra.web.app/" target="_blank" rel="noopener noreferrer">Talk Ready Ultra Web App ↗</a></div>';panels.support.append(external);
 layout.append(nav,content);root.append(layout);
 document.getElementById('settingsOpenTutorial')?.addEventListener('click',()=>document.getElementById('openTutorial')?.click());
-panels.about.querySelectorAll('.settings-line').forEach(row=>{if(row.querySelector('span')?.textContent.trim()==='バージョン'){const value=row.querySelector('b');if(value)value.textContent='Beta 1.0.18';}});
+panels.about.querySelectorAll('.settings-line').forEach(row=>{if(row.querySelector('span')?.textContent.trim()==='バージョン'){const value=row.querySelector('b');if(value)value.textContent='Beta 1.0.19';}});
 const open=document.getElementById('openFeedback');open?.addEventListener('click',()=>{const m=document.getElementById('feedbackModal');m.hidden=false;document.body.style.overflow='hidden';document.getElementById('feedbackType').focus()});
 })();
 </script>
