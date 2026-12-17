@@ -875,7 +875,7 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 <div class="field" id="customThemeField" style="display:none"><label>テーマを入力</label><input id="customTheme" maxlength="80" placeholder="話したい内容を入力してください"></div>
 <div class="field"><label>会話時間</label><select id="duration"><option value="60">1分</option><option value="180" selected>3分</option><option value="300">5分</option><option value="600">10分</option><option value="custom">カスタム</option></select></div><div class="field" id="customDurationField" style="display:none"><label for="customDuration">時間を分単位で入力（1〜180分）</label><input id="customDuration" type="number" min="1" max="180" step="1" value="15" inputmode="numeric" placeholder="例：7"></div></div>
 </div></div>
-<label class="privacy-consent"><input type="checkbox" id="privacyConsent"> <span>AI採点時に会話ログ・話者名・テーマ・時間がCloudflare Worker経由でGeminiへ送信されることを理解しました。同意しない場合はローカル分析を利用できます。</span></label><button class="primary" id="start">START CONVERSATION</button>
+<button class="primary" id="start">START CONVERSATION</button>
 <p class="hint">教室では1グループにつき1台で利用してください。端末をグループの中央に置き、会話開始時のマイク確認後、話者1・話者2を切り替えて記録します。音声認識が使えない場合は手動入力に切り替わります。</p>
 </section>
 <section id="record" class="glass panel record"><div class="heading">03 / LIVE CONVERSATION</div><div id="talkReadyLiveSlot" class="talk-ready-live-slot" hidden><div class="talk-ready-live-heading"><span>TALK READY / LIVE REFERENCE</span><small>採点中も英文・日本語訳を確認できます</small></div></div><div id="activeTopic" style="margin:8px 0 14px;font-size:11px;font-weight:800;letter-spacing:.7px;color:#405b9c"></div><div class="record-ring"><div><div class="mic">REC</div><div id="timer" class="timer">00:00</div><div class="rec-label">RECORDING</div></div></div>
@@ -898,6 +898,16 @@ body:before{opacity:.22;background-image:radial-gradient(rgba(255,255,255,.98) 1
 <div class="feedback" id="manualAI" style="display:none"><h3>CHATGPT HANDOFF / API不要の採点</h3><p>①採点指示をコピー → ②ChatGPTを開いて貼り付け → ③返ってきたJSONを下に貼り付けて反映。</p><div class="record-controls"><button class="softbtn" id="copyPrompt">採点指示をコピー</button><button class="softbtn" id="openChatGPT">ChatGPTを開く</button></div><textarea id="aiReply" rows="7" placeholder="ChatGPTの回答（JSON）をここに貼り付け" style="width:100%;margin-top:12px;padding:13px;border:1px solid rgba(255,255,255,.8);border-radius:13px;background:rgba(255,255,255,.48);font:12px monospace;color:var(--ink)"></textarea><button class="primary" id="applyAI" style="margin-top:10px">採点結果を反映</button><textarea id="promptText" aria-label="採点指示" readonly style="position:absolute;left:-9999px;top:-9999px"></textarea></div><button class="primary" id="retry" style="margin-top:18px">NEW CONVERSATION</button></section>
 <section id="settings" class="glass panel settings-screen" style="display:none"><div class="settings-head"><div><div class="heading">SYSTEM PREFERENCES</div><h2 style="margin:0 0 5px">設定</h2><p class="hint" style="margin:0">アプリの動作や情報を管理します。</p></div><button class="softbtn" id="closeSettings">← 戻る</button></div><div class="settings-card"><h3>プライバシー・データ管理</h3><p>成績履歴はこの端末のブラウザ内に最大30件保存されます。音声そのものは保存せず、波形はマイク音量をブラウザ内でリアルタイム解析して表示します。文字起こしログを採点に使用します。AI採点では会話ログ等が外部AIへ送信されます。</p><div class="settings-line"><span>保存先</span><b>この端末のブラウザ内</b></div><div class="record-controls"><button class="softbtn" id="exportHistory">成績履歴を書き出す</button><button class="softbtn" id="clearHistory">成績履歴をすべて削除</button></div><p id="privacyStatus" aria-live="polite"></p></div><div class="settings-card"><h3>評価方法</h3><p>通常はGemini AIが会話ログを読み取り、会話の長さや文字起こしの誤りにも配慮して評価します。AIに接続できない場合は、ブラウザ内のルールベース採点に自動で切り替わります。</p><div class="settings-line"><span>通常の採点</span><b>Gemini AI（Cloudflare Worker経由）</b></div><div class="settings-line"><span>AI利用不可の場合</span><b>ローカル自動分析</b></div><div class="settings-line"><span>AI採点時の送信内容</span><b>会話ログ・話者名・テーマ・時間</b></div><div class="settings-line"><span>AIモデル</span><b>Gemini 2.5 Flash（初期設定）</b></div><p style="margin-top:10px">AI採点では会話ログがCloudflare Workerを経由してGemini APIへ送信されます。ローカル採点に切り替わった場合は外部AIへ送信せず、発言回数・質問・反応表現・文章の特徴などを使った簡易的な参考評価になります。</p><h3 style="margin-top:18px">評価項目</h3><p>自然な表現／対話のバランス／質問する力／聞いて返す力／話題を広げる力の5項目を、それぞれ100点満点で評価します。総合点も100点満点です。</p><p>ランクは総合点・各項目とも同じ基準で表示します。</p><div class="settings-line"><span>S</span><b>95〜100点</b></div><div class="settings-line"><span>A+ / A / A−</span><b>90〜94 / 85〜89 / 80〜84点</b></div><div class="settings-line"><span>B+ / B / B−</span><b>75〜79 / 70〜74 / 65〜69点</b></div><div class="settings-line"><span>C+ / C / C−</span><b>60〜64 / 55〜59 / 50〜54点</b></div><div class="settings-line"><span>D+ / D / D−</span><b>45〜49 / 40〜44 / 35〜39点</b></div><div class="settings-line"><span>F</span><b>0〜34点</b></div></div><div class="settings-card"><h3>アプリとして使う</h3><p>対応ブラウザではホーム画面に追加してアプリのように起動できます。通信が必要な機能もあります。</p><button class="softbtn" id="installPWA">ホーム画面への追加方法</button></div><div class="settings-card"><h3>このアプリについて</h3><p>バージョン情報、更新履歴、クレジットを確認できます。</p><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="softbtn" href="./updates.html" style="display:inline-block;text-decoration:none">更新履歴</a><a class="softbtn" href="./credits.html" style="display:inline-block;text-decoration:none">クレジット</a></div></div><div class="settings-card about-card"><h3>アプリ情報</h3><div class="settings-line"><span>アプリ名</span><b>TALK INSIGHT</b></div><div class="settings-line"><span>エディション</span><b>Conversation Intelligence</b></div><div class="settings-line"><span>バージョン</span><b>Beta 1.0.3</b></div><div class="settings-line"><span>AI採点方式</span><b>Gemini AI＋ローカル自動分析</b></div></div></section>
 
+<div class="feedback-backdrop" id="privacyConsentModal" hidden><section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="privacyConsentTitle">
+<div class="feedback-dialog-top"><div><span class="feedback-kicker">TALK INSIGHT / PRIVACY</span><span class="feedback-step">DATA & AI CONSENT</span></div><button class="feedback-close" id="closePrivacyConsent" type="button" aria-label="閉じる">×</button></div>
+<h2 id="privacyConsentTitle">AI採点についての確認</h2>
+<p class="feedback-description">AI採点を利用する場合、会話ログ・話者名・テーマ・時間がCloudflare Worker経由でGeminiに送信され、分析に使われます。録音音声そのものは保存・送信せず、音声認識されたテキストを分析します。</p>
+<p class="feedback-description">同意しない場合も、ローカル分析で会話を開始できます。</p>
+<div class="settings-support-actions" style="display:grid;gap:9px;margin-top:20px">
+<button class="primary" id="privacyAgreeStart" type="button">同意して開始</button>
+<button class="softbtn" id="privacyLocalStart" type="button">同意せず開始（ローカル分析）</button>
+<button class="softbtn" id="privacyNeverShow" type="button">次からは表示しない（ローカル分析で開始）</button>
+</div></section></div>
 <div class="feedback-backdrop" id="feedbackModal" hidden><section class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle">
 <div class="feedback-dialog-top"><div><span class="feedback-kicker">TALK INSIGHT / FEEDBACK</span><span class="feedback-step">YOUR VOICE MATTERS</span></div><button class="feedback-close" id="closeFeedback" type="button" aria-label="閉じる">×</button></div>
 <div class="feedback-symbol" aria-hidden="true">TI</div><h2 id="feedbackTitle">ご意見・フィードバック</h2><p class="feedback-description">TALK INSIGHTをより良くするため、ご意見をお聞かせください。</p>
@@ -1037,7 +1047,6 @@ function startWaveform(stream){
  }catch(error){console.warn("Live waveform unavailable",error);if(state)state.textContent="波形を利用できません";if(panel)panel.classList.add("is-unavailable")}
 }
 async function start(){
- window.tiLocalOnly=!$("privacyConsent").checked;
  if($("theme").value==="その他"&&!$("customTheme").value.trim()){$("customTheme").focus();alert("その他のテーマを入力してください。");return}
  if($("duration").value==="custom"){const mins=Number($("customDuration").value);if(!Number.isInteger(mins)||mins<1||mins>180){$("customDuration").focus();alert("会話時間は1〜180分の整数で入力してください。");return}}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -1272,6 +1281,25 @@ function syncPlayMode(){const solo=$('playMode').value==='solo';$('name2Field').
 function syncTheme(){const custom=$('theme').value==='その他';$('customThemeField').style.display=custom?'block':'none';$('customTheme').required=custom}
 function syncDuration(){const custom=$('duration').value==='custom';$('customDurationField').style.display=custom?'block':'none';$('customDuration').required=custom}
 $('playMode').onchange=syncPlayMode;$('theme').onchange=syncTheme;$('duration').onchange=syncDuration;syncPlayMode();syncTheme();syncDuration();
+const privacyModal=$('privacyConsentModal');
+function closePrivacyModal(){privacyModal.hidden=true;document.body.style.overflow=''}
+function beginAfterConsent(localOnly,neverShow=false){
+ window.tiLocalOnly=localOnly;
+ if(neverShow){try{localStorage.setItem('tiConsentPromptDismissed','1')}catch(e){}}
+ closePrivacyModal();
+ start();
+}
+$('start').onclick=()=>{
+ let dismissed=false;try{dismissed=localStorage.getItem('tiConsentPromptDismissed')==='1'}catch(e){}
+ if(dismissed){beginAfterConsent(true);return}
+ privacyModal.hidden=false;document.body.style.overflow='hidden';
+};
+$('closePrivacyConsent').onclick=closePrivacyModal;
+privacyModal.addEventListener('click',e=>{if(e.target===privacyModal)closePrivacyModal()});
+$('privacyAgreeStart').onclick=()=>beginAfterConsent(false);
+$('privacyLocalStart').onclick=()=>beginAfterConsent(true);
+$('privacyNeverShow').onclick=()=>beginAfterConsent(true,true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!privacyModal.hidden)closePrivacyModal()});
 $('addManualTurn').onclick=addManualTurn;$('manualText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addManualTurn()}});$('replayStart').onclick=replayStart;$('replayStop').onclick=replayStop;$('start').onclick=start;$('finish').onclick=finish;$('cancel').onclick=()=>{clearInterval(timer);stopRecognition();stopWaveform();restoreTalkReadyAfterScoring();$('record').classList.remove('show');$('setup').style.display='block'};$('retry').onclick=()=>{$('result').classList.remove('show');$('setup').style.display='block'};
 
 const tutorialSteps=[
@@ -1402,7 +1430,7 @@ const help=document.createElement('div');help.className='settings-card';help.inn
 const external=document.createElement('div');external.className='settings-card';external.innerHTML='<h3>外部リンク</h3><p>関連するWebアプリを開きます。</p><div class="settings-support-actions"><a class="softbtn" href="https://talk-ready-ultra.web.app/" target="_blank" rel="noopener noreferrer">Talk Ready Ultra Web App ↗</a></div>';panels.support.append(external);
 layout.append(nav,content);root.append(layout);
 document.getElementById('settingsOpenTutorial')?.addEventListener('click',()=>document.getElementById('openTutorial')?.click());
-panels.about.querySelectorAll('.settings-line').forEach(row=>{if(row.querySelector('span')?.textContent.trim()==='バージョン'){const value=row.querySelector('b');if(value)value.textContent='Beta 1.0.9';}});
+panels.about.querySelectorAll('.settings-line').forEach(row=>{if(row.querySelector('span')?.textContent.trim()==='バージョン'){const value=row.querySelector('b');if(value)value.textContent='Beta 1.0.10';}});
 const open=document.getElementById('openFeedback');open?.addEventListener('click',()=>{const m=document.getElementById('feedbackModal');m.hidden=false;document.body.style.overflow='hidden';document.getElementById('feedbackType').focus()});
 })();
 </script>
