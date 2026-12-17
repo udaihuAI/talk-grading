@@ -1511,4 +1511,5 @@ const open=document.getElementById('openFeedback');open?.addEventListener('click
 
 <script>
 (function(){function initSeriesIntro(){const modal=document.getElementById("seriesAppModal");if(!modal)return;function show(){modal.hidden=false;modal.style.display="grid";document.body.style.overflow="hidden";}function hide(){modal.hidden=true;modal.style.display="none";document.body.style.overflow="";}document.addEventListener("click",function(e){const open=e.target.closest("#openSeriesIntro");if(open){e.preventDefault();show();return;}if(e.target.closest("#closeSeriesIntro")||e.target.closest("#closeSeriesIntroBottom")||e.target===modal){hide();}});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!modal.hidden)hide();});}if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",initSeriesIntro,{once:true});}else{initSeriesIntro();}})();
-</script>\n</body></html>
+</script>
+</body></html>
