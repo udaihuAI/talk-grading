@@ -1,6 +1,6 @@
 importScripts('./version.js');
 const CACHE='talk-insight-cache-'+self.TALK_INSIGHT_VERSION.number;
-const CORE=['./','./index.html','./manifest.json','./version.js','./icon.svg','./updates.html','./credits.html','./privacy.html','./help.html'];
+const CORE=['./','./index.html','./manifest.json','./version.js','./icon.svg','./apple-touch-icon.png','./updates.html','./credits.html','./privacy.html','./help.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{
