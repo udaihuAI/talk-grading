@@ -1399,9 +1399,10 @@ panels.design.append(motion);
 
 const support=document.createElement('div');support.className='settings-card';support.innerHTML='<h3>ご意見・不具合を送る</h3><p>不具合報告、機能追加の提案、その他の要望を送信できます。</p><button class="primary" id="openFeedback" type="button" style="max-width:280px">フィードバックを送る</button><p style="font-size:10px;margin-top:9px">名前・メールアドレス・録音データは送信されません。</p>';panels.support.append(support);
 const help=document.createElement('div');help.className='settings-card';help.innerHTML='<h3>ヘルプ・更新情報</h3><p>使い方やアプリの変更内容を確認できます。</p><div class="settings-support-actions"><button class="softbtn" id="settingsOpenTutorial" type="button">はじめてガイド</button><a class="softbtn" href="./help.html">詳しいヘルプ</a><a class="softbtn" href="./updates.html">更新履歴</a><a class="softbtn" href="./credits.html">クレジット</a></div>';panels.support.append(help);
+const external=document.createElement('div');external.className='settings-card';external.innerHTML='<h3>外部リンク</h3><p>関連するWebアプリを開きます。</p><div class="settings-support-actions"><a class="softbtn" href="https://talk-ready-ultrawebapp/" target="_blank" rel="noopener noreferrer">Talk Ready Ultra Web App ↗</a></div>';panels.support.append(external);
 layout.append(nav,content);root.append(layout);
 document.getElementById('settingsOpenTutorial')?.addEventListener('click',()=>document.getElementById('openTutorial')?.click());
-panels.about.querySelectorAll('.settings-line').forEach(row=>{if(row.querySelector('span')?.textContent.trim()==='バージョン'){const value=row.querySelector('b');if(value)value.textContent='Beta 1.0.8';}});
+panels.about.querySelectorAll('.settings-line').forEach(row=>{if(row.querySelector('span')?.textContent.trim()==='バージョン'){const value=row.querySelector('b');if(value)value.textContent='Beta 1.0.9';}});
 const open=document.getElementById('openFeedback');open?.addEventListener('click',()=>{const m=document.getElementById('feedbackModal');m.hidden=false;document.body.style.overflow='hidden';document.getElementById('feedbackType').focus()});
 })();
 </script>
