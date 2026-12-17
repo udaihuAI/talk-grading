@@ -13,9 +13,7 @@
       "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
-  ],
-  "version": "1.1.0",
-  "version_name": "Beta 1.1.0"
+  ]
 }
