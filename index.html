@@ -962,6 +962,43 @@ body.ti-high-contrast p,body.ti-high-contrast label,body.ti-high-contrast small,
 .ti-report-name-option{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:11px;color:var(--muted)}
 .ti-report-name-option input{width:17px;height:17px;accent-color:#0878ce}
 *:focus-visible{outline:3px solid #0878ce!important;outline-offset:3px!important}button,a,input,select,textarea{scroll-margin-top:16px}
+
+/* Beta 1.1.1 — Jubilee Blue design system foundation */
+:root{--ti-navy:#123b68;--ti-blue:#075da8;--ti-blue-strong:#064b91;--ti-sky:#36a9d8;--ti-ink:#172b43;--ti-muted:#536981;--ti-glass:rgba(248,252,255,.62);--ti-glass-strong:rgba(255,255,255,.82);--ti-border:rgba(255,255,255,.84);--ti-shadow:0 22px 64px rgba(13,55,99,.13);--ink:var(--ti-ink);--muted:var(--ti-muted);--blue:var(--ti-blue);--cyan:var(--ti-sky);--glass:var(--ti-glass);--line:var(--ti-border);--shadow:var(--ti-shadow)}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{color:var(--ti-ink);background:radial-gradient(ellipse at 12% 5%,rgba(112,190,239,.36),transparent 34%),radial-gradient(ellipse at 88% 18%,rgba(120,166,226,.26),transparent 31%),radial-gradient(ellipse at 50% 100%,rgba(105,190,204,.2),transparent 42%),linear-gradient(135deg,#eaf4ff 0%,#dceafb 48%,#e9f4f8 100%);background-attachment:fixed}
+body:before{opacity:.17;background-image:radial-gradient(rgba(255,255,255,.95) .8px,transparent .8px);background-size:24px 24px}
+.app{max-width:1180px;padding-left:clamp(14px,3vw,30px);padding-right:clamp(14px,3vw,30px)}
+.nav{margin-bottom:clamp(28px,4vw,46px)}
+.logo{color:#fff;background:linear-gradient(145deg,#0b69b1,#064b91);border:1px solid rgba(255,255,255,.82);box-shadow:0 9px 23px rgba(6,75,145,.24),inset 0 1px rgba(255,255,255,.34)}
+.brand strong{color:#123b68;letter-spacing:2.1px}.brand small{color:#5d7894}
+.livepill{color:#17634e;background:rgba(239,251,246,.78);border-color:rgba(255,255,255,.9)}
+.hero{margin-bottom:clamp(25px,3vw,38px)}.eyebrow{color:#28618f}
+.hero h1{background:linear-gradient(100deg,#064b91 0%,#0878b9 54%,#3d83a5 100%);background-clip:text;-webkit-background-clip:text}
+.hero p{color:#506982}
+.glass{background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.82);box-shadow:0 22px 64px rgba(13,55,99,.13),inset 0 1px 0 rgba(255,255,255,.92);border-radius:26px;backdrop-filter:blur(28px) saturate(155%);-webkit-backdrop-filter:blur(28px) saturate(155%)}
+.panel{padding:clamp(18px,3vw,30px)}.panel:before{background:rgba(255,255,255,.42)}
+.tabs{gap:9px;flex-wrap:wrap}.tab{border-color:rgba(255,255,255,.88);background:rgba(255,255,255,.48);color:#49647e}
+.tab.active{color:#064b91;background:rgba(255,255,255,.9);border-color:#fff;box-shadow:0 7px 20px rgba(6,75,145,.13)}
+.heading{color:#15568d}.field label{color:#405a74;font-weight:650}
+.field input,.field select{border-color:rgba(155,190,219,.52);background:rgba(255,255,255,.76);color:#172b43}
+.field input:focus,.field select:focus{border-color:#2389c7;box-shadow:0 0 0 4px rgba(35,137,199,.14)}
+.topic{border-color:rgba(255,255,255,.9);background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(226,241,253,.68));box-shadow:inset 0 1px 0 #fff,0 8px 22px rgba(19,73,120,.055)}
+.topic small,.feedback h3{color:#17669f}.topic h3{color:#173f67}.topic p,.hint{color:#4d637a}
+.softbtn,.speaker{border-color:rgba(255,255,255,.9);background:rgba(255,255,255,.68);color:#315779}
+.softbtn:hover,.speaker:hover{background:rgba(255,255,255,.94)}
+.primary{background:linear-gradient(105deg,#064b91 0%,#0878b9 58%,#279bbd 100%);border-color:rgba(255,255,255,.8);box-shadow:0 10px 26px rgba(6,75,145,.22)}
+.primary:hover{box-shadow:0 14px 30px rgba(6,75,145,.28)}
+.record-ring{background:radial-gradient(circle at 32% 25%,#fff,rgba(205,229,249,.88));border-color:#fff}
+.timer,.score{color:#075da8}.speaker.active{background:#e5f2ff;border-color:#7db8e1;color:#064b91}
+.stat,.feedback,.config,.transcript{border-color:rgba(255,255,255,.88);background:rgba(255,255,255,.62)}
+.stat b{color:#075da8}.feedback h3{color:#15568d}.feedback p,.feedback li{color:#40566f}
+.settings-card{border-color:rgba(255,255,255,.88)}.settings-menu-item.active,.settings-menu-item:hover{border-color:#82c5e8;box-shadow:0 7px 20px rgba(6,75,145,.11)}
+.ti-network-status{box-shadow:0 8px 24px rgba(13,55,99,.12)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(8,120,185,.62)!important;outline-offset:3px!important}
+@media(max-width:720px){.app{padding-top:18px}.glass{border-radius:22px}.nav{margin-bottom:30px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style></head>
 <body><script>window.tiBootStartedAt=Date.now();</script><div id="appLoader" aria-live="polite"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">TALK INSIGHT</div><div class="loader-sub">CONVERSATION INTELLIGENCE</div><div class="loader-track"><i></i></div><div class="loader-status">システムを準備しています…</div></div></div><div id="analysisLoader"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">AI ANALYSIS</div><div class="loader-sub">GEMINI / CONVERSATION ENGINE</div><div class="loader-track"><i></i></div><div class="loader-status" id="analysisLoaderText">会話内容を分析しています…</div></div></div><div id="maintenanceScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#07152b,#0b2d52);color:#e7f4ff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Noto Sans JP',sans-serif"><div style="max-width:560px"><div style="font:700 11px monospace;letter-spacing:4px;color:#64caff">TALK INSIGHT / SYSTEM MAINTENANCE</div><div style="font-size:42px;margin:22px">⚙</div><h1 style="font-size:26px">メンテナンス中</h1><p id="maintenanceText" style="line-height:2;color:#b8d4f2">ただいまメンテナンスを行っています。</p><p style="font:10px monospace;color:#7298c0">PLEASE TRY AGAIN LATER</p></div></div><main class="app">
 <header class="nav"><div class="nav-orbit orbit-one" aria-hidden="true"></div><div class="nav-orbit orbit-two" aria-hidden="true"></div><div class="brand"><div class="logo" id="adminLogo" role="button" tabindex="0" aria-label="TALK INSIGHT 管理メニュー"><svg viewBox="0 0 48 48" role="img" aria-label="音声シンボル"><defs><linearGradient id="audioJubilee" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#8AD8F7"/><stop offset=".38" stop-color="#36B9E9"/><stop offset=".72" stop-color="#0878CE"/><stop offset="1" stop-color="#064B91"/></linearGradient></defs><path class="bubble" d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z"/><path class="wave" d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6"/></svg></div><div><strong>TALK INSIGHT</strong><small>CONVERSATION INTELLIGENCE</small></div></div><div class="nav-actions"><button class="tutorial-help" id="openSeriesIntro" type="button" onclick="document.getElementById('seriesAppModal').style.display='grid';document.body.style.overflow='hidden'">系列アプリ</button><button class="tutorial-help" id="openTutorial" type="button">使い方</button><button class="settings-toggle" id="openSettings" aria-label="設定を開く"><span class="settings-glyph" aria-hidden="true"></span></button><div class="livepill">SYSTEM READY</div></div></header>
