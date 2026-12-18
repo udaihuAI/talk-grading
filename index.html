@@ -1085,6 +1085,53 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(prefers-reduced-motion:reduce){#result .metric-track i{animation:none}}
 
+
+/* Beta 1.1.4 — settings workspace refinement */
+.settings-screen{overflow:hidden}
+.settings-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid rgba(91,139,177,.2)}
+.settings-head h2{color:#164c7c;letter-spacing:.3px}
+.settings-layout{display:grid;grid-template-columns:205px minmax(0,1fr);gap:18px;align-items:start}
+.settings-menu{position:sticky;top:16px;display:grid;gap:7px;padding:9px;border:1px solid rgba(255,255,255,.8);border-radius:18px;background:rgba(255,255,255,.42)}
+.settings-menu-item{display:grid;grid-template-columns:27px 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;min-height:55px;padding:9px 10px;border:1px solid transparent;border-radius:12px;background:transparent;text-align:left;cursor:pointer;transition:background .18s,border-color .18s,box-shadow .18s}
+.settings-menu-item>span{grid-row:1/3;display:grid;width:25px;height:25px;place-items:center;border-radius:8px;background:rgba(255,255,255,.68);color:#4b83aa;font-size:9px;font-weight:850}
+.settings-menu-item b{color:#315779;font-size:11px}
+.settings-menu-item small{color:#7890a7;font-size:9px}
+.settings-menu-item.active{background:rgba(255,255,255,.85);border-color:rgba(130,197,232,.65);box-shadow:0 6px 18px rgba(6,75,145,.08)}
+.settings-menu-item.active>span{background:#e4f3ff;color:#075da8}
+.settings-content{min-width:0}
+.settings-category{display:none;gap:12px}
+.settings-category.active{display:grid;animation:tiSettingsIn .24s ease both}
+.settings-category-head{padding:5px 2px 8px}
+.settings-category-head>span{color:#4b83aa;font-size:8px;font-weight:850;letter-spacing:2px}
+.settings-category-head h3{margin:6px 0 3px;color:#164c7c;font-size:19px}
+.settings-category-head p{margin:0;color:#71879b;font-size:10px}
+.settings-content .settings-card{margin:0;padding:18px;border-radius:17px;background:rgba(255,255,255,.68);box-shadow:inset 0 1px #fff,0 7px 20px rgba(13,55,99,.035)}
+.settings-content .settings-card h3{color:#1b5a8a;font-size:12px;letter-spacing:.3px}
+.settings-content .settings-card p{color:#526b83;line-height:1.9}
+.settings-line{border-bottom-color:rgba(105,151,186,.18)}
+.settings-line b{color:#214f76}
+.settings-support-actions{display:flex;gap:8px;flex-wrap:wrap}
+.settings-support-actions>*{text-decoration:none}
+.settings-search{border-color:rgba(143,185,214,.45);background:rgba(255,255,255,.78)}
+.settings-search-status{color:#54748f}
+.ti-motion-row{border-color:rgba(112,158,191,.2)!important;background:rgba(255,255,255,.48)!important}
+.ti-motion-toggle{border-color:#9bc9e3!important;background:#e9f6ff!important;color:#075da8!important}
+@keyframes tiSettingsIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .settings-layout{grid-template-columns:1fr;gap:12px}
+ .settings-menu{position:static;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px}
+ .settings-menu-item{min-height:55px;grid-template-columns:1fr;grid-template-rows:auto auto;gap:3px;padding:8px 6px;text-align:center}
+ .settings-menu-item>span{grid-row:auto;width:22px;height:20px;margin:auto}
+ .settings-menu-item b{font-size:10px}
+ .settings-menu-item small{font-size:8px}
+}
+@media(max-width:480px){
+ .settings-head{align-items:flex-start}
+ .settings-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .settings-content .settings-card{padding:15px}
+}
+@media(prefers-reduced-motion:reduce){.settings-category.active{animation:none}}
+
 </style></head>
 <body><script>window.tiBootStartedAt=Date.now();</script><div id="appLoader" aria-live="polite"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">TALK INSIGHT</div><div class="loader-sub">CONVERSATION INTELLIGENCE</div><div class="loader-track"><i></i></div><div class="loader-status">システムを準備しています…</div></div></div><div id="analysisLoader"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">AI ANALYSIS</div><div class="loader-sub">GEMINI / CONVERSATION ENGINE</div><div class="loader-track"><i></i></div><div class="loader-status" id="analysisLoaderText">会話内容を分析しています…</div></div></div><div id="maintenanceScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#07152b,#0b2d52);color:#e7f4ff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Noto Sans JP',sans-serif"><div style="max-width:560px"><div style="font:700 11px monospace;letter-spacing:4px;color:#64caff">TALK INSIGHT / SYSTEM MAINTENANCE</div><div style="font-size:42px;margin:22px">⚙</div><h1 style="font-size:26px">メンテナンス中</h1><p id="maintenanceText" style="line-height:2;color:#b8d4f2">ただいまメンテナンスを行っています。</p><p style="font:10px monospace;color:#7298c0">PLEASE TRY AGAIN LATER</p></div></div><main class="app">
 <header class="nav"><div class="nav-orbit orbit-one" aria-hidden="true"></div><div class="nav-orbit orbit-two" aria-hidden="true"></div><div class="brand"><div class="logo" id="adminLogo" role="button" tabindex="0" aria-label="TALK INSIGHT 管理メニュー"><svg viewBox="0 0 48 48" role="img" aria-label="音声シンボル"><defs><linearGradient id="audioJubilee" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#8AD8F7"/><stop offset=".38" stop-color="#36B9E9"/><stop offset=".72" stop-color="#0878CE"/><stop offset="1" stop-color="#064B91"/></linearGradient></defs><path class="bubble" d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z"/><path class="wave" d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6"/></svg></div><div><strong>TALK INSIGHT</strong><small>CONVERSATION INTELLIGENCE</small></div></div><div class="nav-actions"><button class="tutorial-help" id="openSeriesIntro" type="button" onclick="document.getElementById('seriesAppModal').style.display='grid';document.body.style.overflow='hidden'">系列アプリ</button><button class="tutorial-help" id="openTutorial" type="button">使い方</button><button class="settings-toggle" id="openSettings" aria-label="設定を開く"><span class="settings-glyph" aria-hidden="true"></span></button><div class="livepill">SYSTEM READY</div></div></header>
