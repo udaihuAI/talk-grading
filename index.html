@@ -1224,13 +1224,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .primary:not(:disabled):hover,.softbtn:hover,.speaker:hover{transform:none}
 }
 
+
+/* Beta 1.1.7 — dedicated mode chooser (A + C) */
+.mode-chooser{max-width:1040px;margin:0 auto 34px;padding:clamp(20px,3vw,34px);border:1px solid rgba(255,255,255,.72);border-radius:30px;background:rgba(255,255,255,.22);box-shadow:0 24px 70px rgba(35,42,75,.12),inset 0 1px 0 rgba(255,255,255,.8);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%)}
+.mode-chooser-heading{text-align:center;margin:0 auto 24px}.mode-kicker{font-size:9px;font-weight:800;letter-spacing:3px;color:#3d5798}.mode-chooser-heading h2{margin:8px 0;font-size:clamp(25px,4vw,36px);letter-spacing:-1.2px;color:#1c315f}.mode-chooser-heading p{margin:0;color:#53617a;font-size:12px}
+.mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mode-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:220px;padding:22px;text-align:left;border:1px solid rgba(255,255,255,.84);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.28));box-shadow:0 14px 38px rgba(42,55,99,.09),inset 0 1px 0 #fff;color:#1b2e58;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;font:inherit}
+.mode-card-ready{background:linear-gradient(145deg,rgba(246,242,255,.82),rgba(255,255,255,.3));border-color:rgba(222,210,255,.9)}.mode-card:hover{transform:translateY(-3px);box-shadow:0 20px 46px rgba(42,55,99,.15),inset 0 1px 0 #fff;border-color:#fff}.mode-card:focus-visible,.mode-back-button:focus-visible{outline:3px solid rgba(51,105,196,.55);outline-offset:3px}
+.mode-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px}.mode-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:rgba(255,255,255,.72);border:1px solid #fff;color:#34549a;font-size:11px;font-weight:800}.mode-card-ready .mode-icon{color:#7254ae}.mode-label{font-size:9px;font-weight:800;letter-spacing:1.8px;color:#536b9f}.mode-card-title{margin-top:22px;font-size:clamp(17px,2vw,22px);font-weight:800;letter-spacing:-.4px}.mode-card-description{margin-top:7px;color:#53617a;font-size:11px;line-height:1.8}.mode-card-action{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:auto;padding-top:18px;color:#34549a;font-size:11px;font-weight:800}.mode-card-ready .mode-card-action{color:#7254ae}.tabs{display:none!important}
+.mode-panel-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 20px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.52);color:#536b9f;font-size:9px;font-weight:800;letter-spacing:1.3px}.mode-back-button{border:1px solid rgba(255,255,255,.8);border-radius:11px;padding:9px 12px;background:rgba(255,255,255,.48);color:#344d8c;font-size:11px;font-weight:700;cursor:pointer}.mode-back-button:hover{background:rgba(255,255,255,.75)}
+#talkReadyPanel .talk-ready-frame{display:block;width:100%;height:720px;border:0;border-radius:16px;background:#f7f9fb}@media(max-width:720px){.mode-chooser{padding:18px;border-radius:23px}.mode-cards{grid-template-columns:1fr;gap:12px}.mode-card{min-height:190px;padding:19px}.mode-panel-toolbar{align-items:flex-start;flex-direction:column;gap:8px}#talkReadyPanel .talk-ready-frame{height:760px}}
+@media(prefers-reduced-motion:reduce){.mode-card{transition:none}}
 </style></head>
 <body><script>window.tiBootStartedAt=Date.now();</script><div id="appLoader" aria-live="polite"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">TALK INSIGHT</div><div class="loader-sub">CONVERSATION INTELLIGENCE</div><div class="loader-track"><i></i></div><div class="loader-status">システムを準備しています…</div></div></div><div id="analysisLoader"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">AI ANALYSIS</div><div class="loader-sub">GEMINI / CONVERSATION ENGINE</div><div class="loader-track"><i></i></div><div class="loader-status" id="analysisLoaderText">会話内容を分析しています…</div></div></div><div id="maintenanceScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#07152b,#0b2d52);color:#e7f4ff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Noto Sans JP',sans-serif"><div style="max-width:560px"><div style="font:700 11px monospace;letter-spacing:4px;color:#64caff">TALK INSIGHT / SYSTEM MAINTENANCE</div><div style="font-size:42px;margin:22px">⚙</div><h1 style="font-size:26px">メンテナンス中</h1><p id="maintenanceText" style="line-height:2;color:#b8d4f2">ただいまメンテナンスを行っています。</p><p style="font:10px monospace;color:#7298c0">PLEASE TRY AGAIN LATER</p></div></div><main class="app">
 <header class="nav"><div class="nav-orbit orbit-one" aria-hidden="true"></div><div class="nav-orbit orbit-two" aria-hidden="true"></div><div class="brand"><div class="logo" id="adminLogo" role="button" tabindex="0" aria-label="TALK INSIGHT 管理メニュー"><svg viewBox="0 0 48 48" role="img" aria-label="音声シンボル"><defs><linearGradient id="audioJubilee" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#8AD8F7"/><stop offset=".38" stop-color="#36B9E9"/><stop offset=".72" stop-color="#0878CE"/><stop offset="1" stop-color="#064B91"/></linearGradient></defs><path class="bubble" d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z"/><path class="wave" d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6"/></svg></div><div><strong>TALK INSIGHT</strong><small>CONVERSATION INTELLIGENCE</small></div></div><div class="nav-actions"><button class="tutorial-help" id="openSeriesIntro" type="button" onclick="document.getElementById('seriesAppModal').style.display='grid';document.body.style.overflow='hidden'">系列アプリ</button><button class="tutorial-help" id="openTutorial" type="button">使い方</button><button class="settings-toggle" id="openSettings" aria-label="設定を開く"><span class="settings-glyph" aria-hidden="true"></span></button><div class="livepill">SYSTEM READY</div></div></header>
 <section class="hero"><div class="eyebrow">LISTEN · CONNECT · COMMUNICATE</div><h1>Talk, Together.</h1><p>2人の会話を、5つの視点から分析。</p></section>
-<div class="tabs"><button class="tab active" id="tabAnalysis" type="button">CONVERSATION ANALYSIS</button><button class="tab" id="tabTalkReady" type="button">TALK READY / ENGLISH PRACTICE</button></div>
-<section id="talkReadyPanel" class="glass panel" style="display:none;padding:0;overflow:hidden"><iframe class="talk-ready-frame" src="talk-ready.html?v=2.3.0" title="Talk Ready 英会話フレーズ練習" loading="eager" scrolling="auto"></iframe></section>
-<section id="setup" class="glass panel"><div class="setup-overview"><div class="setup-overview-copy"><span class="setup-kicker">YOUR WORKSPACE / 01</span><h2 class="heading">CONVERSATION SETUP</h2><p>会話の条件を決めて、準備ができたらスタート。</p></div><div class="setup-flow" aria-label="利用の流れ"><span class="setup-flow-step active"><i>01</i><b>設定</b></span><span class="setup-flow-line"></span><span class="setup-flow-step"><i>02</i><b>会話</b></span><span class="setup-flow-line"></span><span class="setup-flow-step"><i>03</i><b>分析</b></span></div></div><div class="grid" style="grid-template-columns:minmax(0,1fr)">
+<section id="modeChooser" class="mode-chooser" aria-labelledby="modeChooserTitle">
+ <div class="mode-chooser-heading"><span class="mode-kicker">YOUR NEXT STEP</span><h2 id="modeChooserTitle">Choose your mode.</h2><p>目的に合わせて、使いたいモードを選択してください。</p></div>
+ <div class="mode-cards">
+  <button class="mode-card mode-card-analysis" id="modeAnalysisButton" type="button">
+   <span class="mode-card-top"><span class="mode-icon" aria-hidden="true">01</span><span class="mode-label">AI ANALYSIS</span></span>
+   <span class="mode-card-title">Conversation Analysis</span>
+   <span class="mode-card-description">2人の会話を記録して、AIで分析・振り返り。</span>
+   <span class="mode-card-action">分析を始める <span aria-hidden="true">→</span></span>
+  </button>
+  <button class="mode-card mode-card-ready" id="modeTalkReadyButton" type="button">
+   <span class="mode-card-top"><span class="mode-icon" aria-hidden="true">02</span><span class="mode-label">PRACTICE</span></span>
+   <span class="mode-card-title">Talk Ready</span>
+   <span class="mode-card-description">英会話フレーズや表現を確認して、会話の準備。</span>
+   <span class="mode-card-action">Talk Readyを開く <span aria-hidden="true">→</span></span>
+  </button>
+ </div>
+</section>
+<div class="tabs" aria-hidden="true"><button class="tab active" id="tabAnalysis" type="button" tabindex="-1">CONVERSATION ANALYSIS</button><button class="tab" id="tabTalkReady" type="button" tabindex="-1">TALK READY / ENGLISH PRACTICE</button></div>
+<section id="talkReadyPanel" class="glass panel" style="display:none;padding:0;overflow:hidden">
+ <div class="mode-panel-toolbar"><button class="mode-back-button" id="talkReadyBackButton" type="button">← モード選択に戻る</button><span>TALK READY / ENGLISH PRACTICE</span></div>
+ <iframe class="talk-ready-frame" src="talk-ready.html?v=2.3.0" title="Talk Ready 英会話フレーズ練習" loading="eager" scrolling="auto"></iframe>
+</section>
+<section id="setup" class="glass panel" style="display:none"><div class="mode-panel-toolbar"><button class="mode-back-button" id="analysisBackButton" type="button">← モード選択に戻る</button><span>CONVERSATION ANALYSIS</span></div><div class="setup-overview"><div class="setup-overview-copy"><span class="setup-kicker">YOUR WORKSPACE / 01</span><h2 class="heading">CONVERSATION SETUP</h2><p>会話の条件を決めて、準備ができたらスタート。</p></div><div class="setup-flow" aria-label="利用の流れ"><span class="setup-flow-step active"><i>01</i><b>設定</b></span><span class="setup-flow-line"></span><span class="setup-flow-step"><i>02</i><b>会話</b></span><span class="setup-flow-line"></span><span class="setup-flow-step"><i>03</i><b>分析</b></span></div></div><div class="grid" style="grid-template-columns:minmax(0,1fr)">
 <div>
 
 <div class="field"><label>会話形式</label><select id="playMode"><option value="solo">個人</option><option value="duo" selected>2人</option></select></div>
@@ -1740,6 +1770,7 @@ if(!tutorialSeen)openTutorial();
 
 function setMainTab(tab){
  if(tab==='talk' && $('record').classList.contains('show')){alert('会話を終了してから英会話練習に切り替えてください。');return}
+ $('modeChooser').style.display='none';
  $('talkReadyPanel').style.display=tab==='talk'?'block':'none';
  $('setup').style.display=tab==='analysis'?'block':'none';
  $('record').classList.remove('show');$('result').classList.remove('show');$('settings').style.display='none';
@@ -1747,6 +1778,17 @@ function setMainTab(tab){
  $('tabTalkReady').classList.toggle('active',tab==='talk');
  window.scrollTo({top:0,behavior:'smooth'});
 }
+function returnToModeChooser(){
+ if($('record').classList.contains('show')){alert('会話を終了してからモード選択に戻ってください。');return}
+ $('modeChooser').style.display='block';
+ $('setup').style.display='none';$('talkReadyPanel').style.display='none';
+ $('record').classList.remove('show');$('result').classList.remove('show');$('settings').style.display='none';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+$('modeAnalysisButton').onclick=()=>setMainTab('analysis');
+$('modeTalkReadyButton').onclick=()=>setMainTab('talk');
+$('analysisBackButton').onclick=returnToModeChooser;
+$('talkReadyBackButton').onclick=returnToModeChooser;
 $('tabAnalysis').onclick=()=>setMainTab('analysis');
 $('tabTalkReady').onclick=()=>setMainTab('talk');
 /* v2.2.0 — hidden developer console entry */
