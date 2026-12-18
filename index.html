@@ -970,7 +970,7 @@ body.ti-high-contrast p,body.ti-high-contrast label,body.ti-high-contrast small,
 <section id="talkReadyPanel" class="glass panel" style="display:none;padding:0;overflow:hidden"><iframe class="talk-ready-frame" src="talk-ready.html?v=2.3.0" title="Talk Ready 英会話フレーズ練習" loading="eager" scrolling="auto"></iframe></section>
 <section id="setup" class="glass panel"><div class="grid" style="grid-template-columns:minmax(0,1fr)">
 <div><h2 class="heading">01 / CONVERSATION SETUP</h2>
-<div class="field"><label for="templateSelect">目的別テンプレート</label><select id="templateSelect"><option value="free">自由に設定</option><option value="self">自己紹介・日常会話</option><option value="presentation">プレゼン・発表練習</option><option value="interview">面接・質問練習</option><option value="discussion">意見交換・ディスカッション</option><option value="english">英会話トレーニング</option></select></div>
+
 <div class="field"><label>会話形式</label><select id="playMode"><option value="solo">個人</option><option value="duo" selected>2人</option></select></div>
 <div class="field"><label>話者1の名前</label><input id="name1" maxlength="18" value="話者 1"></div>
 <div class="field" id="name2Field"><label>話者2の名前</label><input id="name2" maxlength="18" value="話者 2"></div>
@@ -1500,8 +1500,7 @@ $('adminLogo').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e
 
 
 
-const TEMPLATE_PRESETS={self:{mode:'duo',theme:'自己紹介',duration:'180'},presentation:{mode:'solo',theme:'学校生活',duration:'300'},interview:{mode:'duo',theme:'将来の夢',duration:'300'},discussion:{mode:'duo',theme:'環境問題',duration:'600'},english:{mode:'duo',theme:'趣味',duration:'300'}};
-$('templateSelect').addEventListener('change',e=>{const p=TEMPLATE_PRESETS[e.target.value];if(!p)return;$('playMode').value=p.mode;$('theme').value=p.theme;$('duration').value=p.duration;syncPlayMode();syncTheme();syncDuration()});
+
 $('exportHistory').onclick=()=>{const blob=new Blob([JSON.stringify(readScoreHistory(),null,2)],{type:'application/json;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='talk-insight-history.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
 $('clearHistory').onclick=()=>{if(!confirm('この端末の成績履歴をすべて削除します。よろしいですか？'))return;localStorage.removeItem(HISTORY_KEY);$('scoreHistory').innerHTML='<p class="history-empty">保存された記録はありません。</p>';$('progressSummary').textContent='履歴はありません。';$('privacyStatus').textContent='成績履歴を削除しました。'};
 $('installPWA').onclick=()=>alert('Safari：共有ボタン →「ホーム画面に追加」。Chrome：メニュー →「アプリをインストール」または「ホーム画面に追加」を選択してください。');
