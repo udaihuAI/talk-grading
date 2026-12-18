@@ -1234,9 +1234,35 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .mode-panel-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 20px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.52);color:#536b9f;font-size:9px;font-weight:800;letter-spacing:1.3px}.mode-back-button{border:1px solid rgba(255,255,255,.8);border-radius:11px;padding:9px 12px;background:rgba(255,255,255,.48);color:#344d8c;font-size:11px;font-weight:700;cursor:pointer}.mode-back-button:hover{background:rgba(255,255,255,.75)}
 #talkReadyPanel .talk-ready-frame{display:block;width:100%;height:720px;border:0;border-radius:16px;background:#f7f9fb}@media(max-width:720px){.mode-chooser{padding:18px;border-radius:23px}.mode-cards{grid-template-columns:1fr;gap:12px}.mode-card{min-height:190px;padding:19px}.mode-panel-toolbar{align-items:flex-start;flex-direction:column;gap:8px}#talkReadyPanel .talk-ready-frame{height:760px}}
 @media(prefers-reduced-motion:reduce){.mode-card{transition:none}}
+
+/* Beta 1.1.8 — responsive hybrid app navigation */
+.app-navigation{position:fixed;z-index:80;left:18px;top:50%;transform:translateY(-50%);width:204px;padding:15px 11px;border:1px solid rgba(255,255,255,.78);border-radius:23px;background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(242,246,255,.56));box-shadow:0 18px 60px rgba(39,55,98,.15),inset 0 1px 0 #fff;backdrop-filter:blur(30px) saturate(175%);-webkit-backdrop-filter:blur(30px) saturate(175%);display:flex;flex-direction:column;gap:6px}
+.app-navigation-brand{display:flex;align-items:center;gap:9px;padding:3px 9px 14px;margin-bottom:5px;border-bottom:1px solid rgba(72,98,153,.13);font-size:9px;font-weight:800;letter-spacing:1.8px;color:#536b9f}
+.app-navigation-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:linear-gradient(145deg,#d9f4ff,#7dc8f1);color:#15518c;font-size:10px;letter-spacing:-.3px;box-shadow:inset 0 1px 0 #fff}
+.app-nav-item{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:1px solid transparent;border-radius:14px;background:transparent;color:#586781;text-align:left;font:600 12px/1.2 inherit;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+.app-nav-item:hover{background:rgba(255,255,255,.58);color:#294b8d}.app-nav-item.active{background:linear-gradient(110deg,rgba(222,237,255,.94),rgba(255,255,255,.78));border-color:rgba(255,255,255,.95);color:#28539d;box-shadow:0 5px 16px rgba(45,76,140,.09),inset 0 1px 0 #fff}
+.app-nav-icon{display:grid;place-items:center;flex:0 0 27px;width:27px;height:27px;border-radius:9px;background:rgba(255,255,255,.68);font-size:17px;line-height:1;color:#617ba9}.app-nav-item.active .app-nav-icon{background:#fff;color:#2f65b1}
+.app{padding-left:calc(240px + clamp(16px,3vw,48px))}
+.mode-chooser,.hero{max-width:1180px}
+@media(max-width:899px){
+ .app{padding-left:clamp(16px,3vw,48px);padding-bottom:112px}
+ .app-navigation{left:12px;right:12px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));transform:none;width:auto;min-height:66px;padding:7px 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border-radius:20px}
+ .app-navigation-brand{display:none}
+ .app-nav-item{min-width:0;min-height:50px;flex-direction:column;justify-content:center;gap:3px;padding:4px 2px;border-radius:13px;font-size:10px}
+ .app-nav-icon{width:23px;height:23px;flex-basis:23px;font-size:15px;border-radius:7px}
+}
+@media(max-width:420px){.app-navigation{left:8px;right:8px;padding:6px 5px}.app-nav-item{font-size:9px}.app{padding-bottom:105px}}
+@media(prefers-reduced-motion:reduce){.app-nav-item{transition:none}}
 </style></head>
 <body><script>window.tiBootStartedAt=Date.now();</script><div id="appLoader" aria-live="polite"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">TALK INSIGHT</div><div class="loader-sub">CONVERSATION INTELLIGENCE</div><div class="loader-track"><i></i></div><div class="loader-status">システムを準備しています…</div></div></div><div id="analysisLoader"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">AI ANALYSIS</div><div class="loader-sub">GEMINI / CONVERSATION ENGINE</div><div class="loader-track"><i></i></div><div class="loader-status" id="analysisLoaderText">会話内容を分析しています…</div></div></div><div id="maintenanceScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#07152b,#0b2d52);color:#e7f4ff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Noto Sans JP',sans-serif"><div style="max-width:560px"><div style="font:700 11px monospace;letter-spacing:4px;color:#64caff">TALK INSIGHT / SYSTEM MAINTENANCE</div><div style="font-size:42px;margin:22px">⚙</div><h1 style="font-size:26px">メンテナンス中</h1><p id="maintenanceText" style="line-height:2;color:#b8d4f2">ただいまメンテナンスを行っています。</p><p style="font:10px monospace;color:#7298c0">PLEASE TRY AGAIN LATER</p></div></div><main class="app">
 <header class="nav"><div class="nav-orbit orbit-one" aria-hidden="true"></div><div class="nav-orbit orbit-two" aria-hidden="true"></div><div class="brand"><div class="logo" id="adminLogo" role="button" tabindex="0" aria-label="TALK INSIGHT 管理メニュー"><svg viewBox="0 0 48 48" role="img" aria-label="音声シンボル"><defs><linearGradient id="audioJubilee" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#8AD8F7"/><stop offset=".38" stop-color="#36B9E9"/><stop offset=".72" stop-color="#0878CE"/><stop offset="1" stop-color="#064B91"/></linearGradient></defs><path class="bubble" d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z"/><path class="wave" d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6"/></svg></div><div><strong>TALK INSIGHT</strong><small>CONVERSATION INTELLIGENCE</small></div></div><div class="nav-actions"><button class="tutorial-help" id="openSeriesIntro" type="button" onclick="document.getElementById('seriesAppModal').style.display='grid';document.body.style.overflow='hidden'">系列アプリ</button><button class="tutorial-help" id="openTutorial" type="button">使い方</button><button class="settings-toggle" id="openSettings" aria-label="設定を開く"><span class="settings-glyph" aria-hidden="true"></span></button><div class="livepill">SYSTEM READY</div></div></header>
+<nav class="app-navigation" id="appNavigation" aria-label="メインナビゲーション">
+ <div class="app-navigation-brand"><span class="app-navigation-mark">TI</span><span>WORKSPACE</span></div>
+ <button class="app-nav-item active" type="button" data-view="home" aria-current="page"><span class="app-nav-icon" aria-hidden="true">⌂</span><span>ホーム</span></button>
+ <button class="app-nav-item" type="button" data-view="analysis"><span class="app-nav-icon" aria-hidden="true">◉</span><span>AI分析</span></button>
+ <button class="app-nav-item" type="button" data-view="settings"><span class="app-nav-icon" aria-hidden="true">⚙</span><span>設定</span></button>
+ <button class="app-nav-item" type="button" data-view="talk"><span class="app-nav-icon" aria-hidden="true">▤</span><span>Talk Ready</span></button>
+</nav>
 <section class="hero"><div class="eyebrow">LISTEN · CONNECT · COMMUNICATE</div><h1>Talk, Together.</h1><p>2人の会話を、5つの視点から分析。</p></section>
 <section id="modeChooser" class="mode-chooser" aria-labelledby="modeChooserTitle">
  <div class="mode-chooser-heading"><span class="mode-kicker">YOUR NEXT STEP</span><h2 id="modeChooserTitle">Choose your mode.</h2><p>目的に合わせて、使いたいモードを選択してください。</p></div>
@@ -1693,7 +1719,7 @@ function renderAI(r){
  buildDetailedDiagnosis(r);
  $('speakers').innerHTML='<p><b>'+escapeHtml($('name1').value)+'：</b>'+escapeHtml(r.speaker1_comment||'')+'</p>'+($('playMode')?.value==='solo'?'':'<p><b>'+escapeHtml($('name2').value)+'：</b>'+escapeHtml(r.speaker2_comment||'')+'</p>');
 }
-$('openSettings').onclick=()=>{$('setup').style.display='none';$('record').classList.remove('show');$('result').classList.remove('show');$('settings').style.display='block'};$('closeSettings').onclick=()=>{$('settings').style.display='none';$('setup').style.display='block'};
+$('openSettings').onclick=openAppSettings;$('closeSettings').onclick=closeAppSettings;
 $('copyPrompt').onclick=async()=>{const p=makePrompt();$('promptText').value=p;try{await navigator.clipboard.writeText(p);$('copyPrompt').textContent='コピーしました'}catch(e){$('promptText').style.position='static';$('promptText').style.left='auto';$('promptText').style.top='auto';$('promptText').style.width='100%';$('promptText').style.height='100px';$('promptText').select();$('copyPrompt').textContent='文章を選択してコピーしてください'}};
 $('openChatGPT').onclick=()=>window.open('https://chatgpt.com/','_blank','noopener');
 $('applyAI').onclick=()=>{try{let raw=$('aiReply').value.trim().replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,'');const data=JSON.parse(raw);renderAI(data);$('manualAI').style.display='none'}catch(e){alert('JSONを読み取れませんでした。ChatGPTに「指定したJSON形式だけで返して」と伝えて、回答をもう一度貼り付けてください。')}};
@@ -1768,23 +1794,59 @@ renderTutorial();
 let tutorialSeen=false;try{tutorialSeen=localStorage.getItem("talkBattleTutorialSeen")==="1"}catch(e){}
 if(!tutorialSeen)openTutorial();
 
+let currentAppView='home',previousAppView='home';
+function setAppNavigationActive(view){
+ document.querySelectorAll('.app-nav-item').forEach(button=>{
+  const active=button.dataset.view===view;
+  button.classList.toggle('active',active);
+  if(active)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ });
+}
 function setMainTab(tab){
  if(tab==='talk' && $('record').classList.contains('show')){alert('会話を終了してから英会話練習に切り替えてください。');return}
+ currentAppView=tab==='talk'?'talk':'analysis';
  $('modeChooser').style.display='none';
  $('talkReadyPanel').style.display=tab==='talk'?'block':'none';
  $('setup').style.display=tab==='analysis'?'block':'none';
  $('record').classList.remove('show');$('result').classList.remove('show');$('settings').style.display='none';
  $('tabAnalysis').classList.toggle('active',tab==='analysis');
  $('tabTalkReady').classList.toggle('active',tab==='talk');
+ setAppNavigationActive(currentAppView);
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function returnToModeChooser(){
- if($('record').classList.contains('show')){alert('会話を終了してからモード選択に戻ってください。');return}
+ if($('record').classList.contains('show')){alert('会話を終了してからホームに戻ってください。');return}
+ currentAppView='home';
  $('modeChooser').style.display='block';
  $('setup').style.display='none';$('talkReadyPanel').style.display='none';
  $('record').classList.remove('show');$('result').classList.remove('show');$('settings').style.display='none';
+ setAppNavigationActive('home');
  window.scrollTo({top:0,behavior:'smooth'});
 }
+function openAppSettings(){
+ if($('record').classList.contains('show')){alert('会話を終了してから設定を開いてください。');return}
+ previousAppView=currentAppView;
+ $('modeChooser').style.display='none';$('setup').style.display='none';$('talkReadyPanel').style.display='none';
+ $('record').classList.remove('show');$('result').classList.remove('show');$('settings').style.display='block';
+ currentAppView='settings';setAppNavigationActive('settings');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function closeAppSettings(){
+ $('settings').style.display='none';
+ currentAppView=previousAppView;
+ if(currentAppView==='analysis')$('setup').style.display='block';
+ else if(currentAppView==='talk')$('talkReadyPanel').style.display='block';
+ else $('modeChooser').style.display='block';
+ setAppNavigationActive(currentAppView);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function navigateApp(view){
+ if(view==='home')returnToModeChooser();
+ else if(view==='analysis')setMainTab('analysis');
+ else if(view==='talk')setMainTab('talk');
+ else if(view==='settings')openAppSettings();
+}
+document.querySelectorAll('.app-nav-item').forEach(button=>button.addEventListener('click',()=>navigateApp(button.dataset.view)));
 $('modeAnalysisButton').onclick=()=>setMainTab('analysis');
 $('modeTalkReadyButton').onclick=()=>setMainTab('talk');
 $('analysisBackButton').onclick=returnToModeChooser;
