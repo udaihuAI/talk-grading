@@ -1,7 +1,7 @@
 /* Single source of truth for the TALK INSIGHT app version. Update this file only. */
 (function(root){
   'use strict';
-  const version=Object.freeze({number:'1.1.7',label:'Beta 1.1.7'});
+  const version=Object.freeze({number:'1.1.8',label:'Beta 1.1.8'});
   root.TALK_INSIGHT_VERSION=version;
   function apply(){
     document.querySelectorAll('[data-ti-version]').forEach(el=>{el.textContent=version.label;});
