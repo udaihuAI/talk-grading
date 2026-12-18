@@ -1829,8 +1829,8 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.a
    const preset=shared.design?.themePreset;
    if(['classic','disney25'].includes(preset))document.body.dataset.tiTheme=preset;
    const hide=(enabled,selector)=>{if(enabled===false)document.querySelectorAll(selector).forEach(el=>el.style.display='none')};
-   hide(f['Talk Ready'],'#tabTalkReady, #talkReadyPanel');
-   hide(f['会話分析'],'#tabAnalysis, #setup');
+   hide(f['Talk Ready'],'#tabTalkReady, #talkReadyPanel, #modeTalkReadyButton');
+   hide(f['会話分析'],'#tabAnalysis, #setup, #modeAnalysisButton');
    hide(f['スキル分析'],'#skillProfile');
    hide(f['手動文字入力'],'#manualEntry');
    if(shared.aiEnabled===false||f['AI採点']===false){
