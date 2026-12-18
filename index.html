@@ -1132,6 +1132,81 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 }
 @media(prefers-reduced-motion:reduce){.settings-category.active{animation:none}}
 
+
+/* Beta 1.1.5 — tablet and mobile layout pass */
+@media(min-width:721px) and (max-width:1024px){
+ .app{max-width:960px;padding-left:22px;padding-right:22px}
+ .nav{gap:12px}
+ .nav-actions{gap:7px}
+ .nav-actions .tutorial-help{padding-left:11px;padding-right:11px}
+ .panel{padding:23px}
+ .progress-suite{gap:12px}
+}
+@media(max-width:720px){
+ .app{width:100%;max-width:100%;padding-left:13px;padding-right:13px}
+ .brand{gap:9px}
+ .logo{width:39px;height:39px}
+ .nav{align-items:center}
+ .nav-actions{flex:0 0 auto}
+ .hero h1{font-size:clamp(34px,10vw,52px)}
+ .hero p{max-width:32em;margin:0 auto;line-height:1.8}
+ #setup .field{margin-bottom:13px}
+ #setup .field input,#setup .field select{min-height:45px;font-size:16px}
+ #setup .primary,#record .primary,#result>.primary{min-height:49px}
+ #record .record-ring{width:142px;height:142px}
+ #record .speakerbar{display:grid;grid-template-columns:1fr 1fr}
+ #record .speaker{min-height:45px}
+ #record .record-controls{display:grid;grid-template-columns:1fr 1fr}
+ #record .record-controls>*{min-height:44px}
+ #record .live-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #record .transcript{max-height:34vh}
+ #result .progress-suite{grid-template-columns:1fr}
+ #result .scoreline{gap:12px}
+ .settings-head .softbtn{white-space:nowrap}
+}
+@media(max-width:480px){
+ body{background-attachment:scroll}
+ .app{padding-top:13px;padding-bottom:32px}
+ .nav{gap:7px;padding:8px;margin-bottom:24px}
+ .brand{gap:7px}
+ .logo{width:34px;height:34px;border-radius:11px}
+ .brand strong{font-size:12px;letter-spacing:1.1px}
+ .brand small{font-size:7px;letter-spacing:.9px}
+ .nav-actions{gap:5px}
+ .nav-actions .tutorial-help{min-height:34px;padding:6px 7px;font-size:9px}
+ .settings-toggle{min-height:34px;min-width:34px}
+ .hero{margin-bottom:22px}
+ .hero h1{margin:10px 0 8px;letter-spacing:-1.5px}
+ .hero .eyebrow{font-size:8px;letter-spacing:2.2px}
+ .tabs{margin:20px auto 17px;padding:4px}
+ .tab{min-height:41px;letter-spacing:0}
+ .panel{padding:15px;border-radius:19px}
+ #setup .heading{font-size:11px}
+ #setup>.hint{text-align:left;font-size:10px}
+ #record .record-ring{width:128px;height:128px}
+ #record .timer{font-size:26px}
+ #record .record-controls{grid-template-columns:1fr}
+ #record .record-controls>*{width:100%}
+ #record .live-dashboard{padding:13px}
+ #record .live-stats{gap:8px}
+ #record .live-stats>div{min-width:0}
+ #record .live-bars>div{gap:7px}
+ #record .live-bars>div>span{min-width:54px}
+ #record .transcript{padding:12px;font-size:11px}
+ #result .scoreline{padding:14px}
+ #result .score{font-size:54px}
+ #result .grade-emblem{width:58px;height:58px}
+ #result .resultgrid{gap:7px}
+ #result .stat{min-height:78px;padding:11px 8px}
+ #result .feedback{padding:14px}
+ #result .record-controls{display:grid;grid-template-columns:1fr}
+ #result .record-controls>*{width:100%}
+ .ti-network-status{right:9px;bottom:9px;padding:7px 9px;font-size:9px}
+}
+@media(hover:none){
+ .tab:hover,.nav-actions .tutorial-help:hover,.settings-toggle:hover{transform:none}
+}
+
 </style></head>
 <body><script>window.tiBootStartedAt=Date.now();</script><div id="appLoader" aria-live="polite"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">TALK INSIGHT</div><div class="loader-sub">CONVERSATION INTELLIGENCE</div><div class="loader-track"><i></i></div><div class="loader-status">システムを準備しています…</div></div></div><div id="analysisLoader"><div class="loader-inner"><div class="loader-mark"><svg viewBox="0 0 48 48"><path d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z" fill="none" stroke="#8ad8f7" stroke-width="2"/><path d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6" stroke="#36b9e9" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="loader-title">AI ANALYSIS</div><div class="loader-sub">GEMINI / CONVERSATION ENGINE</div><div class="loader-track"><i></i></div><div class="loader-status" id="analysisLoaderText">会話内容を分析しています…</div></div></div><div id="maintenanceScreen" style="display:none;position:fixed;inset:0;z-index:99999;background:linear-gradient(135deg,#07152b,#0b2d52);color:#e7f4ff;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Noto Sans JP',sans-serif"><div style="max-width:560px"><div style="font:700 11px monospace;letter-spacing:4px;color:#64caff">TALK INSIGHT / SYSTEM MAINTENANCE</div><div style="font-size:42px;margin:22px">⚙</div><h1 style="font-size:26px">メンテナンス中</h1><p id="maintenanceText" style="line-height:2;color:#b8d4f2">ただいまメンテナンスを行っています。</p><p style="font:10px monospace;color:#7298c0">PLEASE TRY AGAIN LATER</p></div></div><main class="app">
 <header class="nav"><div class="nav-orbit orbit-one" aria-hidden="true"></div><div class="nav-orbit orbit-two" aria-hidden="true"></div><div class="brand"><div class="logo" id="adminLogo" role="button" tabindex="0" aria-label="TALK INSIGHT 管理メニュー"><svg viewBox="0 0 48 48" role="img" aria-label="音声シンボル"><defs><linearGradient id="audioJubilee" x1="8" y1="8" x2="40" y2="40"><stop stop-color="#8AD8F7"/><stop offset=".38" stop-color="#36B9E9"/><stop offset=".72" stop-color="#0878CE"/><stop offset="1" stop-color="#064B91"/></linearGradient></defs><path class="bubble" d="M9 10.5h30a4.5 4.5 0 0 1 4.5 4.5v17a4.5 4.5 0 0 1-4.5 4.5H23l-9 6v-6h-5A4.5 4.5 0 0 1 4.5 32V15A4.5 4.5 0 0 1 9 10.5Z"/><path class="wave" d="M13 25v-4m6 9V17m6 15V15m6 17V17m6 12v-6"/></svg></div><div><strong>TALK INSIGHT</strong><small>CONVERSATION INTELLIGENCE</small></div></div><div class="nav-actions"><button class="tutorial-help" id="openSeriesIntro" type="button" onclick="document.getElementById('seriesAppModal').style.display='grid';document.body.style.overflow='hidden'">系列アプリ</button><button class="tutorial-help" id="openTutorial" type="button">使い方</button><button class="settings-toggle" id="openSettings" aria-label="設定を開く"><span class="settings-glyph" aria-hidden="true"></span></button><div class="livepill">SYSTEM READY</div></div></header>
