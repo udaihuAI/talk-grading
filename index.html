@@ -9,7 +9,7 @@
 :root{--ink:#172238;--muted:#6e7d96;--blue:#5279ed;--cyan:#36bcd0;--glass:rgba(255,255,255,.58);--line:rgba(255,255,255,.8);--shadow:0 18px 60px rgba(48,74,130,.13)}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans','Noto Sans JP',sans-serif;background:linear-gradient(115deg,#ffe66d 0%,#b68aff 34%,#70dda0 67%,#65b9ff 100%);background-attachment:fixed}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:17px 17px}
-.app{max-width:1100px;margin:auto;padding:25px 22px 55px;position:relative}.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:12px}.logo{cursor:pointer;user-select:none;width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(200,223,255,.55));border:1px solid #fff;box-shadow:0 5px 18px #7899d533;display:grid;place-items:center;font-weight:900;color:#5279ed}.brand strong{font-size:16px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}.livepill{font-size:10px;color:#238e83;background:#d8f7edaa;border:1px solid #fff;padding:8px 13px;border-radius:30px;box-shadow:0 5px 15px #6cb8a322}
+.app{max-width:1100px;margin:auto;padding:25px 22px 55px;position:relative}.nav{position:relative;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:12px}.logo{cursor:pointer;user-select:none;width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(200,223,255,.55));border:1px solid #fff;box-shadow:0 5px 18px #7899d533;display:grid;place-items:center;font-weight:900;color:#5279ed}.brand strong{font-size:16px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:2px}.livepill{font-size:10px;color:#238e83;background:#d8f7edaa;border:1px solid #fff;padding:8px 13px;border-radius:30px;box-shadow:0 5px 15px #6cb8a322}
 .hero{text-align:center;margin:0 auto 30px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:4px;color:#6681bd}.hero h1{font-size:clamp(36px,7vw,62px);line-height:1.1;margin:12px 0 10px;letter-spacing:-2px;font-weight:800;background:linear-gradient(100deg,#4266c9,#40b8c9 55%,#9076db);color:transparent;background-clip:text}.hero p{font-size:13px;color:var(--muted);margin:0}
 .glass{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 #fff;border-radius:24px;backdrop-filter:blur(24px) saturate(155%);-webkit-backdrop-filter:blur(24px) saturate(155%)}
 .tabs{display:flex;justify-content:center;gap:8px;margin:25px 0}.tab{border:1px solid #fff;background:#ffffff66;color:#74829b;border-radius:13px;padding:11px 22px;font-weight:700;cursor:pointer}.tab.active{color:#3559bc;background:#fff;box-shadow:0 6px 20px #7994ce33}
@@ -104,7 +104,7 @@ body:before{opacity:.12;background-size:22px 22px}
 
 
 /* Settings and API-free ChatGPT handoff */
-.nav-actions{display:flex;align-items:center;gap:10px;position:relative;z-index:3}
+.nav-actions{display:flex;align-items:center;gap:10px;position:relative;z-index:31}.nav-actions #openSettings{position:relative;z-index:32;pointer-events:auto}
 .settings-toggle{width:38px;height:38px;border-radius:13px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.34);color:#3e4f83;font-size:18px;cursor:pointer;backdrop-filter:blur(16px);box-shadow:0 7px 20px rgba(40,50,85,.09)}
 .settings-screen{width:100%;max-width:1320px;margin:0 auto}
 .settings-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}
@@ -1231,7 +1231,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.mode-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:220px;padding:22px;text-align:left;border:1px solid rgba(255,255,255,.84);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(255,255,255,.28));box-shadow:0 14px 38px rgba(42,55,99,.09),inset 0 1px 0 #fff;color:#1b2e58;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;font:inherit}
 .mode-card-ready{background:linear-gradient(145deg,rgba(246,242,255,.82),rgba(255,255,255,.3));border-color:rgba(222,210,255,.9)}.mode-card:hover{transform:translateY(-3px);box-shadow:0 20px 46px rgba(42,55,99,.15),inset 0 1px 0 #fff;border-color:#fff}.mode-card:focus-visible,.mode-back-button:focus-visible{outline:3px solid rgba(51,105,196,.55);outline-offset:3px}
 .mode-card-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px}.mode-icon{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:rgba(255,255,255,.72);border:1px solid #fff;color:#34549a;font-size:11px;font-weight:800}.mode-card-ready .mode-icon{color:#7254ae}.mode-label{font-size:9px;font-weight:800;letter-spacing:1.8px;color:#536b9f}.mode-card-title{margin-top:22px;font-size:clamp(17px,2vw,22px);font-weight:800;letter-spacing:-.4px}.mode-card-description{margin-top:7px;color:#53617a;font-size:11px;line-height:1.8}.mode-card-action{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;margin-top:auto;padding-top:18px;color:#34549a;font-size:11px;font-weight:800}.mode-card-ready .mode-card-action{color:#7254ae}.tabs{display:none!important}
-.mode-panel-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 20px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.52);color:#536b9f;font-size:9px;font-weight:800;letter-spacing:1.3px}.mode-back-button{border:1px solid rgba(255,255,255,.8);border-radius:11px;padding:9px 12px;background:rgba(255,255,255,.48);color:#344d8c;font-size:11px;font-weight:700;cursor:pointer}.mode-back-button:hover{background:rgba(255,255,255,.75)}
+.mode-panel-toolbar{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-4px 0 20px;padding-bottom:13px;border-bottom:1px solid rgba(255,255,255,.52);color:#536b9f;font-size:9px;font-weight:800;letter-spacing:1.3px}.talk-ready-toolbar{flex-wrap:wrap}.talk-ready-settings-button{margin-left:auto;white-space:nowrap}.mode-back-button{border:1px solid rgba(255,255,255,.8);border-radius:11px;padding:9px 12px;background:rgba(255,255,255,.48);color:#344d8c;font-size:11px;font-weight:700;cursor:pointer}.mode-back-button:hover{background:rgba(255,255,255,.75)}
 #talkReadyPanel .talk-ready-frame{display:block;width:100%;height:720px;border:0;border-radius:16px;background:#f7f9fb}@media(max-width:720px){.mode-chooser{padding:18px;border-radius:23px}.mode-cards{grid-template-columns:1fr;gap:12px}.mode-card{min-height:190px;padding:19px}.mode-panel-toolbar{align-items:flex-start;flex-direction:column;gap:8px}#talkReadyPanel .talk-ready-frame{height:760px}}
 @media(prefers-reduced-motion:reduce){.mode-card{transition:none}}
 
@@ -1279,7 +1279,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </section>
 <div class="tabs" aria-hidden="true"><button class="tab active" id="tabAnalysis" type="button" tabindex="-1">CONVERSATION ANALYSIS</button><button class="tab" id="tabTalkReady" type="button" tabindex="-1">TALK READY / ENGLISH PRACTICE</button></div>
 <section id="talkReadyPanel" class="glass panel" style="display:none;padding:0;overflow:hidden">
- <div class="mode-panel-toolbar"><button class="mode-back-button" id="talkReadyBackButton" type="button">← モード選択に戻る</button><span>TALK READY / ENGLISH PRACTICE</span></div>
+ <div class="mode-panel-toolbar talk-ready-toolbar"><button class="mode-back-button" id="talkReadyBackButton" type="button">← モード選択に戻る</button><span>TALK READY / ENGLISH PRACTICE</span><button class="mode-back-button talk-ready-settings-button" id="talkReadyOpenSettings" type="button">設定を開く</button></div>
  <iframe class="talk-ready-frame" src="about:blank" title="Talk Ready 英会話フレーズ練習" loading="eager" scrolling="auto"></iframe>
 </section>
 <section id="setup" class="glass panel" style="display:none"><div class="mode-panel-toolbar"><button class="mode-back-button" id="analysisBackButton" type="button">← モード選択に戻る</button><span>CONVERSATION ANALYSIS</span></div><div class="setup-overview"><div class="setup-overview-copy"><span class="setup-kicker">YOUR WORKSPACE / 01</span><h2 class="heading">CONVERSATION SETUP</h2><p>会話の条件を決めて、準備ができたらスタート。</p></div><div class="setup-flow" aria-label="利用の流れ"><span class="setup-flow-step active"><i>01</i><b>設定</b></span><span class="setup-flow-line"></span><span class="setup-flow-step"><i>02</i><b>会話</b></span><span class="setup-flow-line"></span><span class="setup-flow-step"><i>03</i><b>分析</b></span></div></div><div class="grid" style="grid-template-columns:minmax(0,1fr)">
@@ -1381,7 +1381,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  </section>
 </div>
 <footer class="footer">TALK INSIGHT · CONVERSATION INTELLIGENCE · <span data-ti-version></span></footer></main>
-<script src="./version.js?v=1.2.0"></script>
+<script src="./version.js?v=1.2.1"></script>
 <script>
 const $=id=>document.getElementById(id);const talkReadyUrl=(query='')=>'talk-ready.html?v='+encodeURIComponent(window.TALK_INSIGHT_VERSION.talkReadyNumber)+(query?'&'+query:'');document.querySelectorAll('.talk-ready-frame').forEach(frame=>{frame.src=talkReadyUrl()});let active=1,recognition=null,manualMode=false,turns=[],timer=null,startAt=0,seconds=180,elapsed=0,interim='',replayTimer=null,replayIndex=0;
 let tiMicStream=null,tiWaveContext=null,tiWaveAnalyser=null,tiWaveFrame=0,tiWaveBars=[];
@@ -1731,7 +1731,7 @@ function renderAI(r){
  buildDetailedDiagnosis(r);
  $('speakers').innerHTML='<p><b>'+escapeHtml($('name1').value)+'：</b>'+escapeHtml(r.speaker1_comment||'')+'</p>'+($('playMode')?.value==='solo'?'':'<p><b>'+escapeHtml($('name2').value)+'：</b>'+escapeHtml(r.speaker2_comment||'')+'</p>');
 }
-$('openSettings').onclick=openAppSettings;$('closeSettings').onclick=closeAppSettings;
+$('openSettings').onclick=openAppSettings;$('talkReadyOpenSettings').onclick=openAppSettings;$('closeSettings').onclick=closeAppSettings;
 $('copyPrompt').onclick=async()=>{const p=makePrompt();$('promptText').value=p;try{await navigator.clipboard.writeText(p);$('copyPrompt').textContent='コピーしました'}catch(e){$('promptText').style.position='static';$('promptText').style.left='auto';$('promptText').style.top='auto';$('promptText').style.width='100%';$('promptText').style.height='100px';$('promptText').select();$('copyPrompt').textContent='文章を選択してコピーしてください'}};
 $('openChatGPT').onclick=()=>window.open('https://chatgpt.com/','_blank','noopener');
 $('applyAI').onclick=()=>{try{let raw=$('aiReply').value.trim().replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,'');const data=JSON.parse(raw);renderAI(data);$('manualAI').style.display='none'}catch(e){alert('JSONを読み取れませんでした。ChatGPTに「指定したJSON形式だけで返して」と伝えて、回答をもう一度貼り付けてください。')}};
@@ -1866,7 +1866,7 @@ $('exportHistory').onclick=()=>{const blob=new Blob([JSON.stringify(readScoreHis
 $('clearHistory').onclick=()=>{if(!confirm('この端末の成績履歴をすべて削除します。よろしいですか？'))return;localStorage.removeItem(HISTORY_KEY);$('scoreHistory').innerHTML='<p class="history-empty">保存された記録はありません。</p>';$('progressSummary').textContent='履歴はありません。';$('privacyStatus').textContent='成績履歴を削除しました。'};
 $('installPWA').onclick=()=>alert('Safari：共有ボタン →「ホーム画面に追加」。Chrome：メニュー →「アプリをインストール」または「ホーム画面に追加」を選択してください。');
 let pwaPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwaPrompt=e;$('installPWA').textContent='アプリをインストール'});$('installPWA').addEventListener('click',async()=>{if(pwaPrompt){await pwaPrompt.prompt();pwaPrompt=null}});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=1.2.0',{updateViaCache:'none'}).catch(e=>console.warn('PWA cache unavailable',e)));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=1.2.1',{updateViaCache:'none'}).catch(e=>console.warn('PWA cache unavailable',e)));
 
 /* Load shared admin settings with a strict timeout; never leave the public app locked. */
 (async()=>{
