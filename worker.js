@@ -90,6 +90,62 @@ export default {
       } catch (e) { return "トークン検証エラー: " + (e.message || "不明なエラー"); }
     };
 
+    if (url.pathname.endsWith("/feedback") && request.method === "POST") {
+      try {
+        if (!env.TALK_INSIGHT_KV) return json({ ok:false, error:"Feedback storage unavailable" },503);
+        if (!await rateLimit("feedback:" + clientKey, 5, 3600)) return json({ ok:false, error:"送信回数が上限に達しました。1時間後に再度お試しください。" },429);
+        const body = await request.json();
+        const allowed = ["不具合報告","機能追加の提案","その他の要望"];
+        const type = String(body.type || "");
+        const message = String(body.message || "").trim();
+        if (!allowed.includes(type)) return json({ ok:false, error:"報告の種類を選択してください。" },400);
+        if (message.length < 5 || message.length > 3000) return json({ ok:false, error:"内容は5〜3000文字で入力してください。" },400);
+        const id = crypto.randomUUID();
+        const item = { id, type, message, page:String(body.page || "").slice(0,100), version:String(body.version||"unknown").replace(/[^0-9A-Za-z.+_-]/g,"").slice(0,30)||"unknown", createdAt:new Date().toISOString() };
+        await env.TALK_INSIGHT_KV.put("feedback:" + Date.now() + ":" + id, JSON.stringify(item), { expirationTtl:15552000 });
+        return json({ ok:true, id, receivedAt:item.createdAt });
+      } catch (e) { return json({ ok:false, error:e.message || "送信に失敗しました。" },500); }
+    }
+    if (url.pathname.endsWith("/admin/feedback") && request.method === "POST") {
+      try {
+        const token = (request.headers.get("Authorization") || "").replace(/^Bearer\\s+/i,"");
+        const check = await validToken(token);
+        if (check !== true) return json({ ok:false, error:check },401);
+        if (!env.TALK_INSIGHT_KV) return json({ ok:false, error:"TALK_INSIGHT_KV binding is not configured" },503);
+        const body = await request.json();
+        const id = String(body.id || "").slice(0,80);
+        const status = String(body.status || "");
+        const allowedStatuses = ["未確認","確認済み","対応中","対応完了"];
+        if (!id || !allowedStatuses.includes(status)) return json({ ok:false, error:"IDまたは管理状態が不正です" },400);
+        let cursor = undefined, foundKey = null, item = null;
+        do {
+          const page = await env.TALK_INSIGHT_KV.list({ prefix:"feedback:", limit:1000, ...(cursor ? { cursor } : {}) });
+          for (const key of page.keys) {
+            const value = await env.TALK_INSIGHT_KV.get(key.name,"json");
+            if (value && value.id === id) { foundKey = key.name; item = value; break; }
+          }
+          if (foundKey || !page.cursor) break;
+          cursor = page.cursor;
+        } while (true);
+        if (!foundKey || !item) return json({ ok:false, error:"対象のフィードバックが見つかりません" },404);
+        item.status = status;
+        item.statusUpdatedAt = new Date().toISOString();
+        await env.TALK_INSIGHT_KV.put(foundKey,JSON.stringify(item),{ expirationTtl:15552000 });
+        return json({ ok:true, id, status });
+      } catch (e) { return json({ ok:false, error:e.message || "状態の保存に失敗しました" },500); }
+    }
+    if (url.pathname.endsWith("/admin/feedback") && request.method === "GET") {
+      try {
+        const token = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i,"");
+        const check = await validToken(token);
+        if (check !== true) return json({ ok:false, error:check },401);
+        const listed = await env.TALK_INSIGHT_KV.list({ prefix:"feedback:", limit:100 });
+        const items = [];
+        for (const key of listed.keys) { const value = await env.TALK_INSIGHT_KV.get(key.name,"json"); if (value) items.push(value); }
+        items.sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+        return json({ ok:true, items, cursor:listed.cursor || null });
+      } catch (e) { return json({ ok:false, error:e.message || "取得に失敗しました。" },500); }
+    }
     if (url.pathname.endsWith("/settings") && request.method === "GET") {
       try { return json({ ok: true, settings: await readSettings() }); }
       catch (e) { return json({ ok: false, error: e.message }, 503); }
