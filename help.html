@@ -19,6 +19,18 @@ body{color:#172b43;background:radial-gradient(ellipse at 12% 0%,rgba(112,190,239
 @media(max-width:520px){body{padding:13px 11px 35px;background-attachment:scroll}.top{align-items:flex-start;flex-direction:column;padding:12px}.hero,.section{border-radius:18px}}
 @media(prefers-reduced-motion:reduce){.nav a{transition:none}}
 
+
+/* FAQ */
+.faq-list{display:grid;gap:9px}
+.faq-item{border:1px solid rgba(190,218,241,.8);border-radius:14px;background:rgba(255,255,255,.56);overflow:hidden}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:14px 15px;color:#174c7c;font-size:12px;font-weight:800}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:after{content:"＋";margin-left:auto;color:#287eb3;font-size:17px;font-weight:500}
+.faq-item[open] summary:after{content:"－"}
+.faq-q{display:grid;place-items:center;flex:0 0 24px;width:24px;height:24px;border-radius:8px;background:#e1f1ff;color:#0878ce;font-size:11px}
+.faq-answer{padding:0 16px 14px 50px;color:#4d647b;font-size:11px;line-height:1.9}
+.faq-item summary:focus-visible{outline:2px solid #2587cf;outline-offset:-3px;border-radius:12px}
+
 </style></head><body><main class="wrap"><header class="top"><div class="brand">TALK INSIGHT</div><nav class="nav"><a href="./index.html">アプリへ戻る</a><a href="./updates.html">更新履歴</a></nav></header>
 <section class="hero"><div class="kicker">USER GUIDE / <span data-ti-version></span></div><h1>ヘルプ・使い方</h1><p>会話の準備から分析結果の確認まで、基本の操作を説明します。</p></section>
 <section class="section"><h2>01 / 会話分析を始める</h2>
@@ -30,4 +42,19 @@ body{color:#172b43;background:radial-gradient(ellipse at 12% 0%,rgba(112,190,239
 <section class="section"><h2>04 / 設定を使う</h2><p>設定画面の検索欄に「マイク」「アニメーション」「プライバシー」などのキーワードを入力すると、関連する設定項目を絞り込めます。</p><ul><li><b>アプリ設定：</b>ホーム画面への追加方法など。</li><li><b>AI・採点：</b>採点の仕組みと評価項目。</li><li><b>デザイン：</b>アニメーションのオン・オフ、動きの強さ。</li><li><b>プライバシー：</b>成績履歴の書き出し・削除。</li><li><b>サポート：</b>使い方ガイド、フィードバック、更新履歴。</li></ul><p>アニメーションは「控えめ」「標準」「豊か」から選べます。オフにすると画面の動きや切り替え演出を停止します。設定は利用中の端末・ブラウザに保存されます。</p></section>
 <section class="section"><h2>05 / 採点について</h2><p>通常はAIが会話ログを分析します。AIに接続できない場合は、ブラウザ内の簡易的なルールベース分析に切り替わることがあります。簡易分析はAI採点と同じ精度を保証するものではありません。</p><div class="tip">AI採点では会話ログなどがCloudflare Workerを経由して外部AIへ送信されます。個人情報や秘密の内容は会話に含めないでください。</div></section>
 <section class="section"><h2>06 / 困ったときは</h2><ul><li><b>マイクが使えない：</b>ブラウザのサイト設定でマイクを許可し、ページを再読み込みしてください。</li><li><b>文字起こしされない：</b>マイク入力先・ブラウザの対応状況・ネットワークを確認してください。</li><li><b>採点が進まない：</b>通信状態を確認して、少し時間をおいて再度試してください。</li><li><b>表示が古い：</b>ページを再読み込みしてください。改善しない場合はブラウザのキャッシュを更新してください。</li></ul><p>解決しない場合は、アプリ内「設定」→「サポート」→「フィードバックを送る」から状況を知らせてください。</p></section>
+
+<section class="section" id="faq"><h2>07 / よくある質問（Q&amp;A）</h2>
+<p>質問を選ぶと回答が開きます。</p>
+<div class="faq-list">
+<details class="faq-item"><summary><span class="faq-q">Q</span>マイクの許可を求められるのはなぜ？</summary><div class="faq-answer">会話を文字に変換し、分析に必要な会話ログを作るためです。ブラウザの表示に従ってマイクを許可してください。許可しない場合、音声認識や波形表示など一部の機能は利用できません。</div></details>
+<details class="faq-item"><summary><span class="faq-q">Q</span>会話の音声は録音・保存される？</summary><div class="faq-answer">このアプリは会話分析のために音声認識を利用しますが、音声そのものを録音して保存する機能ではありません。AI分析を利用する場合は、認識された会話ログなどが外部AIへ送信されます。</div></details>
+<details class="faq-item"><summary><span class="faq-q">Q</span>話者の切り替えを忘れたらどうなる？</summary><div class="faq-answer">発言者と画面上で選択している話者が一致しないと、話者ごとの発言量や対話バランスが正しく分析されない場合があります。発言する人が変わるタイミングで話者ボタンを切り替えてください。</div></details>
+<details class="faq-item"><summary><span class="faq-q">Q</span>AI採点と簡易分析は何が違う？</summary><div class="faq-answer">AI採点ではAIが会話の内容ややり取りを分析します。AIに接続できない場合は簡易分析に切り替わることがありますが、簡易分析はAI採点と同じ精度や評価内容を保証するものではありません。</div></details>
+<details class="faq-item"><summary><span class="faq-q">Q</span>採点結果や履歴はどこに保存される？</summary><div class="faq-answer">成長記録などの履歴は、利用中の端末・ブラウザ内に保存されます。別の端末やブラウザとは自動で共有されません。ブラウザデータを消去すると履歴が失われる場合があります。</div></details>
+<details class="faq-item"><summary><span class="faq-q">Q</span>Talk Readyは会話分析と連動する？</summary><div class="faq-answer">Talk Readyは英会話練習用の画面です。会話分析とは別の機能で、表示された例文やフレーズを練習に活用できます。</div></details>
+<details class="faq-item"><summary><span class="faq-q">Q</span>採点中に画面を閉じたり、再読み込みしても大丈夫？</summary><div class="faq-answer">分析が終わる前に画面を閉じたり再読み込みしたりすると、進行中の内容が失われる場合があります。結果が表示されるまで、そのまま画面を開いておいてください。</div></details>
+<details class="faq-item"><summary><span class="faq-q">Q</span>マイクや文字起こしが動かないときは？</summary><div class="faq-answer">ブラウザのサイト設定でマイクが許可されているか確認し、ほかのアプリがマイクを使用していないかも確認してください。ページの再読み込みや、対応しているブラウザへの切り替えも試してください。</div></details>
+<details class="faq-item"><summary><span class="faq-q">Q</span>質問や不具合を報告するには？</summary><div class="faq-answer">アプリ内の「設定」から「サポート」を開き、「フィードバックを送る」を利用してください。どの画面で、どのような操作をしたときに起きたかを書くと、状況を把握しやすくなります。</div></details>
+</div></section>
+
 <footer class="foot">TALK INSIGHT · HELP CENTER · <span data-ti-version></span></footer><section class="section"><h2>アクセシビリティ設定</h2><p>設定画面の「アクセシビリティ」から文字サイズを「標準・大きめ・さらに大きめ」に変更できます。高コントラストを有効にすると文字やカードの境界を見やすくできます。キーボードではTabキーで移動し、EnterまたはSpaceキーで操作できます。</p></section></main><script src="./version.js?v=1.2.3"></script></body></html>
