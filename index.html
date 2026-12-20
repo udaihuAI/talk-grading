@@ -1867,7 +1867,7 @@ $('exportHistory').onclick=()=>{const blob=new Blob([JSON.stringify(readScoreHis
 $('clearHistory').onclick=()=>{if(!confirm('この端末の成績履歴をすべて削除します。よろしいですか？'))return;localStorage.removeItem(HISTORY_KEY);$('scoreHistory').innerHTML='<p class="history-empty">保存された記録はありません。</p>';$('progressSummary').textContent='履歴はありません。';$('privacyStatus').textContent='成績履歴を削除しました。'};
 $('installPWA').onclick=()=>alert('Safari：共有ボタン →「ホーム画面に追加」。Chrome：メニュー →「アプリをインストール」または「ホーム画面に追加」を選択してください。');
 let pwaPrompt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwaPrompt=e;$('installPWA').textContent='アプリをインストール'});$('installPWA').addEventListener('click',async()=>{if(pwaPrompt){await pwaPrompt.prompt();pwaPrompt=null}});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=1.2.4',{updateViaCache:'none'}).catch(e=>console.warn('PWA cache unavailable',e)));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=1.2.5',{updateViaCache:'none'}).catch(e=>console.warn('PWA cache unavailable',e)));
 
 /* Load shared admin settings with a strict timeout; never leave the public app locked. */
 (async()=>{
