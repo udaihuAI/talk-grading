@@ -1,7 +1,7 @@
 /* Single source of truth for the TALK INSIGHT app version. Update this file only. */
 (function(root){
   'use strict';
-  const number='1.2.9';
+  const number='1.3.0';
   const version=Object.freeze({number,label:'Beta '+number,talkReadyNumber:'2.3.0'});
   root.TALK_INSIGHT_VERSION=version;
   function apply(){
