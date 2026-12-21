@@ -21,6 +21,19 @@ html[data-ti-mode="dark"] input,html[data-ti-mode="dark"] select,html[data-ti-mo
 html[data-ti-mode="dark"] .ti-theme-choice{color:var(--ti-text)}html[data-ti-mode="dark"] .ti-theme-choice small{color:var(--ti-muted-text)}html[data-ti-mode="dark"] .ti-theme-choice[aria-pressed="true"]{background:rgba(55,112,183,.2)}html[data-ti-mode="dark"] .settings-toggle,html[data-ti-mode="dark"] .tutorial-help{color:var(--ti-text)}
 .ti-theme-card .ti-theme-group{display:grid;gap:9px;margin-top:15px}.ti-theme-label{display:block;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--ti-muted-text)}.ti-theme-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ti-theme-choice{display:flex;align-items:center;gap:10px;text-align:left;padding:12px;border:1px solid var(--ti-edge);border-radius:14px;background:var(--ti-surface-strong);color:var(--ti-text);cursor:pointer;min-width:0}.ti-theme-choice[aria-pressed="true"]{border:2px solid var(--ti-accent);background:var(--ti-accent-soft);box-shadow:0 0 0 3px var(--ti-glow)}.ti-theme-choice b{display:block;font-size:11px}.ti-theme-choice small{display:block;font-size:9px;color:var(--ti-muted-text);margin-top:3px}.ti-theme-swatch{width:32px;height:32px;flex:none;border-radius:10px;border:1px solid rgba(100,130,165,.25)}.ti-swatch-jubilee{background:linear-gradient(135deg,#071a3b,#2869c7,#b9d9ff)}.ti-swatch-white{background:linear-gradient(135deg,#fff,#edf2f8,#aabbd0)}.ti-theme-card select{width:100%;max-width:100%;padding:11px 12px;border-radius:12px;background:var(--ti-surface-strong);color:var(--ti-text);border:1px solid var(--ti-edge)}.ti-theme-note{font-size:10px!important;margin:0!important;color:var(--ti-muted-text)!important}
 @media(max-width:520px){.ti-theme-choices{grid-template-columns:1fr}}@media(prefers-reduced-motion:no-preference){.glass,.settings-card,.mode-card,button{transition:background .22s ease,border-color .22s ease,box-shadow .22s ease,transform .22s ease}}
+
+/* Accessibility and interaction polish */
+:where(a,button,input,select,textarea,[role="button"],[tabindex]):focus-visible{outline:3px solid var(--ti-accent)!important;outline-offset:3px!important;box-shadow:0 0 0 5px var(--ti-glow)!important}
+::selection{background:var(--ti-accent-soft);color:var(--ti-text)}
+button:disabled,[aria-disabled="true"]{opacity:.55;cursor:not-allowed}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(forced-colors:active){.ti-theme-choice,.ti-theme-card select{border:1px solid ButtonText!important}.ti-theme-choice[aria-pressed="true"]{outline:2px solid Highlight!important}.ti-theme-swatch{forced-color-adjust:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass,.panel,.settings-card,.feedback,.mode-card,.hero,.item,.card,main.wrap>section,.wrap>section{background:var(--ti-surface-strong)!important}}
+.ti-theme-choice:hover{border-color:var(--ti-accent)!important;transform:translateY(-1px)}
+.ti-theme-choice:active{transform:translateY(0) scale(.99)}
+html[data-ti-mode="dark"] .ti-theme-choice{background:rgba(15,34,57,.88)}
+html[data-ti-mode="dark"] .ti-theme-choice[aria-pressed="true"]{background:var(--ti-accent-soft)}
 `;
 const st=document.createElement('style');st.id='ti-theme-engine';st.textContent=css;document.head.appendChild(st);
 function effective(){return prefs.mode==='system'?(media&&media.matches?'dark':'light'):prefs.mode}
