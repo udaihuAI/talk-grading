@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;padding:24px 16px 48px;color:#19334f;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif;background:linear-gradient(145deg,#dcecff,#f5faff 55%,#dff5ff);line-height:1.85}.wrap{max-width:820px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{font-size:13px;font-weight:900;letter-spacing:2px;color:#064b91}.top a,.back{color:#155d99;text-decoration:none;font-size:12px;font-weight:700;padding:9px 13px;border:1px solid #ffffffd9;border-radius:12px;background:#ffffffa8}.hero,.content{border:1px solid #ffffffd9;border-radius:22px;background:#ffffffb8;box-shadow:0 12px 35px #164c8210;backdrop-filter:blur(20px)}.hero{padding:25px;margin-bottom:12px}.kicker{font-size:9px;font-weight:900;letter-spacing:3px;color:#3982b6}.hero h1{margin:7px 0;color:#064b91;font-size:clamp(25px,5vw,34px)}.hero p{margin:0;color:#61768d;font-size:12px}.content{padding:25px}.notice{padding:13px 15px;border-radius:14px;background:#eaf4ff;color:#365879;font-size:12px;margin-bottom:20px}.section{padding:17px 0;border-top:1px solid #dce8f4}.section:first-of-type{border-top:0}.section h2{margin:0 0 8px;color:#124d80;font-size:16px}.section h3{margin:15px 0 5px;color:#1b5b8c;font-size:13px}.section p,.section li{font-size:13px;color:#40566e}.section ul{padding-left:1.4em;margin:7px 0}.section li{margin:5px 0}.date{font-size:11px;color:#71859b}.foot{margin-top:18px;text-align:center;font-size:10px;color:#71859b}
 
 .policy-tabs{position:sticky;top:8px;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;margin:0 0 14px;border:1px solid #ffffffd9;border-radius:16px;background:rgba(239,248,255,.94);box-shadow:0 6px 20px #164c8218;backdrop-filter:blur(16px)}
-.policy-tab{appearance:none;border:1px solid transparent;border-radius:11px;padding:12px 10px;background:transparent;color:#55718d;font:700 12px inherit;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
+.policy-tab{appearance:none;border:1px solid transparent;border-radius:11px;padding:12px 10px;background:transparent;color:#55718d;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .18s,color .18s,box-shadow .18s}
 .policy-tab.is-active{background:linear-gradient(135deg,#07549a,#1686c7);color:#fff;box-shadow:0 4px 12px #07549a30}
 .policy-tab:focus-visible{outline:3px solid #f0b84a;outline-offset:2px}
 @media(max-width:520px){.policy-tab{font-size:11px;padding:11px 6px}}</style></head>
@@ -52,6 +52,23 @@
 <p class="foot"><span class="secret-trigger" role="button" tabindex="0" aria-label="TALK INSIGHT">TALK INSIGHT</span> · PRIVACY POLICY · <span data-ti-version></span></p>
 </main>
 <script src="./version.js?v=1.2.9"></script>
+<script>
+(()=>{
+ const tabs=[...document.querySelectorAll('[data-policy-tab]')];
+ const sections=[...document.querySelectorAll('#policy-content .section')];
+ const notice=document.querySelector('#policy-content .notice');
+ const date=document.querySelector('#policy-content .date');
+ function setMode(mode){
+  const legal=mode==='legal';
+  tabs.forEach(tab=>{const active=tab.dataset.policyTab===mode;tab.classList.toggle('is-active',active);tab.setAttribute('aria-selected',String(active));});
+  sections.forEach(section=>{section.hidden=legal ? section.id!=='legal-basis' : section.id==='legal-basis';});
+  if(notice)notice.hidden=legal;
+  if(date)date.hidden=legal;
+ }
+ tabs.forEach(tab=>tab.addEventListener('click',()=>setMode(tab.dataset.policyTab)));
+ setMode('standard');
+})();
+</script>
 <script>
 (()=>{const brand=document.querySelector('.secret-trigger');if(!brand)return;let taps=0,timer;brand.style.cursor='default';brand.addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>{taps=0;},1800);if(taps>=5){location.href='./ura-privacy.html';}});})();
 </script></body></html>
