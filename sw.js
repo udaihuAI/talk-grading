@@ -1,7 +1,7 @@
-importScripts('./version.js?v=1.2.6');
-const BUILD='1.2.6';
+importScripts('./version.js?v=1.2.7');
+const BUILD='1.2.7';
 const CACHE='talk-insight-cache-'+BUILD;
-const VERSION_URL='./version.js?v=1.2.6';
+const VERSION_URL='./version.js?v=1.2.7';
 const CORE=['./','./index.html','./manifest.json',VERSION_URL,'./icon.svg','./apple-touch-icon.png','./updates.html','./credits.html','./privacy.html','./ura-privacy.html','./help.html'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('talk-insight-cache-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
