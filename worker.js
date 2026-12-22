@@ -101,10 +101,34 @@ export default {
         if (!allowed.includes(type)) return json({ ok:false, error:"報告の種類を選択してください。" },400);
         if (message.length < 5 || message.length > 3000) return json({ ok:false, error:"内容は5〜3000文字で入力してください。" },400);
         const id = crypto.randomUUID();
-        const item = { id, type, message, page:String(body.page || "").slice(0,100), version:String(body.version||"unknown").replace(/[^0-9A-Za-z.+_-]/g,"").slice(0,30)||"unknown", createdAt:new Date().toISOString() };
+        const item = { id, type, message, status:"未確認", page:String(body.page || "").slice(0,100), version:String(body.version||"unknown").replace(/[^0-9A-Za-z.+_-]/g,"").slice(0,30)||"unknown", createdAt:new Date().toISOString() };
         await env.TALK_INSIGHT_KV.put("feedback:" + Date.now() + ":" + id, JSON.stringify(item), { expirationTtl:15552000 });
         return json({ ok:true, id, receivedAt:item.createdAt });
       } catch (e) { return json({ ok:false, error:e.message || "送信に失敗しました。" },500); }
+    }
+    // Public status lookup: the random UUID is a private receipt code.
+    // Return only progress metadata; never expose the submitted message.
+    if (url.pathname.endsWith("/feedback/status") && request.method === "GET") {
+      try {
+        if (!env.TALK_INSIGHT_KV) return json({ ok:false, error:"Feedback storage unavailable" },503);
+        if (!await rateLimit("feedback-status:" + clientKey, 30, 3600))
+          return json({ ok:false, error:"確認回数が上限に達しました。時間をおいて再度お試しください。" },429);
+        const id = String(url.searchParams.get("code") || "");
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(id))
+          return json({ ok:false, error:"受付番号の形式を確認してください。" },400);
+        let cursor, item = null;
+        do {
+          const page = await env.TALK_INSIGHT_KV.list({ prefix:"feedback:", limit:1000, ...(cursor ? { cursor } : {}) });
+          for (const key of page.keys) {
+            const value = await env.TALK_INSIGHT_KV.get(key.name,"json");
+            if (value && value.id === id) { item = value; break; }
+          }
+          if (item || !page.cursor) break;
+          cursor = page.cursor;
+        } while (true);
+        if (!item) return json({ ok:false, error:"受付番号が見つかりません。番号をご確認ください。" },404);
+        return json({ ok:true, status:item.status || "未確認", createdAt:item.createdAt, statusUpdatedAt:item.statusUpdatedAt || null, reply:item.reply || "", replyUpdatedAt:item.replyUpdatedAt || null });
+      } catch (e) { return json({ ok:false, error:e.message || "状況を取得できませんでした。" },500); }
     }
     if (url.pathname.endsWith("/admin/feedback") && request.method === "POST") {
       try {
@@ -114,9 +138,11 @@ export default {
         if (!env.TALK_INSIGHT_KV) return json({ ok:false, error:"TALK_INSIGHT_KV binding is not configured" },503);
         const body = await request.json();
         const id = String(body.id || "").slice(0,80);
-        const status = String(body.status || "");
-        const allowedStatuses = ["未確認","確認済み","対応中","対応完了"];
-        if (!id || !allowedStatuses.includes(status)) return json({ ok:false, error:"IDまたは管理状態が不正です" },400);
+        const status = body.status == null ? null : String(body.status);
+        const hasReply = Object.prototype.hasOwnProperty.call(body, "reply");
+        const reply = hasReply ? String(body.reply).trim() : null;
+        const allowedStatuses = ["未確認","確認済み","確認中","対応方針決定","対応中","対応完了","見送り"];
+        if (!id || (!allowedStatuses.includes(status) && status !== null) || (status === null && !hasReply) || (hasReply && reply.length > 500)) return json({ ok:false, error:"ID・管理状態・返信内容が不正です（返信は500文字以内）" },400);
         let cursor = undefined, foundKey = null, item = null;
         do {
           const page = await env.TALK_INSIGHT_KV.list({ prefix:"feedback:", limit:1000, ...(cursor ? { cursor } : {}) });
@@ -128,10 +154,10 @@ export default {
           cursor = page.cursor;
         } while (true);
         if (!foundKey || !item) return json({ ok:false, error:"対象のフィードバックが見つかりません" },404);
-        item.status = status;
-        item.statusUpdatedAt = new Date().toISOString();
+        if (status !== null) { item.status = status; item.statusUpdatedAt = new Date().toISOString(); }
+        if (hasReply) { item.reply = reply; item.replyUpdatedAt = new Date().toISOString(); }
         await env.TALK_INSIGHT_KV.put(foundKey,JSON.stringify(item),{ expirationTtl:15552000 });
-        return json({ ok:true, id, status });
+        return json({ ok:true, id, status:item.status || "未確認", replyUpdatedAt:item.replyUpdatedAt || null });
       } catch (e) { return json({ ok:false, error:e.message || "状態の保存に失敗しました" },500); }
     }
     if (url.pathname.endsWith("/admin/feedback") && request.method === "GET") {
