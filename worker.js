@@ -139,7 +139,7 @@ export default {
         const body = await request.json();
         const id = String(body.id || "").slice(0,80);
         const status = String(body.status || "");
-        const allowedStatuses = ["未確認","確認済み","対応中","対応完了"];
+        const allowedStatuses = ["未確認","確認済み","確認中","対応方針決定","対応中","対応完了","見送り"];
         if (!id || !allowedStatuses.includes(status)) return json({ ok:false, error:"IDまたは管理状態が不正です" },400);
         let cursor = undefined, foundKey = null, item = null;
         do {
