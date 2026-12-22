@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071A3B">
+<title>フィードバック受付状況 | TALK INSIGHT</title>
+<link rel="stylesheet" href="../assets/jubilee-glass.css">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:32px 16px;font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;background:radial-gradient(ellipse at 15% 0%,rgba(91,153,238,.24),transparent 48%),linear-gradient(145deg,#eef5ff,#dce9fb 55%,#f5f8ff);color:#102b50}
+main{width:min(100%,680px);margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}
+.brand{font-size:13px;font-weight:850;letter-spacing:2px;color:#174b9b}
+.brand small{display:block;font-size:9px;letter-spacing:3px;color:#58749b;margin-top:3px}
+a{color:#174b9b}
+.panel{padding:clamp(22px,5vw,38px);border:1px solid rgba(255,255,255,.8);border-radius:24px;background:rgba(255,255,255,.78);box-shadow:0 18px 55px rgba(24,61,112,.12);backdrop-filter:blur(18px)}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:2px;color:#2869c7}
+h1{font-size:clamp(25px,5vw,34px);margin:9px 0;color:#102b50}
+.lead{font-size:14px;line-height:1.8;color:#536783}
+label{display:block;margin:22px 0 8px;font-size:12px;font-weight:800}
+input{width:100%;min-height:48px;padding:12px 14px;border:1px solid #b8cbe3;border-radius:12px;background:#fff;color:#102b50;font:inherit;font-size:16px}
+button{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:12px;background:linear-gradient(110deg,#174b9b,#2869c7);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+#message{margin-top:16px;font-size:13px;line-height:1.7;color:#536783}
+#result{margin-top:22px}
+.summary{padding:18px;border:1px solid #c5d9f3;border-radius:16px;background:#edf5ff}
+.summary b{display:block;font-size:22px;color:#174b9b;margin-top:5px}
+.timeline{list-style:none;margin:20px 0 0;padding:0}
+.timeline li{position:relative;padding:0 0 22px 30px;border-left:2px solid #d5e1f0;margin-left:9px;color:#73839a}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+.timeline li:before{content:"";position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:#c3d0e1;border:2px solid #fff;box-shadow:0 0 0 1px #c3d0e1}
+.timeline li.done{color:#174b9b}
+.timeline li.done:before{background:#2869c7;box-shadow:0 0 0 1px #2869c7}
+.timeline strong{display:block;font-size:14px;margin-bottom:4px}
+.timeline span{font-size:12px;line-height:1.6}
+.note{margin-top:22px;padding:14px;border-radius:12px;background:#f0f4fa;color:#536783;font-size:12px;line-height:1.7}
+footer{text-align:center;margin-top:22px;font-size:11px;color:#6d7f98}
+@media(prefers-color-scheme:dark){body{background:radial-gradient(ellipse at 15% 0%,rgba(40,105,199,.25),transparent 48%),linear-gradient(145deg,#071326,#0a1d38 60%,#0b1930);color:#eaf2ff}.panel{background:rgba(13,32,59,.92);border-color:rgba(150,190,245,.18);box-shadow:0 18px 55px rgba(0,0,0,.28)}h1{color:#f1f6ff}.lead,#message,.note{color:#bdcce2}.summary{background:rgba(35,79,137,.28);border-color:rgba(135,180,245,.3)}.summary b,.timeline li.done{color:#a9ceff}.timeline li{border-left-color:#29415f;color:#8297b4}.timeline li:before{background:#314866;border-color:#10233f;box-shadow:0 0 0 1px #314866}.timeline li.done:before{background:#5b9bed;box-shadow:0 0 0 1px #5b9bed}.note{background:rgba(255,255,255,.06)}input{background:#0b1d35;border-color:#3b587c;color:#f1f6ff}a{color:#a9ceff}footer{color:#92a6c2}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">TALK INSIGHT<small>JUBILEE EDITION</small></div><a href="./index.html">アプリに戻る</a></header>
+<section class="panel">
+<div class="eyebrow">FEEDBACK TRACKING</div>
+<h1>受付状況の確認</h1>
+<p class="lead">送信後に発行された受付番号を入力すると、フィードバックの進捗を確認できます。投稿内容は表示されません。</p>
+<form id="lookupForm">
+<label for="receiptCode">受付番号</label>
+<input id="receiptCode" name="code" autocomplete="off" spellcheck="false" placeholder="xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx" required>
+<button id="lookupButton" type="submit">状況を確認する</button>
+</form>
+<p id="message" role="status" aria-live="polite">受付番号を入力してください。</p>
+<div id="result" hidden></div>
+<div class="note">受付番号は投稿者本人が状況を確認するための鍵です。第三者に共有しないでください。受付データは保存期間経過後に削除される場合があります。</div>
+</section>
+<footer>A Better Way to Talk. · TALK INSIGHT</footer>
+</main>
+<script>
+(()=>{
+const form=document.getElementById('lookupForm'),input=document.getElementById('receiptCode'),button=document.getElementById('lookupButton'),message=document.getElementById('message'),result=document.getElementById('result');
+const api='https://talk-insight-api.kouei20130525.workers.dev';
+const steps=['未確認','確認中','対応方針決定','対応中','対応完了'];
+const descriptions=['受付データを登録しました。','担当者が内容を確認しています。','対応する内容と方法を検討しています。','改善・修正などの作業を進めています。','対応が完了しました。'];
+function render(data){
+ const current=steps.indexOf(data.status==='確認済み'?'確認中':data.status);
+ const isDeclined=data.status==='見送り';
+ result.replaceChildren();
+ const summary=document.createElement('div');summary.className='summary';
+ const label=document.createElement('span');label.textContent='現在の状況';
+ const state=document.createElement('b');state.textContent=data.status||'未確認';
+ const date=document.createElement('small');date.textContent='受付日時：'+new Date(data.createdAt).toLocaleString('ja-JP');
+ summary.append(label,state,date);result.append(summary);
+ const list=document.createElement('ol');list.className='timeline';
+ steps.forEach((step,index)=>{
+  const li=document.createElement('li');if(current>=index&&!isDeclined)li.classList.add('done');
+  const strong=document.createElement('strong');strong.textContent=step;
+  const desc=document.createElement('span');desc.textContent=descriptions[index];
+  li.append(strong,desc);list.append(li);
+ });
+ if(isDeclined){const li=document.createElement('li');li.className='done';const strong=document.createElement('strong');strong.textContent='見送り';const desc=document.createElement('span');desc.textContent='今回は対応を見送る判断となりました。';li.append(strong,desc);list.append(li);}
+ result.append(list);
+ if(data.reply){const reply=document.createElement('section');reply.className='note';reply.style.marginTop='18px';const heading=document.createElement('strong');heading.textContent='管理者からの返信';heading.style.display='block';heading.style.marginBottom='8px';const body=document.createElement('p');body.textContent=data.reply;body.style.whiteSpace='pre-wrap';body.style.margin='0';reply.append(heading,body);if(data.replyUpdatedAt){const updated=document.createElement('small');updated.textContent='返信日時：'+new Date(data.replyUpdatedAt).toLocaleString('ja-JP');updated.style.display='block';updated.style.marginTop='8px';reply.append(updated)}result.append(reply)}
+ result.hidden=false;
+}
+form.addEventListener('submit',async event=>{
+ event.preventDefault();const code=input.value.trim();if(!code)return;
+ button.disabled=true;button.textContent='確認中…';message.textContent='受付状況を取得しています。';result.hidden=true;
+ try{const response=await fetch(api+'/feedback/status?code='+encodeURIComponent(code));const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||'状況を取得できませんでした。');render(data);message.textContent='最新の受付状況を表示しています。';}
+ catch(error){message.textContent=error.message||'通信に失敗しました。時間をおいて再度お試しください。';}
+ finally{button.disabled=false;button.textContent='状況を確認する';}
+});
+const params=new URLSearchParams(location.search);const code=params.get('code');if(code){input.value=code;form.requestSubmit();}
+})();
+</script>
+</body>
+</html>
