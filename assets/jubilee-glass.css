@@ -22,7 +22,7 @@
   --ti-motion-fast:160ms;
   --ti-motion-normal:220ms;
 }
-:root[data-theme="dark"],html[data-theme="dark],body[data-theme="dark"]{
+:root[data-theme="dark"],html[data-theme="dark"],body[data-theme="dark"]{
   color-scheme:dark;
   --ti-bg:#071A3B;
   --ti-text:#F4F8FF;
@@ -49,7 +49,7 @@ html{scroll-behavior:smooth}
 :where(button,a,input,select,textarea,[role="button"]):focus-visible{
   outline:3px solid var(--ti-jubilee-blue,#2869C7);outline-offset:3px;
 }
-:where(button,a,[role="button]){transition:background-color var(--ti-motion-fast) ease,border-color var(--ti-motion-fast) ease,box-shadow var(--ti-motion-fast) ease,transform var(--ti-motion-fast) ease}
+:where(button,a,[role="button"]){transition:background-color var(--ti-motion-fast) ease,border-color var(--ti-motion-fast) ease,box-shadow var(--ti-motion-fast) ease,transform var(--ti-motion-fast) ease}
 :where(button:not(:disabled),[role="button"]):active{transform:translateY(1px)}
 :where(input,select,textarea){max-width:100%}
 @media(prefers-reduced-motion:reduce){
