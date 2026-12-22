@@ -90,7 +90,7 @@ export default {
       } catch (e) { return "トークン検証エラー: " + (e.message || "不明なエラー"); }
     };
 
-    if (url.pathname.endsWith("/feedback") && request.method === "POST") {
+    if (url.pathname.endsWith("/feedback") && !url.pathname.endsWith("/admin/feedback") && request.method === "POST") {
       try {
         if (!env.TALK_INSIGHT_KV) return json({ ok:false, error:"Feedback storage unavailable" },503);
         if (!await rateLimit("feedback:" + clientKey, 5, 3600)) return json({ ok:false, error:"送信回数が上限に達しました。1時間後に再度お試しください。" },429);
