@@ -374,3 +374,273 @@ body.ti-home .footer{color:var(--ti-muted)}
 @media(prefers-reduced-motion:reduce){
   body.ti-home .mode-card:hover{transform:none}
 }
+
+
+/* Beta 1.3.0 — scoring and report surfaces */
+body.ti-home #record,
+body.ti-home #result{isolation:isolate}
+body.ti-home #record .heading,
+body.ti-home #result>.heading{color:#174B9B;letter-spacing:1.25px}
+body.ti-home #record .record-ring{
+  width:clamp(142px,20vw,174px);height:clamp(142px,20vw,174px);
+  background:radial-gradient(circle at 32% 24%,#fff 0%,#EAF3FF 58%,#C9E0FF 100%);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 0 0 8px rgba(40,105,199,.07),0 18px 42px rgba(7,26,59,.13),inset 0 1px #fff;
+}
+body.ti-home #record .mic{color:#174B9B;font-size:30px;font-weight:850;letter-spacing:2px}
+body.ti-home #record .timer{color:#174B9B;font-size:clamp(27px,4vw,34px);font-variant-numeric:tabular-nums}
+body.ti-home #record .rec-label{color:#526783;font-weight:750}
+body.ti-home #record .live-wave{
+  max-width:520px;padding:13px 16px;border-color:rgba(40,105,199,.18);
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(235,244,255,.72));
+  box-shadow:inset 0 1px rgba(255,255,255,.95),0 8px 22px rgba(7,26,59,.045)
+}
+body.ti-home #record .live-wave-head span:first-child{color:#174B9B}
+body.ti-home #record .live-wave-head span:last-child,
+body.ti-home #record .live-wave-foot{color:#405675}
+body.ti-home #record .live-wave-foot strong{color:#174B9B}
+body.ti-home #record #activeName{color:#174B9B;font-size:14px}
+body.ti-home #record .speakerbar{gap:12px}
+body.ti-home #record .speaker{
+  min-width:132px;min-height:46px;border-radius:14px;
+  color:#405675;background:rgba(244,248,255,.88);
+  border:1px solid rgba(40,105,199,.2);box-shadow:0 4px 12px rgba(7,26,59,.045)
+}
+body.ti-home #record .speaker.active{
+  color:#fff;background:linear-gradient(120deg,#174B9B,#2869C7);
+  border-color:rgba(187,217,255,.7);box-shadow:0 7px 20px rgba(23,75,155,.22)
+}
+body.ti-home #record .classroom-audio-note{
+  max-width:760px;margin:16px auto;padding:14px 16px;border-radius:15px;
+  color:#405675;background:rgba(226,239,255,.58);
+  border:1px solid rgba(40,105,199,.14);line-height:1.8
+}
+body.ti-home #record .classroom-audio-note strong{display:block;color:#174B9B;margin-bottom:4px}
+body.ti-home #record .classroom-audio-note small{display:block;color:#526783;line-height:1.75;margin-top:5px}
+body.ti-home #record .live-dashboard{
+  max-width:900px;margin:20px auto;padding:20px;border-radius:20px;
+  color:#17385F;background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(231,242,255,.72));
+  border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px #fff,0 12px 30px rgba(7,26,59,.06)
+}
+body.ti-home #record .live-head{color:#174B9B}
+body.ti-home #record .live-head b{color:#2869C7}
+body.ti-home #record .live-stats>div{
+  border:1px solid rgba(40,105,199,.13);border-radius:14px;
+  background:rgba(244,248,255,.82);padding:14px 10px
+}
+body.ti-home #record .live-stats strong{color:#174B9B}
+body.ti-home #record .live-stats small,
+body.ti-home #record .live-bars>div{color:#526783}
+body.ti-home #record .bar-track{background:rgba(40,105,199,.12)}
+body.ti-home #record .bar-track i{background:linear-gradient(90deg,#174B9B,#65A8E8)}
+body.ti-home #record .transcript{
+  max-width:900px;margin:18px auto;padding:17px 19px;
+  color:#243F60;background:rgba(244,248,255,.88);
+  border:1px solid rgba(40,105,199,.16);border-radius:17px;
+  line-height:1.9;box-shadow:inset 0 1px #fff
+}
+body.ti-home #record .turn{border-color:rgba(40,105,199,.12)}
+body.ti-home #record .turn b{color:#174B9B}
+body.ti-home #record .hint{color:#526783}
+body.ti-home #record .record-controls{gap:11px}
+body.ti-home #record .record-controls button{min-height:46px;border-radius:13px}
+body.ti-home #record .stop{
+  background:linear-gradient(115deg,#174B9B,#2869C7);border:1px solid #2869C7;
+  box-shadow:0 8px 20px rgba(23,75,155,.18)
+}
+body.ti-home #result .scoreline{
+  align-items:center;gap:18px;padding:22px 24px;margin:18px 0 14px;
+  border:1px solid rgba(40,105,199,.16);border-radius:22px;
+  background:linear-gradient(115deg,rgba(255,255,255,.94),rgba(226,239,255,.78));
+  box-shadow:inset 0 1px #fff,0 12px 28px rgba(7,26,59,.06)
+}
+body.ti-home #result .score{color:#174B9B;font-size:clamp(58px,8vw,82px);text-shadow:none}
+body.ti-home #result .score small{color:#526783}
+body.ti-home #result .rank{color:#2869C7}
+body.ti-home #result .grade-hero{
+  display:flex;align-items:center;gap:17px;padding:19px 21px;
+  border:1px solid rgba(40,105,199,.15);border-radius:19px;
+  background:linear-gradient(125deg,rgba(255,255,255,.9),rgba(231,242,255,.72));
+  box-shadow:inset 0 1px #fff,0 9px 24px rgba(7,26,59,.045)
+}
+body.ti-home #result .grade-emblem{
+  flex:0 0 auto;border:1px solid rgba(40,105,199,.2);
+  background:linear-gradient(145deg,#fff,#DCEBFF);color:#174B9B;
+  box-shadow:0 7px 18px rgba(23,75,155,.12)
+}
+body.ti-home #result .grade-kicker{color:#526783;letter-spacing:1.6px}
+body.ti-home #result .grade-title{color:#174B9B}
+body.ti-home #result .grade-note{color:#405675;line-height:1.75}
+body.ti-home #result .result-summary-grid{gap:12px;margin:15px 0 18px}
+body.ti-home #result .result-summary-grid .feedback{
+  margin:0;padding:18px 19px;border-radius:17px;
+  color:#243F60;background:rgba(244,248,255,.88);
+  border:1px solid rgba(40,105,199,.14);box-shadow:inset 0 1px #fff,0 7px 18px rgba(7,26,59,.035)
+}
+body.ti-home #result .feedback h3{color:#174B9B;font-size:11px;letter-spacing:1.05px}
+body.ti-home #result .feedback p,
+body.ti-home #result .feedback li{color:#405675;font-size:13px;line-height:1.9}
+body.ti-home #result .ti-result-fold{
+  margin-top:12px;border:1px solid rgba(40,105,199,.17);border-radius:17px;
+  background:rgba(235,244,255,.62);box-shadow:0 7px 18px rgba(7,26,59,.035)
+}
+body.ti-home #result .ti-result-fold>summary{color:#174B9B;min-height:52px}
+body.ti-home #result .ti-result-fold>summary small{color:#526783}
+body.ti-home #result .ti-fold-content{padding:0 15px 15px}
+body.ti-home #result .stat,
+body.ti-home #result .progress-card,
+body.ti-home #result .insight-snapshot article{
+  color:#243F60;background:rgba(244,248,255,.9);
+  border:1px solid rgba(40,105,199,.14);box-shadow:inset 0 1px #fff,0 7px 18px rgba(7,26,59,.035)
+}
+body.ti-home #result .stat b{color:#174B9B}
+body.ti-home #result .stat span{color:#526783}
+body.ti-home #result .progress-card{padding:18px;border-radius:17px}
+body.ti-home #result .progress-card h3{color:#174B9B}
+body.ti-home #result .skill-profile,
+body.ti-home #result .history-list,
+body.ti-home #result .achievement-list{color:#405675}
+body.ti-home #result .replay-screen{
+  color:#174B9B;background:linear-gradient(145deg,#fff,#E7F1FF);
+  border:1px solid rgba(40,105,199,.16)
+}
+body.ti-home #result .record-controls .softbtn,
+body.ti-home #result>.primary{min-height:45px;border-radius:13px}
+body.ti-home #result>.primary{background:linear-gradient(115deg,#174B9B,#2869C7);box-shadow:0 8px 20px rgba(23,75,155,.17)}
+/* Dark mode is deliberately opaque enough to protect text contrast. */
+:root[data-theme="dark"] body.ti-home #record,
+:root[data-theme="dark"] body.ti-home #result,
+:root:not([data-theme="light"]) body.ti-home #record,
+:root:not([data-theme="light"]) body.ti-home #result{color:#F4F8FF}
+:root[data-theme="dark"] body.ti-home #record .heading,
+:root[data-theme="dark"] body.ti-home #result>.heading,
+:root:not([data-theme="light"]) body.ti-home #record .heading,
+:root:not([data-theme="light"]) body.ti-home #result>.heading{color:#BBD9FF}
+:root[data-theme="dark"] body.ti-home #record .record-ring,
+:root:not([data-theme="light"]) body.ti-home #record .record-ring{
+  background:radial-gradient(circle at 30% 22%,#244A78,#102B4D 72%);
+  border-color:#456A94;box-shadow:0 0 0 8px rgba(187,217,255,.07),0 18px 42px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.12)
+}
+:root[data-theme="dark"] body.ti-home #record .mic,
+:root[data-theme="dark"] body.ti-home #record .timer,
+:root[data-theme="dark"] body.ti-home #record #activeName,
+:root:not([data-theme="light"]) body.ti-home #record .mic,
+:root:not([data-theme="light"]) body.ti-home #record .timer,
+:root:not([data-theme="light"]) body.ti-home #record #activeName{color:#D4E7FF}
+:root[data-theme="dark"] body.ti-home #record .rec-label,
+:root[data-theme="dark"] body.ti-home #record .hint,
+:root:not([data-theme="light"]) body.ti-home #record .rec-label,
+:root:not([data-theme="light"]) body.ti-home #record .hint{color:#C4D6EB}
+:root[data-theme="dark"] body.ti-home #record .live-wave,
+:root[data-theme="dark"] body.ti-home #record .live-dashboard,
+:root[data-theme="dark"] body.ti-home #record .transcript,
+:root[data-theme="dark"] body.ti-home #record .classroom-audio-note,
+:root:not([data-theme="light"]) body.ti-home #record .live-wave,
+:root:not([data-theme="light"]) body.ti-home #record .live-dashboard,
+:root:not([data-theme="light"]) body.ti-home #record .transcript,
+:root:not([data-theme="light"]) body.ti-home #record .classroom-audio-note{
+  color:#F4F8FF;background:linear-gradient(145deg,rgba(20,48,84,.98),rgba(13,34,64,.97));
+  border-color:rgba(187,217,255,.2);box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06)
+}
+:root[data-theme="dark"] body.ti-home #record .live-wave-head span:first-child,
+:root[data-theme="dark"] body.ti-home #record .live-wave-foot strong,
+:root[data-theme="dark"] body.ti-home #record .live-head,
+:root[data-theme="dark"] body.ti-home #record .live-head b,
+:root[data-theme="dark"] body.ti-home #record .live-stats strong,
+:root[data-theme="dark"] body.ti-home #record .classroom-audio-note strong,
+:root:not([data-theme="light"]) body.ti-home #record .live-wave-head span:first-child,
+:root:not([data-theme="light"]) body.ti-home #record .live-wave-foot strong,
+:root:not([data-theme="light"]) body.ti-home #record .live-head,
+:root:not([data-theme="light"]) body.ti-home #record .live-head b,
+:root:not([data-theme="light"]) body.ti-home #record .live-stats strong,
+:root:not([data-theme="light"]) body.ti-home #record .classroom-audio-note strong{color:#BBD9FF}
+:root[data-theme="dark"] body.ti-home #record .live-wave-head span:last-child,
+:root[data-theme="dark"] body.ti-home #record .live-wave-foot,
+:root[data-theme="dark"] body.ti-home #record .live-stats small,
+:root[data-theme="dark"] body.ti-home #record .live-bars>div,
+:root[data-theme="dark"] body.ti-home #record .classroom-audio-note small,
+:root[data-theme="dark"] body.ti-home #record .classroom-audio-note,
+:root:not([data-theme="light"]) body.ti-home #record .live-wave-head span:last-child,
+:root:not([data-theme="light"]) body.ti-home #record .live-wave-foot,
+:root:not([data-theme="light"]) body.ti-home #record .live-stats small,
+:root:not([data-theme="light"]) body.ti-home #record .live-bars>div,
+:root:not([data-theme="light"]) body.ti-home #record .classroom-audio-note small,
+:root:not([data-theme="light"]) body.ti-home #record .classroom-audio-note{color:#C4D6EB}
+:root[data-theme="dark"] body.ti-home #record .live-stats>div,
+:root[data-theme="dark"] body.ti-home #record .speaker,
+:root:not([data-theme="light"]) body.ti-home #record .live-stats>div,
+:root:not([data-theme="light"]) body.ti-home #record .speaker{
+  color:#D5E4F7;background:#193B65;border-color:#3B5F88
+}
+:root[data-theme="dark"] body.ti-home #record .speaker.active,
+:root:not([data-theme="light"]) body.ti-home #record .speaker.active{color:#071A3B;background:#BBD9FF;border-color:#BBD9FF}
+:root[data-theme="dark"] body.ti-home #record .turn,
+:root:not([data-theme="light"]) body.ti-home #record .turn{border-color:rgba(187,217,255,.16)}
+:root[data-theme="dark"] body.ti-home #record .turn b,
+:root:not([data-theme="light"]) body.ti-home #record .turn b{color:#BBD9FF}
+:root[data-theme="dark"] body.ti-home #result .scoreline,
+:root[data-theme="dark"] body.ti-home #result .grade-hero,
+:root[data-theme="dark"] body.ti-home #result .result-summary-grid .feedback,
+:root[data-theme="dark"] body.ti-home #result .ti-result-fold,
+:root[data-theme="dark"] body.ti-home #result .stat,
+:root[data-theme="dark"] body.ti-home #result .progress-card,
+:root[data-theme="dark"] body.ti-home #result .insight-snapshot article,
+:root[data-theme="dark"] body.ti-home #result .replay-screen,
+:root:not([data-theme="light"]) body.ti-home #result .scoreline,
+:root:not([data-theme="light"]) body.ti-home #result .grade-hero,
+:root:not([data-theme="light"]) body.ti-home #result .result-summary-grid .feedback,
+:root:not([data-theme="light"]) body.ti-home #result .ti-result-fold,
+:root:not([data-theme="light"]) body.ti-home #result .stat,
+:root:not([data-theme="light"]) body.ti-home #result .progress-card,
+:root:not([data-theme="light"]) body.ti-home #result .insight-snapshot article,
+:root:not([data-theme="light"]) body.ti-home #result .replay-screen{
+  color:#F4F8FF;background:linear-gradient(145deg,rgba(20,48,84,.98),rgba(13,34,64,.97));
+  border-color:rgba(187,217,255,.2);box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.06)
+}
+:root[data-theme="dark"] body.ti-home #result .score,
+:root[data-theme="dark"] body.ti-home #result .grade-title,
+:root[data-theme="dark"] body.ti-home #result .grade-emblem,
+:root[data-theme="dark"] body.ti-home #result .feedback h3,
+:root[data-theme="dark"] body.ti-home #result .progress-card h3,
+:root[data-theme="dark"] body.ti-home #result .stat b,
+:root[data-theme="dark"] body.ti-home #result .ti-result-fold>summary,
+:root:not([data-theme="light"]) body.ti-home #result .score,
+:root:not([data-theme="light"]) body.ti-home #result .grade-title,
+:root:not([data-theme="light"]) body.ti-home #result .grade-emblem,
+:root:not([data-theme="light"]) body.ti-home #result .feedback h3,
+:root:not([data-theme="light"]) body.ti-home #result .progress-card h3,
+:root:not([data-theme="light"]) body.ti-home #result .stat b,
+:root:not([data-theme="light"]) body.ti-home #result .ti-result-fold>summary{color:#BBD9FF}
+:root[data-theme="dark"] body.ti-home #result .score small,
+:root[data-theme="dark"] body.ti-home #result .grade-note,
+:root[data-theme="dark"] body.ti-home #result .grade-kicker,
+:root[data-theme="dark"] body.ti-home #result .feedback p,
+:root[data-theme="dark"] body.ti-home #result .feedback li,
+:root[data-theme="dark"] body.ti-home #result .stat span,
+:root[data-theme="dark"] body.ti-home #result .ti-result-fold>summary small,
+:root[data-theme="dark"] body.ti-home #result .skill-profile,
+:root[data-theme="dark"] body.ti-home #result .history-list,
+:root[data-theme="dark"] body.ti-home #result .achievement-list,
+:root:not([data-theme="light"]) body.ti-home #result .score small,
+:root:not([data-theme="light"]) body.ti-home #result .grade-note,
+:root:not([data-theme="light"]) body.ti-home #result .grade-kicker,
+:root:not([data-theme="light"]) body.ti-home #result .feedback p,
+:root:not([data-theme="light"]) body.ti-home #result .feedback li,
+:root:not([data-theme="light"]) body.ti-home #result .stat span,
+:root:not([data-theme="light"]) body.ti-home #result .ti-result-fold>summary small,
+:root:not([data-theme="light"]) body.ti-home #result .skill-profile,
+:root:not([data-theme="light"]) body.ti-home #result .history-list,
+:root:not([data-theme="light"]) body.ti-home #result .achievement-list{color:#C4D6EB}
+:root[data-theme="dark"] body.ti-home #result .grade-emblem,
+:root:not([data-theme="light"]) body.ti-home #result .grade-emblem{background:linear-gradient(145deg,#244A78,#16365F);border-color:#456A94}
+@media(max-width:720px){
+  body.ti-home #record .live-dashboard{padding:15px}
+  body.ti-home #record .classroom-audio-note{padding:12px}
+  body.ti-home #result .scoreline{padding:16px}
+  body.ti-home #result .grade-hero{align-items:flex-start;padding:15px}
+  body.ti-home #result .result-summary-grid .feedback{padding:15px}
+  body.ti-home #result .ti-fold-content{padding:0 10px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.ti-home #record .record-ring,body.ti-home #result .score{animation:none!important}
+}
