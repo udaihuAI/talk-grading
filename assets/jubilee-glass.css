@@ -1,62 +1,151 @@
-/* TALK INSIGHT — Jubilee Glass Evolution / Design Foundation
-   Shared visual tokens and safe cross-page primitives.
-   Beta 1.2.9 functionality remains unchanged. */
+/* TALK INSIGHT — Jubilee Glass Evolution
+   Shared design tokens and opt-in component primitives.
+   Existing page-specific layouts and functionality remain untouched. */
 :root{
   color-scheme:light;
+  /* Brand */
   --ti-jubilee-navy:#071A3B;
   --ti-royal-blue:#174B9B;
   --ti-jubilee-blue:#2869C7;
   --ti-ice-blue:#BBD9FF;
   --ti-silver:#DCE5F1;
   --ti-glass-white:#F4F8FF;
+  /* Semantic colors */
   --ti-bg:#F4F8FF;
+  --ti-surface:#FFFFFF;
+  --ti-surface-raised:#FFFFFF;
   --ti-text:#071A3B;
+  --ti-text-secondary:#405675;
   --ti-muted:#526783;
   --ti-line:rgba(40,105,199,.16);
-  --ti-glass-main:rgba(255,255,255,.76);
-  --ti-glass-standard:rgba(255,255,255,.62);
-  --ti-glass-solid:rgba(244,248,255,.94);
-  --ti-shadow:0 14px 38px rgba(7,26,59,.09);
-  --ti-radius-lg:22px;
+  --ti-focus:#2869C7;
+  --ti-primary:#174B9B;
+  --ti-primary-hover:#2869C7;
+  --ti-success:#187653;
+  --ti-warning:#94620D;
+  --ti-danger:#B33B4A;
+  /* Glass layers: use stronger opacity behind important text */
+  --ti-glass-main:rgba(255,255,255,.86);
+  --ti-glass-standard:rgba(255,255,255,.74);
+  --ti-glass-subtle:rgba(255,255,255,.58);
+  --ti-glass-solid:rgba(244,248,255,.97);
+  /* Geometry */
+  --ti-radius-xs:8px;
+  --ti-radius-sm:12px;
   --ti-radius-md:16px;
-  --ti-motion-fast:160ms;
-  --ti-motion-normal:220ms;
+  --ti-radius-lg:22px;
+  --ti-radius-xl:28px;
+  --ti-radius-pill:999px;
+  /* Spacing scale: 4px base */
+  --ti-space-1:4px;--ti-space-2:8px;--ti-space-3:12px;
+  --ti-space-4:16px;--ti-space-5:20px;--ti-space-6:24px;
+  --ti-space-8:32px;--ti-space-10:40px;--ti-space-12:48px;
+  /* Typography */
+  --ti-font-sans: "DM Sans","Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif;
+  --ti-font-mono: "IBM Plex Mono",ui-monospace,monospace;
+  --ti-text-xs:11px;--ti-text-sm:13px;--ti-text-md:15px;
+  --ti-text-lg:18px;--ti-text-xl:24px;--ti-text-display:clamp(30px,5vw,48px);
+  --ti-leading-tight:1.25;--ti-leading-normal:1.65;--ti-leading-relaxed:1.85;
+  /* Elevation and motion */
+  --ti-shadow-sm:0 4px 14px rgba(7,26,59,.06);
+  --ti-shadow:0 14px 38px rgba(7,26,59,.09);
+  --ti-shadow-lg:0 22px 58px rgba(7,26,59,.13);
+  --ti-motion-fast:160ms;--ti-motion-normal:220ms;--ti-motion-slow:320ms;
+  --ti-ease:cubic-bezier(.2,.7,.2,1);
+  --ti-z-base:1;--ti-z-sticky:20;--ti-z-overlay:100;--ti-z-modal:200;
 }
 :root[data-theme="dark"],html[data-theme="dark"],body[data-theme="dark"]{
   color-scheme:dark;
-  --ti-bg:#071A3B;
-  --ti-text:#F4F8FF;
-  --ti-muted:#BBD0EA;
-  --ti-line:rgba(187,217,255,.2);
-  --ti-glass-main:rgba(18,43,79,.78);
-  --ti-glass-standard:rgba(15,37,70,.72);
-  --ti-glass-solid:rgba(12,31,60,.96);
+  --ti-bg:#071A3B;--ti-surface:#102747;--ti-surface-raised:#153253;
+  --ti-text:#F4F8FF;--ti-text-secondary:#D5E4F7;--ti-muted:#BBD0EA;
+  --ti-line:rgba(187,217,255,.22);--ti-focus:#9BC7FF;
+  --ti-primary:#9BC7FF;--ti-primary-hover:#C0DDFF;
+  --ti-success:#82D5B2;--ti-warning:#F0CA79;--ti-danger:#FF9DA8;
+  --ti-glass-main:rgba(18,43,79,.92);--ti-glass-standard:rgba(15,37,70,.86);
+  --ti-glass-subtle:rgba(15,37,70,.72);--ti-glass-solid:rgba(12,31,60,.98);
+  --ti-shadow-sm:0 4px 14px rgba(0,0,0,.18);
   --ti-shadow:0 16px 42px rgba(0,0,0,.24);
+  --ti-shadow-lg:0 24px 64px rgba(0,0,0,.32);
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
     color-scheme:dark;
-    --ti-bg:#071A3B;--ti-text:#F4F8FF;--ti-muted:#BBD0EA;
-    --ti-line:rgba(187,217,255,.2);
-    --ti-glass-main:rgba(18,43,79,.78);
-    --ti-glass-standard:rgba(15,37,70,.72);
-    --ti-glass-solid:rgba(12,31,60,.96);
+    --ti-bg:#071A3B;--ti-surface:#102747;--ti-surface-raised:#153253;
+    --ti-text:#F4F8FF;--ti-text-secondary:#D5E4F7;--ti-muted:#BBD0EA;
+    --ti-line:rgba(187,217,255,.22);--ti-focus:#9BC7FF;
+    --ti-primary:#9BC7FF;--ti-primary-hover:#C0DDFF;
+    --ti-success:#82D5B2;--ti-warning:#F0CA79;--ti-danger:#FF9DA8;
+    --ti-glass-main:rgba(18,43,79,.92);--ti-glass-standard:rgba(15,37,70,.86);
+    --ti-glass-subtle:rgba(15,37,70,.72);--ti-glass-solid:rgba(12,31,60,.98);
+    --ti-shadow-sm:0 4px 14px rgba(0,0,0,.18);
     --ti-shadow:0 16px 42px rgba(0,0,0,.24);
+    --ti-shadow-lg:0 24px 64px rgba(0,0,0,.32);
   }
 }
+/* Global accessibility primitives; no global layout/color overrides. */
 html{scroll-behavior:smooth}
 :where(button,a,input,select,textarea,[role="button"]){-webkit-tap-highlight-color:transparent}
 :where(button,a,input,select,textarea,[role="button"]):focus-visible{
-  outline:3px solid var(--ti-jubilee-blue,#2869C7);outline-offset:3px;
+  outline:3px solid var(--ti-focus);outline-offset:3px;
 }
-:where(button,a,[role="button"]){transition:background-color var(--ti-motion-fast) ease,border-color var(--ti-motion-fast) ease,box-shadow var(--ti-motion-fast) ease,transform var(--ti-motion-fast) ease}
+:where(button,a,[role="button"]){
+  transition:background-color var(--ti-motion-fast) var(--ti-ease),
+  border-color var(--ti-motion-fast) var(--ti-ease),
+  box-shadow var(--ti-motion-fast) var(--ti-ease),
+  color var(--ti-motion-fast) var(--ti-ease),
+  transform var(--ti-motion-fast) var(--ti-ease);
+}
 :where(button:not(:disabled),[role="button"]):active{transform:translateY(1px)}
 :where(input,select,textarea){max-width:100%}
+/* Opt-in layout primitives */
+.ti-stack{display:flex;flex-direction:column;gap:var(--ti-space-4)}
+.ti-inline{display:flex;align-items:center;flex-wrap:wrap;gap:var(--ti-space-3)}
+.ti-grid{display:grid;gap:var(--ti-space-4)}
+.ti-container{width:min(100% - 32px,1120px);margin-inline:auto}
+.ti-muted{color:var(--ti-muted)}
+.ti-eyebrow{font-size:var(--ti-text-xs);font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+/* Surfaces */
+.ti-surface{
+  color:var(--ti-text);background:var(--ti-glass-main);
+  border:1px solid var(--ti-line);border-radius:var(--ti-radius-lg);
+  box-shadow:var(--ti-shadow),inset 0 1px rgba(255,255,255,.35);
+}
+.ti-glass{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%)}
+.ti-card{padding:var(--ti-space-6)}
+.ti-divider{height:1px;background:var(--ti-line);border:0}
+/* Buttons: explicit variants, never rely on color alone for meaning */
+.ti-button{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--ti-space-2);
+  min-height:44px;padding:10px 18px;border:1px solid var(--ti-line);
+  border-radius:var(--ti-radius-sm);font:700 var(--ti-text-sm)/1.3 var(--ti-font-sans);
+  cursor:pointer;text-decoration:none;
+}
+.ti-button:disabled{opacity:.48;cursor:not-allowed}
+.ti-button-primary{background:linear-gradient(110deg,var(--ti-royal-blue),var(--ti-jubilee-blue));color:#fff;border-color:transparent;box-shadow:var(--ti-shadow-sm)}
+.ti-button-secondary{background:var(--ti-glass-standard);color:var(--ti-text);border-color:var(--ti-line)}
+.ti-button-quiet{background:transparent;color:var(--ti-text-secondary);border-color:transparent}
+.ti-button-danger{background:var(--ti-danger);color:#fff;border-color:transparent}
+/* Form controls */
+.ti-field{display:grid;gap:var(--ti-space-2)}
+.ti-label{font-size:var(--ti-text-xs);font-weight:700;color:var(--ti-text-secondary)}
+.ti-input,.ti-select,.ti-textarea{
+  width:100%;min-height:44px;padding:11px 13px;border:1px solid var(--ti-line);
+  border-radius:var(--ti-radius-sm);background:var(--ti-glass-solid);
+  color:var(--ti-text);font:400 var(--ti-text-sm)/1.5 var(--ti-font-sans);
+}
+.ti-input::placeholder,.ti-textarea::placeholder{color:var(--ti-muted);opacity:.85}
+.ti-input:focus,.ti-select:focus,.ti-textarea:focus{border-color:var(--ti-focus);outline:3px solid color-mix(in srgb,var(--ti-focus) 20%,transparent)}
+/* Status */
+.ti-badge{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:var(--ti-radius-pill);font-size:var(--ti-text-xs);font-weight:800;background:var(--ti-glass-standard);border:1px solid var(--ti-line);color:var(--ti-text-secondary)}
+.ti-badge-success{color:var(--ti-success)}
+.ti-badge-warning{color:var(--ti-warning)}
+.ti-badge-danger{color:var(--ti-danger)}
+@media(max-width:640px){.ti-container{width:min(100% - 24px,1120px)}.ti-card{padding:var(--ti-space-4)}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  :root{--ti-glass-main:#F4F8FF;--ti-glass-standard:#EAF2FF;--ti-glass-solid:#F4F8FF}
-  :root[data-theme="dark"]{--ti-glass-main:#122B4F;--ti-glass-standard:#0F2546;--ti-glass-solid:#0C1F3C}
+  .ti-glass{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .ti-surface{background:var(--ti-glass-solid)}
 }
