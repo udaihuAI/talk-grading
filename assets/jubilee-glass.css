@@ -149,3 +149,228 @@ html{scroll-behavior:smooth}
   .ti-glass{backdrop-filter:none;-webkit-backdrop-filter:none}
   .ti-surface{background:var(--ti-glass-solid)}
 }
+
+
+/* =========================================================
+   Jubilee Glass — Home screen application layer (Beta 1.3.0)
+   Scoped to the main app so secondary pages keep their own
+   carefully tuned layouts while adopting shared semantics.
+   ========================================================= */
+body:has(main.app){
+  color:var(--ti-text);
+  background-color:var(--ti-bg);
+  background-image:
+    radial-gradient(ellipse at 8% 0%,rgba(40,105,199,.17),transparent 38%),
+    radial-gradient(ellipse at 92% 10%,rgba(187,217,255,.32),transparent 35%),
+    radial-gradient(ellipse at 50% 100%,rgba(23,75,155,.09),transparent 48%),
+    linear-gradient(135deg,#F4F8FF 0%,#EAF1FB 52%,#F7FAFF 100%);
+  background-attachment:fixed;
+}
+body:has(main.app):before{
+  opacity:.10;background-image:radial-gradient(rgba(255,255,255,.9) .8px,transparent .8px);
+  background-size:24px 24px;
+}
+body:has(main.app) .app{max-width:1180px;padding-top:clamp(18px,3vw,34px)}
+body:has(main.app) .nav{margin-bottom:clamp(30px,4vw,48px)}
+body:has(main.app) .logo{
+  color:var(--ti-royal-blue);
+  background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(187,217,255,.48));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:var(--ti-shadow-sm),inset 0 1px rgba(255,255,255,.95);
+}
+body:has(main.app) .brand strong{color:var(--ti-jubilee-navy);letter-spacing:2.2px}
+body:has(main.app) .brand small{color:var(--ti-muted);letter-spacing:1.7px}
+body:has(main.app) .livepill{
+  color:#175C80;background:rgba(255,255,255,.64);
+  border:1px solid var(--ti-line);box-shadow:var(--ti-shadow-sm);
+}
+body:has(main.app) .hero .eyebrow{color:var(--ti-royal-blue)}
+body:has(main.app) .hero h1{
+  background:linear-gradient(105deg,#071A3B 0%,#174B9B 48%,#4B86CF 100%);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
+}
+body:has(main.app) .hero p{color:var(--ti-text-secondary)}
+body:has(main.app) .mode-chooser{
+  background:linear-gradient(135deg,rgba(255,255,255,.82),rgba(244,248,255,.68));
+  border:1px solid rgba(255,255,255,.96);border-radius:var(--ti-radius-xl);
+  box-shadow:var(--ti-shadow-lg),inset 0 1px rgba(255,255,255,.98);
+  backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+body:has(main.app) .mode-kicker{color:var(--ti-royal-blue)}
+body:has(main.app) .mode-chooser-heading h2{color:var(--ti-jubilee-navy)}
+body:has(main.app) .mode-chooser-heading p{color:var(--ti-text-secondary)}
+body:has(main.app) .mode-card,
+body:has(main.app) .mode-card-ready{
+  color:var(--ti-text);background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(235,243,254,.76));
+  border:1px solid rgba(255,255,255,.98);border-radius:var(--ti-radius-lg);
+  box-shadow:var(--ti-shadow-sm),inset 0 1px rgba(255,255,255,.98);
+}
+body:has(main.app) .mode-card-analysis{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(218,233,253,.82))}
+body:has(main.app) .mode-card-ready{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(230,239,255,.82));border-color:rgba(187,217,255,.85)}
+body:has(main.app) .mode-card:hover{transform:translateY(-2px);border-color:rgba(40,105,199,.32);box-shadow:var(--ti-shadow)}
+body:has(main.app) .mode-icon{color:var(--ti-royal-blue);background:#EAF2FF;border-color:#D8E7FB}
+body:has(main.app) .mode-card-ready .mode-icon{color:#315E9C;background:#E5F0FF}
+body:has(main.app) .mode-label{color:var(--ti-muted)}
+body:has(main.app) .mode-card-title{color:var(--ti-jubilee-navy)}
+body:has(main.app) .mode-card-description{color:var(--ti-text-secondary)}
+body:has(main.app) .mode-card-action,
+body:has(main.app) .mode-card-ready .mode-card-action{color:var(--ti-royal-blue)}
+body:has(main.app) .glass,
+body:has(main.app) .panel{
+  color:var(--ti-text);
+  background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(239,246,255,.76));
+  border:1px solid rgba(255,255,255,.98);border-radius:var(--ti-radius-xl);
+  box-shadow:var(--ti-shadow-lg),inset 0 1px rgba(255,255,255,.98);
+  backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+body:has(main.app) .heading,
+body:has(main.app) .setup-kicker{color:var(--ti-royal-blue)}
+body:has(main.app) .field label{color:var(--ti-text-secondary)}
+body:has(main.app) .field input,
+body:has(main.app) .field select,
+body:has(main.app) .settings-card input{
+  color:var(--ti-text);background:rgba(255,255,255,.94);
+  border:1px solid #C8D8EC;border-radius:var(--ti-radius-sm);
+  box-shadow:inset 0 1px 2px rgba(7,26,59,.035);
+}
+body:has(main.app) .field input:focus,
+body:has(main.app) .field select:focus{border-color:var(--ti-jubilee-blue);box-shadow:0 0 0 3px rgba(40,105,199,.16)}
+body:has(main.app) .topic{
+  color:var(--ti-text);background:linear-gradient(135deg,#EAF3FF,#FFFFFF 58%,#E6F0FC);
+  border:1px solid #D5E4F5;box-shadow:var(--ti-shadow-sm);
+}
+body:has(main.app) .topic small,
+body:has(main.app) .feedback h3{color:var(--ti-royal-blue)}
+body:has(main.app) .topic p,
+body:has(main.app) .hint{color:var(--ti-text-secondary)}
+body:has(main.app) .softbtn,
+body:has(main.app) .speaker,
+body:has(main.app) .mode-back-button,
+body:has(main.app) .settings-toggle{
+  color:var(--ti-royal-blue);background:rgba(255,255,255,.9);
+  border:1px solid #D5E2F2;box-shadow:var(--ti-shadow-sm);
+}
+body:has(main.app) .primary{
+  color:#fff;background:linear-gradient(110deg,var(--ti-royal-blue),var(--ti-jubilee-blue));
+  border:1px solid rgba(255,255,255,.45);border-radius:var(--ti-radius-sm);
+  box-shadow:0 10px 24px rgba(23,75,155,.2);
+}
+body:has(main.app) .primary:hover{box-shadow:0 14px 30px rgba(23,75,155,.26)}
+body:has(main.app) .speaker.active{color:#fff;background:var(--ti-royal-blue);border-color:var(--ti-royal-blue)}
+body:has(main.app) .record-ring{background:linear-gradient(145deg,#fff,#E4F0FF);border:1px solid #D9E8F9;box-shadow:0 0 0 8px rgba(255,255,255,.58),var(--ti-shadow)}
+body:has(main.app) .timer,
+body:has(main.app) .score{color:var(--ti-royal-blue)}
+body:has(main.app) .live-dashboard,
+body:has(main.app) .settings-card,
+body:has(main.app) .transcript,
+body:has(main.app) .stat,
+body:has(main.app) .feedback,
+body:has(main.app) .config,
+body:has(main.app) .replay-screen{
+  color:var(--ti-text);background:rgba(255,255,255,.88);
+  border:1px solid #DCE7F4;box-shadow:var(--ti-shadow-sm);
+}
+body:has(main.app) .live-head,
+body:has(main.app) .settings-card h3,
+body:has(main.app) .config summary{color:var(--ti-royal-blue)}
+body:has(main.app) .live-stats>div{background:#F1F6FD;border:1px solid #E0EAF6}
+body:has(main.app) .live-stats strong,
+body:has(main.app) .stat b{color:var(--ti-royal-blue)}
+body:has(main.app) .live-stats small,
+body:has(main.app) .live-bars>div,
+body:has(main.app) .live-bars b,
+body:has(main.app) .settings-card>p,
+body:has(main.app) .settings-line{color:var(--ti-text-secondary)}
+body:has(main.app) .feedback p,
+body:has(main.app) .feedback li{color:var(--ti-text-secondary)}
+body:has(main.app) .footer{color:var(--ti-muted)}
+/* Dark mode is a separate Jubilee Navy material, not an inverted light theme. */
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body:has(main.app){
+    color:var(--ti-text);background-color:#071A3B;
+    background-image:
+      radial-gradient(ellipse at 8% 0%,rgba(40,105,199,.25),transparent 40%),
+      radial-gradient(ellipse at 92% 12%,rgba(74,132,207,.17),transparent 38%),
+      linear-gradient(145deg,#071A3B 0%,#0A2344 55%,#071A3B 100%);
+  }
+  :root:not([data-theme="light"]) body:has(main.app) .brand strong,
+  :root:not([data-theme="light"]) body:has(main.app) .hero h1,
+  :root:not([data-theme="light"]) body:has(main.app) .mode-chooser-heading h2,
+  :root:not([data-theme="light"]) body:has(main.app) .mode-card-title{color:#F4F8FF}
+  :root:not([data-theme="light"]) body:has(main.app) .hero h1{
+    background:linear-gradient(105deg,#F4F8FF,#BBD9FF 65%,#78A9E8);
+    background-clip:text;-webkit-background-clip:text;color:transparent;
+  }
+  :root:not([data-theme="light"]) body:has(main.app) .brand small,
+  :root:not([data-theme="light"]) body:has(main.app) .hero p,
+  :root:not([data-theme="light"]) body:has(main.app) .mode-chooser-heading p,
+  :root:not([data-theme="light"]) body:has(main.app) .mode-card-description,
+  :root:not([data-theme="light"]) body:has(main.app) .field label,
+  :root:not([data-theme="light"]) body:has(main.app) .hint,
+  :root:not([data-theme="light"]) body:has(main.app) .footer{color:#C4D6EB}
+  :root:not([data-theme="light"]) body:has(main.app) .mode-chooser,
+  :root:not([data-theme="light"]) body:has(main.app) .glass,
+  :root:not([data-theme="light"]) body:has(main.app) .panel{
+    color:#F4F8FF;background:linear-gradient(145deg,rgba(18,43,79,.96),rgba(11,31,60,.94));
+    border-color:rgba(187,217,255,.18);box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.07);
+  }
+  :root:not([data-theme="light"]) body:has(main.app) .mode-card,
+  :root:not([data-theme="light"]) body:has(main.app) .mode-card-ready{
+    color:#F4F8FF;background:linear-gradient(145deg,rgba(25,57,99,.96),rgba(15,39,74,.96));
+    border-color:rgba(187,217,255,.2);box-shadow:0 12px 34px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07);
+  }
+  :root:not([data-theme="light"]) body:has(main.app) .mode-icon{color:#C9E0FF;background:#183B67;border-color:#315780}
+  :root:not([data-theme="light"]) body:has(main.app) .mode-label,
+  :root:not([data-theme="light"]) body:has(main.app) .mode-card-action,
+  :root:not([data-theme="light"]) body:has(main.app) .mode-card-ready .mode-card-action,
+  :root:not([data-theme="light"]) body:has(main.app) .heading,
+  :root:not([data-theme="light"]) body:has(main.app) .setup-kicker{color:#BBD9FF}
+  :root:not([data-theme="light"]) body:has(main.app) .field input,
+  :root:not([data-theme="light"]) body:has(main.app) .field select,
+  :root:not([data-theme="light"]) body:has(main.app) .settings-card input{
+    color:#F4F8FF;background:#122D50;border-color:#36577D;
+  }
+  :root:not([data-theme="light"]) body:has(main.app) .topic,
+  :root:not([data-theme="dark"]) body:has(main.app) .topic{
+    color:#F4F8FF;background:linear-gradient(135deg,#163B68,#102B4D 62%,#17365D);border-color:#36577D;
+  }
+  :root:not([data-theme="light"]) body:has(main.app) .topic p,
+  :root:not([data-theme="light"]) body:has(main.app) .topic small,
+  :root:not([data-theme="light"]) body:has(main.app) .settings-card>p,
+  :root:not([data-theme="light"]) body:has(main.app) .settings-line,
+  :root:not([data-theme="light"]) body:has(main.app) .feedback p,
+  :root:not([data-theme="light"]) body:has(main.app) .feedback li{color:#C4D6EB}
+  :root:not([data-theme="light"]) body:has(main.app) .live-dashboard,
+  :root:not([data-theme="light"]) body:has(main.app) .settings-card,
+  :root:not([data-theme="light"]) body:has(main.app) .transcript,
+  :root:not([data-theme="light"]) body:has(main.app) .stat,
+  :root:not([data-theme="light"]) body:has(main.app) .feedback,
+  :root:not([data-theme="light"]) body:has(main.app) .config,
+  :root:not([data-theme="light"]) body:has(main.app) .replay-screen{
+    color:#F4F8FF;background:rgba(18,43,79,.94);border-color:rgba(187,217,255,.18);
+    box-shadow:0 14px 38px rgba(0,0,0,.2);
+  }
+  :root:not([data-theme="light"]) body:has(main.app) .live-stats>div{background:#17365D;border-color:#315780}
+  :root:not([data-theme="light"]) body:has(main.app) .live-stats strong,
+  :root:not([data-theme="light"]) body:has(main.app) .stat b,
+  :root:not([data-theme="light"]) body:has(main.app) .live-bars b{color:#D4E7FF}
+  :root:not([data-theme="light"]) body:has(main.app) .live-stats small,
+  :root:not([data-theme="light"]) body:has(main.app) .live-bars>div{color:#C4D6EB}
+  :root:not([data-theme="light"]) body:has(main.app) .softbtn,
+  :root:not([data-theme="light"]) body:has(main.app) .speaker,
+  :root:not([data-theme="light"]) body:has(main.app) .mode-back-button,
+  :root:not([data-theme="light"]) body:has(main.app) .settings-toggle{color:#D4E7FF;background:#17365D;border-color:#36577D}
+  :root:not([data-theme="light"]) body:has(main.app) .speaker.active{color:#071A3B;background:#BBD9FF;border-color:#BBD9FF}
+  :root:not([data-theme="light"]) body:has(main.app) .record-ring{background:linear-gradient(145deg,#17365D,#102B4D);border-color:#36577D}
+  :root:not([data-theme="light"]) body:has(main.app) .timer,
+  :root:not([data-theme="light"]) body:has(main.app) .score{color:#BBD9FF}
+  :root:not([data-theme="light"]) body:has(main.app) .livepill{color:#BBD9FF;background:#17365D;border-color:#36577D}
+}
+@media(max-width:720px){
+  body:has(main.app) .app{padding-left:14px;padding-right:14px}
+  body:has(main.app) .mode-chooser{padding:18px;border-radius:22px}
+  body:has(main.app) .mode-card{min-height:190px;padding:19px}
+}
+@media(prefers-reduced-motion:reduce){
+  body:has(main.app) .mode-card:hover{transform:none}
+}
