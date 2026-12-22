@@ -82,7 +82,9 @@ function render(data){
   li.append(strong,desc);list.append(li);
  });
  if(isDeclined){const li=document.createElement('li');li.className='done';const strong=document.createElement('strong');strong.textContent='見送り';const desc=document.createElement('span');desc.textContent='今回は対応を見送る判断となりました。';li.append(strong,desc);list.append(li);}
- result.append(list);result.hidden=false;
+ result.append(list);
+ if(data.reply){const reply=document.createElement('section');reply.className='note';reply.style.marginTop='18px';const heading=document.createElement('strong');heading.textContent='管理者からの返信';heading.style.display='block';heading.style.marginBottom='8px';const body=document.createElement('p');body.textContent=data.reply;body.style.whiteSpace='pre-wrap';body.style.margin='0';reply.append(heading,body);if(data.replyUpdatedAt){const updated=document.createElement('small');updated.textContent='返信日時：'+new Date(data.replyUpdatedAt).toLocaleString('ja-JP');updated.style.display='block';updated.style.marginTop='8px';reply.append(updated)}result.append(reply)}
+ result.hidden=false;
 }
 form.addEventListener('submit',async event=>{
  event.preventDefault();const code=input.value.trim();if(!code)return;
