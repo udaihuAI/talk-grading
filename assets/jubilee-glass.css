@@ -1,0 +1,62 @@
+/* TALK INSIGHT — Jubilee Glass Evolution / Design Foundation
+   Shared visual tokens and safe cross-page primitives.
+   Beta 1.2.9 functionality remains unchanged. */
+:root{
+  color-scheme:light;
+  --ti-jubilee-navy:#071A3B;
+  --ti-royal-blue:#174B9B;
+  --ti-jubilee-blue:#2869C7;
+  --ti-ice-blue:#BBD9FF;
+  --ti-silver:#DCE5F1;
+  --ti-glass-white:#F4F8FF;
+  --ti-bg:#F4F8FF;
+  --ti-text:#071A3B;
+  --ti-muted:#526783;
+  --ti-line:rgba(40,105,199,.16);
+  --ti-glass-main:rgba(255,255,255,.76);
+  --ti-glass-standard:rgba(255,255,255,.62);
+  --ti-glass-solid:rgba(244,248,255,.94);
+  --ti-shadow:0 14px 38px rgba(7,26,59,.09);
+  --ti-radius-lg:22px;
+  --ti-radius-md:16px;
+  --ti-motion-fast:160ms;
+  --ti-motion-normal:220ms;
+}
+:root[data-theme="dark"],html[data-theme="dark],body[data-theme="dark"]{
+  color-scheme:dark;
+  --ti-bg:#071A3B;
+  --ti-text:#F4F8FF;
+  --ti-muted:#BBD0EA;
+  --ti-line:rgba(187,217,255,.2);
+  --ti-glass-main:rgba(18,43,79,.78);
+  --ti-glass-standard:rgba(15,37,70,.72);
+  --ti-glass-solid:rgba(12,31,60,.96);
+  --ti-shadow:0 16px 42px rgba(0,0,0,.24);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ti-bg:#071A3B;--ti-text:#F4F8FF;--ti-muted:#BBD0EA;
+    --ti-line:rgba(187,217,255,.2);
+    --ti-glass-main:rgba(18,43,79,.78);
+    --ti-glass-standard:rgba(15,37,70,.72);
+    --ti-glass-solid:rgba(12,31,60,.96);
+    --ti-shadow:0 16px 42px rgba(0,0,0,.24);
+  }
+}
+html{scroll-behavior:smooth}
+:where(button,a,input,select,textarea,[role="button"]){-webkit-tap-highlight-color:transparent}
+:where(button,a,input,select,textarea,[role="button"]):focus-visible{
+  outline:3px solid var(--ti-jubilee-blue,#2869C7);outline-offset:3px;
+}
+:where(button,a,[role="button]){transition:background-color var(--ti-motion-fast) ease,border-color var(--ti-motion-fast) ease,box-shadow var(--ti-motion-fast) ease,transform var(--ti-motion-fast) ease}
+:where(button:not(:disabled),[role="button"]):active{transform:translateY(1px)}
+:where(input,select,textarea){max-width:100%}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--ti-glass-main:#F4F8FF;--ti-glass-standard:#EAF2FF;--ti-glass-solid:#F4F8FF}
+  :root[data-theme="dark"]{--ti-glass-main:#122B4F;--ti-glass-standard:#0F2546;--ti-glass-solid:#0C1F3C}
+}
