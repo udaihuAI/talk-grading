@@ -1370,6 +1370,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="feedback-label-row"><label class="feedback-label" for="feedbackMessage">内容</label><span id="feedbackCount">0 / 3000</span></div><textarea id="feedbackMessage" class="feedback-control feedback-message" rows="6" maxlength="3000" placeholder="起きたこと・追加してほしい機能などを具体的に入力してください。"></textarea>
 <div class="feedback-version" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0;padding:11px 13px;border:1px solid rgba(75,105,170,.18);border-radius:10px;background:rgba(235,244,255,.7);color:#334b70;font-size:12px"><span>アプリのバージョン</span><strong id="feedbackVersion" data-ti-version></strong></div>
 <div class="feedback-privacy"><span>i</span><p>名前・メールアドレス・録音データは送信されません。バージョン情報は不具合調査のため送信されます。</p></div><p id="feedbackStatus" class="feedback-status" aria-live="polite">内容を5文字以上入力すると送信できます。</p><div id="feedbackReceipt" hidden style="margin:12px 0;padding:14px;border:1px solid rgba(40,105,199,.35);border-radius:14px;background:rgba(40,105,199,.08)"><b style="display:block;margin-bottom:6px">受付番号</b><code id="feedbackReceiptCode" style="display:block;font-size:15px;overflow-wrap:anywhere;user-select:all"></code><p style="font-size:12px;margin:8px 0">この番号は状況確認に必要です。必ず控えてください。</p><a id="feedbackTrackLink" href="./feedback-status.html" class="softbtn" style="display:inline-flex;text-decoration:none">受付状況を確認する</a></div><button class="feedback-submit" id="sendFeedback" type="button" disabled>送信する →</button></section></div>
+<button class="ti-floating-feedback" id="floatingFeedbackButton" type="button" aria-label="フィードバックを送る"><span class="ti-floating-feedback-mark" aria-hidden="true">+</span><span>フィードバック</span></button>
 <div class="tutorial-backdrop" id="tutorial" hidden>
  <section class="tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tutorialTitle" aria-describedby="tutorialText">
   <div class="tutorial-top"><span class="tutorial-kicker">TALK INSIGHT / QUICK GUIDE</span><span class="tutorial-count" id="tutorialCount">01 / 04</span></div>
@@ -1378,6 +1379,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   <h2 id="tutorialTitle">テーマを選ぼう</h2>
   <p id="tutorialText">話す人数やテーマ、会話時間を設定します。</p>
   <div class="tutorial-example" id="tutorialExample">2人で話すなら「2人」を選択。テーマは20種類から選べます。</div>
+  <div class="tutorial-caption" id="tutorialCaption" role="status" aria-live="polite"><span class="tutorial-caption-label">POINT</span><span id="tutorialCaptionText">最初に会話の条件を設定しましょう。</span></div>
   <div class="tutorial-actions"><button class="tutorial-skip" id="tutorialSkip" type="button">スキップ</button><button class="tutorial-back" id="tutorialBack" type="button" hidden>戻る</button><button class="tutorial-next" id="tutorialNext" type="button">次へ</button></div>
  </section>
 </div>
@@ -1776,33 +1778,40 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!privacyModal.hidde
 $('addManualTurn').onclick=addManualTurn;$('manualText').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();addManualTurn()}});$('replayStart').onclick=replayStart;$('replayStop').onclick=replayStop;/* START handler is assigned above to show the consent dialog first. */$('finish').onclick=finish;$('cancel').onclick=()=>{clearInterval(timer);stopRecognition();stopWaveform();restoreTalkReadyAfterScoring();$('record').classList.remove('show');$('setup').style.display='block'};$('retry').onclick=()=>{$('result').classList.remove('show');$('setup').style.display='block'};
 
 const tutorialSteps=[
- {visual:"01",title:"テーマを選ぼう",text:"話す人数やテーマ、会話時間を設定します。",example:"2人で話すなら「2人」を選択。テーマは20種類から選べます。"},
- {visual:"02",title:"トークを始めよう",text:"START CONVERSATIONを押して会話を開始。マイクの確認が表示されたら許可してください。",example:"音声認識が使えない場合は、発言を手入力して記録できます。"},
- {visual:"03",title:"交代して話そう",text:"話す人が変わったら、話者01・話者02を切り替えます。質問やリアクションも意識してみましょう。",example:"画面のLIVE ANALYTICSで発言ターンや質問回数を確認できます。"},
- {visual:"04",title:"結果をチェック！",text:"会話を終了すると、スコアや良かったところ、次のアドバイスが表示されます。",example:"リプレイやスキル診断で、次の会話に向けて振り返ろう。"}
+ {visual:"01",title:"まずはモードを選択",text:"会話をAIで分析するか、Talk Readyで英会話の準備をするか選びます。",example:"会話の評価をしたいときは「Conversation Analysis」を選択。",caption:"目的に合ったモードを選ぶところからスタート。"},
+ {visual:"02",title:"会話の条件を設定",text:"人数・話者名・テーマ・会話時間を設定します。テーマは用意された候補から選べます。",example:"2人で話す場合は「2人」を選択。名前も設定しておくと結果が見やすくなります。",caption:"人数・テーマ・時間を決めたら準備完了。"},
+ {visual:"03",title:"マイクを確認して開始",text:"START CONVERSATIONを押し、ブラウザのマイク許可を確認します。許可しない場合も手入力で会話を記録できます。",example:"マイクが使えないときは、ブラウザのサイト設定と端末のマイク設定を確認してください。",caption:"マイクが使えない場合も手入力で続けられます。"},
+ {visual:"04",title:"話者を切り替えて会話",text:"発言する人に合わせて話者ボタンを切り替えます。相手の話を聞き、質問やリアクションを交えましょう。",example:"LIVE ANALYTICSでは発言ターンや質問回数などを確認できます。",caption:"話す・聞く・質問する。会話のバランスを意識。"},
+ {visual:"05",title:"分析結果を確認",text:"会話を終了するとAI分析が始まります。総合ランク、5つの評価項目、強みと次のアドバイスを確認できます。",example:"AIのコメントを読み、次の会話で試すことを1つ決めてみましょう。",caption:"点数だけでなく、強みと改善のヒントにも注目。"},
+ {visual:"06",title:"振り返り・サポート",text:"リプレイやスキル診断で振り返りができます。困ったときは画面右下のフィードバックボタンから連絡できます。",example:"受付番号を控えておくと、後から対応状況を確認できます。",caption:"困ったときは、いつでもフィードバックを送れます。"}
 ];
-let tutorialIndex=0;
+let tutorialIndex=0,tutorialReturnFocus=null;
 function renderTutorial(){
  const step=tutorialSteps[tutorialIndex];
  $("tutorialVisual").textContent=step.visual;$("tutorialTitle").textContent=step.title;
  $("tutorialText").textContent=step.text;$("tutorialExample").textContent=step.example;
- $("tutorialCount").textContent=String(tutorialIndex+1).padStart(2,"0")+" / 04";
+ $("tutorialCaptionText").textContent=step.caption;
+ $("tutorialCount").textContent=String(tutorialIndex+1).padStart(2,"0")+" / "+String(tutorialSteps.length).padStart(2,"0");
  $("tutorialProgress").style.width=((tutorialIndex+1)/tutorialSteps.length*100)+"%";
+ $("tutorialProgress").parentElement.setAttribute("aria-label","全"+tutorialSteps.length+"ステップ中"+(tutorialIndex+1)+"ステップ目");
  $("tutorialBack").hidden=tutorialIndex===0;
  $("tutorialNext").textContent=tutorialIndex===tutorialSteps.length-1?"はじめる":"次へ";
 }
 function closeTutorial(){
  $("tutorial").hidden=true;
  try{localStorage.setItem("talkBattleTutorialSeen","1")}catch(e){}
+ if(tutorialReturnFocus?.isConnected)tutorialReturnFocus.focus();
 }
 function openTutorial(){
- tutorialIndex=0;renderTutorial();$("tutorial").hidden=false;
+ tutorialReturnFocus=document.activeElement;
+ tutorialIndex=0;renderTutorial();$("tutorial").hidden=false;$("tutorialNext").focus();
 }
 $("openTutorial").addEventListener("click",openTutorial);
 $("tutorialSkip").addEventListener("click",closeTutorial);
-$("tutorialBack").addEventListener("click",()=>{if(tutorialIndex>0){tutorialIndex--;renderTutorial()}});
-$("tutorialNext").addEventListener("click",()=>{if(tutorialIndex<tutorialSteps.length-1){tutorialIndex++;renderTutorial()}else closeTutorial()});
+$("tutorialBack").addEventListener("click",()=>{if(tutorialIndex>0){tutorialIndex--;renderTutorial();$("tutorialNext").focus()}});
+$("tutorialNext").addEventListener("click",()=>{if(tutorialIndex<tutorialSteps.length-1){tutorialIndex++;renderTutorial();$("tutorialNext").focus()}else closeTutorial()});
 $("tutorial").addEventListener("click",e=>{if(e.target===$("tutorial"))closeTutorial()});
+$("tutorial").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();closeTutorial()}else if(e.key==="ArrowRight"&&tutorialIndex<tutorialSteps.length-1){tutorialIndex++;renderTutorial()}else if(e.key==="ArrowLeft"&&tutorialIndex>0){tutorialIndex--;renderTutorial()}});
 renderTutorial();
 let tutorialSeen=false;try{tutorialSeen=localStorage.getItem("talkBattleTutorialSeen")==="1"}catch(e){}
 if(!tutorialSeen)openTutorial();
@@ -1953,7 +1962,7 @@ layout.append(nav,content);root.append(layout);const search=document.createEleme
 search.addEventListener('input',()=>{const q=search.value.trim().toLocaleLowerCase();let matches=0;cards.forEach(card=>{const hit=!q||card.textContent.toLocaleLowerCase().includes(q);card.style.display=hit?'':'none';if(hit)matches++});Object.entries(panels).forEach(([id,panel])=>{const own=[...panel.querySelectorAll('.settings-card')].some(card=>card.style.display!=='none');const categoryButton=nav.querySelectorAll('button')[groups.findIndex(g=>g[0]===id)];if(categoryButton)categoryButton.style.display=(!q||own||panel.querySelector('.settings-category-head')?.textContent.toLocaleLowerCase().includes(q))?'':'none';if(q&&own){nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===categoryButton));Object.entries(panels).forEach(([key,p])=>p.classList.toggle('active',key===id));}});searchStatus.textContent=q?(matches+' 件の設定項目が見つかりました'):'キーワードで設定項目を絞り込めます。';if(q&&!matches)searchStatus.innerHTML='<div class="settings-empty">該当する設定がありません。別のキーワードで検索してください。</div>';});
 document.getElementById('settingsOpenTutorial')?.addEventListener('click',()=>document.getElementById('openTutorial')?.click());
 /* Version labels are populated from version.js. */
-const open=document.getElementById('openFeedback');open?.addEventListener('click',()=>{const m=document.getElementById('feedbackModal');m.hidden=false;document.body.style.overflow='hidden';document.getElementById('feedbackType').focus()});
+const openFeedbackModal=()=>{const m=document.getElementById('feedbackModal');if(!m)return;m.hidden=false;document.body.style.overflow='hidden';document.getElementById('feedbackType')?.focus()};const open=document.getElementById('openFeedback');open?.addEventListener('click',openFeedbackModal);document.getElementById('floatingFeedbackButton')?.addEventListener('click',openFeedbackModal);
 })();
 </script>
 <script>
