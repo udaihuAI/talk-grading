@@ -1146,3 +1146,18 @@ body.ti-ura-privacy a:focus-visible{outline:3px solid #2869C7;outline-offset:3px
 :root[data-theme="dark"] body.ti-privacy a,
 :root[data-theme="dark"] body.ti-credits a,
 :root[data-theme="dark"] body.ti-ura-privacy a{color:#9BC7FF}
+
+/* Beta 1.3.0 — persistent feedback access and clearer guided tutorial */
+body.ti-home .ti-floating-feedback{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:9px;min-height:48px;padding:0 18px 0 12px;border:1px solid rgba(255,255,255,.78);border-radius:999px;background:linear-gradient(115deg,#174B9B,#2869C7 65%,#3C83D8);color:#fff;font:700 12px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.02em;box-shadow:0 10px 30px rgba(7,26,59,.28),inset 0 1px 0 rgba(255,255,255,.28);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+body.ti-home .ti-floating-feedback:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(7,26,59,.34),inset 0 1px 0 rgba(255,255,255,.32)}
+body.ti-home .ti-floating-feedback:focus-visible{outline:3px solid #BBD9FF;outline-offset:3px}
+body.ti-home .ti-floating-feedback-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:rgba(255,255,255,.19);font-size:20px;font-weight:400;line-height:1}
+body.ti-home .tutorial-caption{display:flex;align-items:flex-start;gap:10px;margin-top:15px;padding:12px 14px;border:1px solid rgba(40,105,199,.2);border-left:3px solid #2869C7;border-radius:12px;background:linear-gradient(100deg,rgba(187,217,255,.28),rgba(244,248,255,.82));color:#173B68;font-size:12px;line-height:1.7}
+body.ti-home .tutorial-caption-label{flex:0 0 auto;padding:3px 6px;border-radius:5px;background:#174B9B;color:#fff;font:800 9px/1.3 system-ui,sans-serif;letter-spacing:.08em}
+body.ti-home .tutorial-card{max-height:min(90dvh,760px);overflow-y:auto;overscroll-behavior:contain}
+body.ti-home .tutorial-card button:focus-visible{outline:3px solid #2869C7;outline-offset:3px}
+:root[data-theme="dark"] body.ti-home .tutorial-caption{background:linear-gradient(100deg,rgba(40,105,199,.2),rgba(16,39,72,.98));border-color:rgba(187,217,255,.24);border-left-color:#8DBBFF;color:#E2EEFC}
+:root[data-theme="dark"] body.ti-home .tutorial-caption-label{background:#BBD9FF;color:#071A3B}
+:root[data-theme="dark"] body.ti-home .ti-floating-feedback{border-color:rgba(187,217,255,.4);background:linear-gradient(115deg,#174B9B,#2869C7);color:#fff}
+@media(max-width:520px){body.ti-home .ti-floating-feedback{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));min-height:46px;padding:0 14px 0 10px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){body.ti-home .ti-floating-feedback{transition:none}}
