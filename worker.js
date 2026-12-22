@@ -93,7 +93,7 @@ export default {
     if (url.pathname.endsWith("/feedback") && !url.pathname.endsWith("/admin/feedback") && request.method === "POST") {
       try {
         if (!env.TALK_INSIGHT_KV) return json({ ok:false, error:"Feedback storage unavailable" },503);
-        if (!await rateLimit("feedback:" + clientKey, 5, 3600)) return json({ ok:false, error:"送信回数が上限に達しました。1時間後に再度お試しください。" },429);
+        if (!await rateLimit("feedback:" + clientKey, 30, 3600)) return json({ ok:false, error:"送信回数が上限に達しました。1時間後に再度お試しください。" },429);
         const body = await request.json();
         const allowed = ["不具合報告","機能追加の提案","その他の要望","先行体験について"];
         const type = String(body.type || "");
