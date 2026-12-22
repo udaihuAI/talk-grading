@@ -18,7 +18,8 @@
 <nav class="policy-tabs" role="tablist" aria-label="ポリシーの表示切り替え">
 <button class="policy-tab is-active" id="tab-standard" type="button" role="tab" aria-selected="true" aria-controls="policy-content" data-policy-tab="standard">通常版</button>
 <button class="policy-tab" id="tab-legal" type="button" role="tab" aria-selected="false" aria-controls="policy-content" data-policy-tab="legal">法令・ガイドライン</button>
-</nav><article class="content" id="policy-content">
+</nav><article class="content" id="policy-content"><div class="policy-panel" id="policy-standard" data-policy-panel="standard">
+
 <div class="notice">このポリシーは、TALK INSIGHTのWebアプリで取り扱う情報について説明するものです。AI採点を利用する前に内容を確認してください。</div>
 <p class="date">制定日：2026年12月17日</p>
 <section class="section"><h2>1. 基本方針</h2><p>TALK INSIGHT（以下「本サービス」）は、会話の振り返りや学習支援を目的として、必要な範囲で情報を取り扱います。利用者は、他人の個人情報や公開する許可のない情報を会話に含めないようにしてください。</p></section>
@@ -31,6 +32,8 @@
 <section class="section"><h2>8. 利用者ができること</h2><ul><li>AI採点の確認画面で、AI採点またはローカル分析を選択できます。</li><li>設定からAI採点の確認画面の表示方法を変更できます。</li><li>マイク利用を許可しない、またはブラウザの設定から許可を取り消すことができます。</li><li>ブラウザのサイトデータを消去して、端末内の設定・採点履歴を削除できます。</li><li>フィードバックを送る際は、氏名・住所・学校名など不要な個人情報を書かないでください。</li></ul></section>
 <section class="section"><h2>9. 子どもの利用について</h2><p>未成年の利用者は、学校や家庭のルールを確認し、必要に応じて保護者・先生と相談して利用してください。他人の会話を録音・文字起こし・送信する場合は、事前に相手の了承を得てください。</p></section>
 <section class="section"><h2>10. ポリシーの変更</h2><p>機能や外部サービスの変更に応じて、本ポリシーを改定することがあります。重要な変更がある場合は、本サービス上で案内します。改定後の内容は、このページに掲載した時点から適用します。</p></section>
+</div>
+<div class="policy-panel" id="policy-legal" data-policy-panel="legal" hidden>
 <section class="section" id="legal-basis"><h2>法令・ガイドラインに関する重要事項</h2>
 <p>本サービスでは、日本の個人情報の保護に関する法律（個人情報保護法）を中心に、情報の取得・利用・外部送信・保管・削除について説明します。以下は法律の一般的な概要と本サービスの運用説明であり、個別の法的判断や適法性を保証するものではありません。</p>
 <h3>1. 個人情報・個人データとは</h3><p>個人情報保護法上の「個人情報」は、氏名などの記述や個人識別符号等によって、特定の個人を識別できる情報などを指します。氏名だけでなく、他の情報と簡単に照合することで個人を識別できる情報も該当する場合があります。会話の文章に氏名、学校名、連絡先、個人の事情などが含まれると、個人情報となる可能性があります。個人情報データベース等を構成する個人情報は「個人データ」として、法律上の追加的な義務の対象になる場合があります。</p>
@@ -48,10 +51,28 @@
 <p>以上は一般的な説明です。法令の適用や必要な対応は、運営主体・データの流れ・契約・実際の運用によって異なります。疑問がある場合は、個人情報保護委員会の公表資料や法令本文を確認し、必要に応じて専門家に相談してください。</p>
 <ul><li><a href="https://laws.e-gov.go.jp/law/415AC0000000057" target="_blank" rel="noopener noreferrer">個人情報の保護に関する法律（e-Gov法令検索）</a></li><li><a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/" target="_blank" rel="noopener noreferrer">個人情報保護委員会：個人情報保護法ガイドライン（通則編）</a></li><li><a href="https://www.ppc.go.jp/personalinfo/legal/guidelines_offshore/" target="_blank" rel="noopener noreferrer">個人情報保護委員会：外国にある第三者への提供編</a></li><li><a href="https://www.ppc.go.jp/personalinfo/faq/APPI_QA/" target="_blank" rel="noopener noreferrer">個人情報保護委員会：個人情報保護法Q&amp;A</a></li></ul>
 </section><section class="section"><h2>11. お問い合わせ</h2><p>本ポリシーや情報の取り扱いに関する問い合わせは、本サービス内の「設定」→「サポート」→「ご意見・フィードバック」から送信してください。個人情報や機密情報は、問い合わせ本文に記載しないでください。</p></section>
+</div>
 </article>
 <p class="foot"><span class="secret-trigger" role="button" tabindex="0" aria-label="TALK INSIGHT">TALK INSIGHT</span> · PRIVACY POLICY · <span data-ti-version></span></p>
 </main>
 <script src="./version.js?v=1.2.9"></script>
 <script>
 (()=>{const brand=document.querySelector('.secret-trigger');if(!brand)return;let taps=0,timer;brand.style.cursor='default';brand.addEventListener('click',()=>{taps++;clearTimeout(timer);timer=setTimeout(()=>{taps=0;},1800);if(taps>=5){location.href='./ura-privacy.html';}});})();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const tabs=[...document.querySelectorAll('[data-policy-tab]')];
+ const panels=[...document.querySelectorAll('[data-policy-panel]')];
+ if(!tabs.length||!panels.length)return;
+ const activate=(name,focus=false)=>{
+  tabs.forEach(tab=>{const selected=tab.dataset.policyTab===name;tab.classList.toggle('is-active',selected);tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;if(selected&&focus)tab.focus();});
+  panels.forEach(panel=>{panel.hidden=panel.dataset.policyPanel!==name;});
+ };
+ tabs.forEach((tab,index)=>{
+  tab.addEventListener('click',()=>activate(tab.dataset.policyTab));
+  tab.addEventListener('keydown',event=>{let next=index;if(event.key==='ArrowRight')next=(index+1)%tabs.length;else if(event.key==='ArrowLeft')next=(index-1+tabs.length)%tabs.length;else if(event.key==='Home')next=0;else if(event.key==='End')next=tabs.length-1;else return;event.preventDefault();activate(tabs[next].dataset.policyTab,true);});
+ });
+ activate(tabs.find(tab=>tab.getAttribute('aria-selected')==='true')?.dataset.policyTab||'standard');
+})();
+</script>
+</body></html>
