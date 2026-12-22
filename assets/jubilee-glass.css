@@ -644,3 +644,113 @@ body.ti-home #result>.primary{background:linear-gradient(115deg,#174B9B,#2869C7)
 @media(prefers-reduced-motion:reduce){
   body.ti-home #record .record-ring,body.ti-home #result .score{animation:none!important}
 }
+
+
+/* Beta 1.3.0 — Jubilee Glass command center */
+body.ti-admin{
+  color:#EAF3FF;font-family:"IBM Plex Mono","Noto Sans JP",sans-serif;
+  background:radial-gradient(ellipse at 14% -12%,rgba(40,105,199,.32),transparent 42%),
+    radial-gradient(ellipse at 90% 8%,rgba(23,75,155,.22),transparent 38%),
+    linear-gradient(145deg,#071A3B,#08172F 58%,#061329);
+}
+body.ti-admin:before{
+  opacity:.12;background-image:linear-gradient(rgba(187,217,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(187,217,255,.08) 1px,transparent 1px);
+}
+body.ti-admin:after{opacity:.06}
+body.ti-admin .wrap{max-width:1500px;padding:clamp(14px,2.4vw,30px)}
+body.ti-admin header{border-bottom-color:rgba(187,217,255,.17);padding-bottom:17px}
+body.ti-admin .brand{color:#F4F8FF;letter-spacing:2.4px}
+body.ti-admin .brand small{color:#9BC7FF}
+body.ti-admin .glass{
+  background:linear-gradient(145deg,rgba(18,43,79,.91),rgba(9,27,53,.94));
+  border:1px solid rgba(187,217,255,.18);border-radius:20px;
+  box-shadow:0 20px 55px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.07);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+body.ti-admin .hero{
+  padding:clamp(22px,3vw,34px);border-radius:23px;
+  background:linear-gradient(112deg,rgba(23,75,155,.76),rgba(11,34,68,.86) 64%,rgba(18,54,96,.8));
+}
+body.ti-admin .hero h1{color:#F4F8FF;letter-spacing:2px}
+body.ti-admin .hero p{color:#C4D6EB}
+body.ti-admin .layout{gap:16px}
+body.ti-admin .side{border-radius:19px}
+body.ti-admin .nav-group{border-bottom-color:rgba(187,217,255,.12)}
+body.ti-admin .nav-group-title{color:#9BC7FF}
+body.ti-admin .nav-group-title span{color:#AFC5E0}
+body.ti-admin .navbtn{
+  border-radius:11px;color:#C4D6EB;padding:12px 13px;
+  transition:background .18s,border-color .18s,transform .18s
+}
+body.ti-admin .navbtn:hover{transform:translateX(2px)}
+body.ti-admin .navbtn.active{
+  color:#F4F8FF;background:linear-gradient(105deg,rgba(40,105,199,.38),rgba(23,75,155,.2));
+  border-color:rgba(155,199,255,.36);box-shadow:inset 3px 0 #9BC7FF,0 5px 16px rgba(0,0,0,.12)
+}
+body.ti-admin .content{padding:clamp(16px,2.2vw,28px)}
+body.ti-admin .page h2{color:#F4F8FF}
+body.ti-admin .eyebrow{color:#9BC7FF}
+body.ti-admin .card,body.ti-admin .item{
+  border:1px solid rgba(187,217,255,.16);border-radius:15px;
+  background:linear-gradient(145deg,rgba(25,57,99,.72),rgba(13,34,64,.82));
+  box-shadow:inset 0 1px rgba(255,255,255,.055),0 9px 24px rgba(0,0,0,.1)
+}
+body.ti-admin .card small{color:#C4D6EB}
+body.ti-admin .card b,body.ti-admin .metric-big{color:#BBD9FF!important}
+body.ti-admin .item h3{color:#D4E7FF}
+body.ti-admin .item p,body.ti-admin .muted{color:#C4D6EB}
+body.ti-admin .field label{color:#C4D6EB}
+body.ti-admin .field input,body.ti-admin .field select,body.ti-admin .field textarea,
+body.ti-admin .table input{
+  border:1px solid rgba(155,199,255,.26);border-radius:10px;
+  background:rgba(7,26,59,.78);color:#F4F8FF;padding:12px 13px
+}
+body.ti-admin .field input:focus,body.ti-admin .field select:focus,
+body.ti-admin .field textarea:focus{border-color:#9BC7FF;box-shadow:0 0 0 3px rgba(155,199,255,.16)}
+body.ti-admin .btn{
+  border:1px solid rgba(155,199,255,.28);border-radius:10px;
+  background:rgba(23,75,155,.25);color:#D4E7FF;padding:11px 15px
+}
+body.ti-admin .btn:hover{background:rgba(40,105,199,.35);border-color:#9BC7FF}
+body.ti-admin .btn.primary{
+  color:#fff;background:linear-gradient(115deg,#174B9B,#2869C7);
+  border-color:#6EA7EA;box-shadow:0 7px 20px rgba(23,75,155,.22)
+}
+body.ti-admin .btn.danger{background:rgba(120,37,59,.42);border-color:#B85B73;color:#FFD3DC}
+body.ti-admin .pill{border-radius:99px;background:rgba(40,105,199,.22);border-color:rgba(155,199,255,.32);color:#D4E7FF}
+body.ti-admin .status{color:#9BC7FF}
+body.ti-admin .warning{border-radius:12px;background:rgba(92,67,24,.28);border-color:rgba(240,202,121,.4);color:#F4D99B}
+body.ti-admin .dangerbox{border-radius:12px;background:rgba(92,28,45,.34);border-color:rgba(255,157,168,.4);color:#FFD3DC}
+body.ti-admin .table td,body.ti-admin .table th{border-bottom-color:rgba(187,217,255,.15);color:#D5E4F7}
+body.ti-admin .table th{color:#9BC7FF}
+body.ti-admin .log{
+  border:1px solid rgba(155,199,255,.22);border-radius:12px;
+  background:rgba(4,16,36,.9);color:#BBD9FF
+}
+body.ti-admin .palette{background:rgba(3,12,28,.78);backdrop-filter:blur(18px)}
+body.ti-admin .paletteBox{
+  border:1px solid rgba(155,199,255,.4);border-radius:18px;
+  background:linear-gradient(145deg,#122F55,#091B36);box-shadow:0 25px 90px rgba(0,0,0,.48)
+}
+body.ti-admin .paletteBox input{border-radius:11px;background:#071A3B;border-color:#365B86;color:#F4F8FF}
+body.ti-admin .commandOption{border-radius:10px;color:#D5E4F7}
+body.ti-admin .commandOption:hover,body.ti-admin .commandOption.selected{background:rgba(40,105,199,.3);border-color:#5D91CE}
+body.ti-admin #auth{
+  border-radius:22px;padding:clamp(22px,4vw,38px);
+  background:linear-gradient(145deg,rgba(18,48,88,.97),rgba(7,26,59,.98));
+  border-color:rgba(155,199,255,.36);box-shadow:0 28px 90px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.1)
+}
+body.ti-admin #auth:before{color:#BBD9FF}
+body.ti-admin #auth h2{color:#F4F8FF}
+body.ti-admin #auth .eyebrow,body.ti-admin #auth .field label{color:#BBD9FF}
+body.ti-admin #auth .field input{border-radius:11px}
+body.ti-admin footer{color:#91A9C8}
+@media(max-width:800px){
+  body.ti-admin .side{position:static}
+  body.ti-admin .layout{grid-template-columns:minmax(0,1fr)}
+  body.ti-admin .content{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+  body.ti-admin .navbtn:hover{transform:none}
+}
