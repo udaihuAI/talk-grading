@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171d32"><title>TALK INSIGHT — Admin Control Center</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap');
+:root{--bg:#070b0b;--panel:#0d1514;--panel2:#111d1a;--line:#263b34;--line2:#385247;--text:#e3eee8;--muted:#82978d;--green:#8bd3a8;--green2:#3f9c6d;--red:#d36c63;--amber:#d9b66f;--mono:'IBM Plex Mono',monospace}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text);font-family:var(--mono),'Noto Sans JP',sans-serif;background:radial-gradient(ellipse at 50% -20%,#1a3429 0%,transparent 55%),linear-gradient(135deg,#080d0c,#0a1110 55%,#080c0b);background-attachment:fixed}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(rgba(137,197,159,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(137,197,159,.09) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 3px,rgba(0,0,0,.12) 4px);opacity:.22}
+.wrap{max-width:1450px;margin:auto;padding:26px;position:relative;z-index:1}
+.glass{background:linear-gradient(145deg,rgba(16,29,25,.96),rgba(9,17,15,.97));border:1px solid var(--line);box-shadow:0 18px 55px #0008,inset 0 1px 0 #ffffff08;border-radius:5px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px;padding:4px 2px 15px;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:3px;color:#e9f5ed;font-size:16px}
+.brand small{display:block;font-size:9px;color:var(--green);letter-spacing:2.4px;margin-top:5px}
+.pill{font-size:9px;font-weight:700;letter-spacing:1.5px;padding:8px 11px;border-radius:2px;background:#14251d;border:1px solid #42634e;color:#a9d9b7}
+.hero{padding:25px 28px;margin-bottom:16px;background:linear-gradient(100deg,#101d18,#0c1412 70%,#17251c);color:var(--text);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:5%;top:-55px;width:230px;height:230px;border:1px solid #41634e66;border-radius:50%;box-shadow:0 0 0 22px #41634e12,0 0 0 44px #41634e0a}
+.hero h1{margin:8px 0;font-size:clamp(28px,5vw,44px);letter-spacing:3px;color:#eff9f1}
+.hero p{margin:0;color:#9bb0a4;font-size:10px;letter-spacing:1px}
+.layout{display:grid;grid-template-columns:235px 1fr;gap:14px}
+.side{padding:10px;height:max-content;position:sticky;top:14px}
+.navbtn{display:flex;width:100%;text-align:left;align-items:center;gap:10px;border:1px solid transparent;border-radius:2px;background:transparent;padding:13px 12px;color:#91a69a;font:600 11px var(--mono),'Noto Sans JP',sans-serif;cursor:pointer;margin:3px 0;transition:.15s}
+.navbtn.active,.navbtn:hover{background:linear-gradient(90deg,#183326,#102019);border-color:#3b644a;color:#b5e6c2;box-shadow:inset 3px 0 #75c28f}
+.content{padding:24px;min-height:620px}
+.page{display:none}.page.active{display:block}
+.eyebrow{font-size:9px;font-weight:700;letter-spacing:2.5px;color:var(--green);text-transform:uppercase}
+.page h2{font-size:22px;letter-spacing:1px;margin:7px 0 20px;color:#e5f1e9}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.card,.item{border:1px solid var(--line);background:linear-gradient(145deg,#13211b,#0d1713);border-radius:3px;padding:16px}
+.card small{display:block;color:#8ca397;font-size:9px;letter-spacing:1.3px}
+.card b{display:block;font-size:21px;color:var(--green);margin-top:8px;letter-spacing:1px}
+.item{margin:10px 0}
+.item h3{font-size:12px;margin:0 0 8px;color:#b8dfc3;letter-spacing:.5px}
+.item p,.muted{font-size:10px;line-height:1.8;color:#91a398}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label{font-size:9px;color:#a6b9ac;font-weight:700;letter-spacing:1px}
+.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #344c40;border-radius:2px;background:#080f0c;color:#e4f0e7;font:11px var(--mono),'Noto Sans JP',sans-serif;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#81c596;box-shadow:0 0 0 2px #81c59620}
+.field textarea{min-height:85px;resize:vertical}
+.btn{border:1px solid #405c4b;border-radius:2px;background:#14231b;color:#b5d8bf;padding:10px 14px;font-weight:700;font-size:10px;letter-spacing:.5px;cursor:pointer;font-family:var(--mono),'Noto Sans JP',sans-serif;transition:.15s}
+.btn:hover{background:#1b3225;border-color:#79b98b}
+.btn.primary{background:#285b3b;border-color:#5a9b6d;color:#effff2}
+.btn.primary:hover{background:#34744b}
+.btn.danger{background:#48211f;border-color:#8f4842;color:#ffc0b8}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.switch{accent-color:#77c68e;width:18px;height:18px}
+.status{font-size:10px;font-weight:800;color:#8bd3a8}
+.warning{border:1px solid #78643a;background:#241e12;border-radius:2px;padding:12px;font-size:10px;line-height:1.8;color:#d9c28f;margin:12px 0}
+.dangerbox{border:1px solid #82443e;background:#281614;border-radius:2px;padding:12px;font-size:10px;line-height:1.8;color:#e8aaa2}
+.table{width:100%;border-collapse:collapse;font-size:10px}
+.table td,.table th{text-align:left;padding:10px;border-bottom:1px solid #263a31;color:#c5d6cb}
+.table th{color:#83ad91;font-size:9px;letter-spacing:1px}
+.table input{width:80px;padding:7px;border:1px solid #344c40;border-radius:2px;background:#080f0c;color:#e4f0e7}
+.log{max-height:260px;overflow:auto;font:10px/1.8 var(--mono);white-space:pre-wrap;background:#050908;color:#a8d6b3;border:1px solid #2b4837;border-radius:2px;padding:14px}
+.hide{display:none!important}
+footer{text-align:center;color:#60756a;font-size:9px;letter-spacing:1.5px;margin:20px}
+@media(max-width:800px){.wrap{padding:14px}.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:repeat(2,1fr)}.content{padding:16px}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.navbtn{font-size:9px;padding:10px 8px}.hero{padding:20px}.wrap{padding:10px}}
+
+/* ADMIN NAV ORGANIZATION */
+.nav-group{padding:5px 0 10px;margin:0 0 8px;border-bottom:1px solid #1b3b6755}
+.nav-group:last-child{border-bottom:0;margin-bottom:0}
+.nav-group-title{display:flex;justify-content:space-between;align-items:center;padding:8px 11px 5px;color:#68bfff;font:700 9px var(--mono);letter-spacing:1.5px}
+.nav-group-title span{font-family:'Noto Sans JP',sans-serif;font-size:9px;letter-spacing:0;color:#7899bd;font-weight:500}
+.navbtn{margin:2px 0;padding:11px 12px;font-size:10px}
+.navbtn.active{background:linear-gradient(90deg,#123b69,#102344);border-color:#2b69a4;color:#d5edff;box-shadow:inset 3px 0 #56c7ff}
+@media(max-width:800px){
+ .side{display:block}
+ .nav-group{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px}
+ .nav-group-title{grid-column:1/-1}
+ .navbtn{min-width:0}
+}
+@media(max-width:480px){.nav-group{grid-template-columns:repeat(2,minmax(0,1fr))}.navbtn{font-size:9px;padding:10px 7px}}
+
+/* BLUE COMMAND CENTER THEME */
+:root{--bg:#050b18;--panel:#0b1730;--panel2:#102344;--line:#1b3b67;--line2:#28619a;--text:#e7f2ff;--muted:#8da9ca;--green:#56c7ff;--green2:#167ec2;--red:#ff7188;--amber:#f4c66d}
+body{background:radial-gradient(ellipse at 50% -20%,#123b70 0%,transparent 58%),linear-gradient(135deg,#050b18,#08152b 55%,#06101f)}
+body:before{background-image:linear-gradient(#65baff12 1px,transparent 1px),linear-gradient(90deg,#65baff12 1px,transparent 1px)}
+.glass{background:linear-gradient(145deg,rgba(13,31,59,.97),rgba(6,16,34,.98));border-color:#1d416f}
+.brand small,.eyebrow,.card b,.status{color:#63caff}
+.pill{background:#102b4d;border-color:#28639b;color:#a9ddff}
+.hero{background:linear-gradient(100deg,#102c50,#0a1a34 70%,#123b68)}
+.hero:after{border-color:#4caeff66;box-shadow:0 0 0 22px #4caeff12,0 0 0 44px #4caeff0a}
+.navbtn{color:#9ab5d8}
+.navbtn.active,.navbtn:hover{background:linear-gradient(90deg,#123c69,#102847);border-color:#2865a0;color:#c5eaff;box-shadow:inset 3px 0 #49baff}
+.card,.item{border-color:#1b3b67;background:linear-gradient(145deg,#10294b,#0a1b34)}
+.field label{color:#a9c8e8}
+.field input,.field select,.field textarea,.table input{border-color:#28517f;background:#07152a;color:#e7f2ff}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#58c5ff;box-shadow:0 0 0 2px #58c5ff22}
+.btn{border-color:#28517f;background:#102b4d;color:#c2e7ff}
+.btn:hover{background:#163d68;border-color:#58c5ff}
+.btn.primary{background:#075b96;border-color:#269cdd;color:#fff}
+.btn.primary:hover{background:#0875b9}
+.switch{accent-color:#42baff}
+.warning{border-color:#80642e;background:#28210f;color:#f2d58f}
+.dangerbox{border-color:#874052;background:#281522;color:#ffb8c7}
+.table td,.table th{border-bottom-color:#1b3b67;color:#c5dcf6}
+.table th{color:#70caff}
+.log{background:#030a16;color:#9bdcff;border-color:#214b78}
+footer{color:#6888ad}
+.command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.metric-big{font-size:28px!important;color:#62caff!important}
+.meter{height:8px;border-radius:99px;background:#102a49;overflow:hidden;margin-top:9px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#167ec2,#62d5ff);width:0}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#55d6a4;box-shadow:0 0 12px #55d6a4;margin-right:7px}
+@media(max-width:600px){.command-grid{grid-template-columns:1fr}}
+
+
+/* COMMAND PALETTE + OPERATIONS */
+.palette{position:fixed;inset:0;z-index:9999;background:#020817dd;backdrop-filter:blur(10px);display:grid;place-items:start center;padding:13vh 16px 20px}
+.palette.hidden{display:none}.paletteBox{width:min(620px,100%);padding:18px;background:#091a33;border:1px solid #3278b5;box-shadow:0 25px 90px #000b;border-radius:10px}
+.paletteBox input{width:100%;margin:14px 0;padding:14px;background:#061226;color:#e7f2ff;border:1px solid #28517f;border-radius:6px;font:14px var(--mono)}
+.commandOption{display:block;width:100%;text-align:left;padding:12px;border:1px solid transparent;background:transparent;color:#c8e7ff;border-radius:5px;cursor:pointer;font:12px var(--mono)}
+.commandOption:hover,.commandOption.selected{background:#12375d;border-color:#317bb5}.paletteBox small{display:block;color:#7f9fbe;margin-top:12px}
+#maintenanceMessage{margin-top:8px}
+
+/* ADMIN AUTHENTICATION SCREEN */
+#auth{position:relative;overflow:hidden;border:1px solid #327bb8;box-shadow:0 25px 90px #0009,inset 0 1px #8bd7ff22;background:linear-gradient(145deg,#0c2343f5,#07152bf7);border-radius:12px;padding:34px}
+#auth:before{content:"TALK INSIGHT  /  RESTRICTED ACCESS";display:block;color:#61caff;font:700 10px var(--mono);letter-spacing:3px;margin-bottom:22px}
+#auth h2{font-size:25px;color:#e9f6ff;letter-spacing:1px}
+#auth .eyebrow{color:#61caff}
+#auth .btn.primary{min-width:170px;padding:13px 18px;box-shadow:0 7px 24px #087dc955}
+#auth .field label{letter-spacing:1.6px;color:#8fc9f4}
+#auth .field input{padding:14px;border-radius:6px;font-size:13px}
+#authMsg{min-height:20px;color:#ff9eaf}
+</style>\n<link rel="stylesheet" href="../assets/jubilee-glass.css"></head><body class="ti-admin"><main class="wrap">
+<header><div class="brand">TALK INSIGHT<small>DEVELOPER CONTROL CENTER</small></div><div class="row"><span class="pill">ADMIN / DEV MODE</span><button class="btn" id="logout">ログアウト</button></div></header>
+<section class="hero glass"><div class="eyebrow" style="color:#aebcf1">GLOBAL SYSTEM MANAGEMENT</div><h1>ADMIN CONTROL</h1><p>機能・採点・デザイン・データ・開発環境を一元管理</p></section>
+<section id="auth" class="glass content" style="max-width:520px;margin:8vh auto"><div class="eyebrow">ADMIN AUTHENTICATION</div><h2 id="authTitle">管理者パスワード</h2><p class="muted" id="authDesc">管理者パスワードを入力してください。</p><div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="管理者パスワード"></div><div class="field"><label for="workerUrl">CLOUDFLARE WORKER URL（共有設定API）</label><input id="workerUrl" type="url" placeholder="https://your-worker.workers.dev"><p class="muted">Worker URLを設定するとサーバー認証と全利用者共通設定を利用します。</p></div><div class="row"><button class="btn primary" id="login">認証して入る</button><button class="btn" id="back">アプリに戻る</button></div><p class="muted" id="authMsg" role="status"></p></section>
+<div id="console" class="layout hide"><aside class="side glass" id="nav">
+<div class="nav-group"><div class="nav-group-title">01 / OVERVIEW <span>状況把握</span></div>
+<button class="navbtn active" data-page="overview">◈ 総合司令室</button><button class="navbtn" data-page="analytics">▥ 分析・統計</button><button class="navbtn" data-page="monitor">◉ リアルタイム監視</button></div>
+<div class="nav-group"><div class="nav-group-title">02 / CONTROL <span>機能・設定</span></div>
+<button class="navbtn" data-page="control">⚙ 全体制御</button><button class="navbtn" data-page="features">◉ 機能管理</button><button class="navbtn" data-page="ai">✳ AI管理</button><button class="navbtn" data-page="scoring">✳ 採点エンジン</button><button class="navbtn" data-page="design">◇ デザイン管理</button></div>
+<div class="nav-group"><div class="nav-group-title">03 / OPERATIONS <span>運用・記録</span></div>
+<button class="navbtn" data-page="data">▤ データ管理</button><button class="navbtn" data-page="feedback">✉ フィードバック受信箱</button><button class="navbtn" data-page="updates">↻ 更新管理</button><button class="navbtn" data-page="logs">≡ 操作ログ</button></div>
+<div class="nav-group"><div class="nav-group-title">04 / SYSTEM <span>検証・保護</span></div>
+<button class="navbtn" data-page="lab">⌘ テストラボ</button><button class="navbtn" data-page="security">▣ 管理者設定</button></div>
+</aside>
+<section class="glass content">
+<div class="page active" id="page-overview"><div class="eyebrow">01 / SYSTEM STATUS</div><h2>システム概要</h2><div class="cards"><div class="card"><small>管理コンソール</small><b>READY</b></div><div class="card"><small>共有設定API</small><b id="apiStatus">未接続</b></div><div class="card"><small>ローカル設定</small><b id="localStatus">保存済み</b></div></div><div class="warning"><b>重要：全利用者共通・即時反映について</b><br>Cloudflare Worker URLと管理者認証が有効なら、設定は共有KVへ保存されます。AI採点のON/OFFと月間上限はWorkerが読み込みます。その他の機能フラグは保存されますが、アプリ本体への反映には追加連携が必要です。</div><div class="item"><h3>共有設定の公開反映</h3><p>下のボタンで現在の管理設定を共有APIへ保存します。保存に成功すると、利用者側のアプリが共有設定を読み込める状態になります。</p><button class="btn primary" id="publishAll">全設定を共有APIへ反映</button><p class="muted" id="publishStatus">未実行</p></div><div class="item"><h3>実装済みの管理UI</h3><p>機能フラグ、採点配点、デザイン値、ローカルバックアップ、テスト、更新履歴編集、操作ログの初期管理画面。</p></div><div class="item"><h3>サービス運用コントロール</h3><p>緊急停止はAI採点を停止し、メンテナンスモードを利用者画面へ表示します。</p><div class="row"><button class="btn danger" id="emergencyStop">■ 緊急停止</button><button class="btn primary" id="resumeService">▶ サービス再開</button></div><div class="field"><label><input type="checkbox" id="maintenanceToggle" class="switch"> メンテナンスモード</label><input id="maintenanceMessage" type="text" placeholder="利用者に表示するメッセージ"></div><button class="btn" id="saveMaintenance">メンテナンス設定を保存</button><p class="muted" id="maintenanceStatus">状態を読み込み中</p></div><div class="item"><h3>次の連携作業</h3><p>一般機能フラグのアプリ側反映、詳細な利用履歴の蓄積、Cloudflareの実行ログ連携は今後の拡張項目です。</p></div></div>
+
+<div class="page" id="page-analytics"><div class="eyebrow">02 / ANALYTICS CENTER</div><h2>分析・統計センター</h2><p class="muted">Workerが記録する月間AI採点利用量と、受信済みフィードバックを集計します。日別の過去推移や全利用者数は未収集のため、推測値は表示しません。</p><div class="cards"><div class="card"><small>今月のAI採点回数</small><b class="metric-big" id="usageNow">--</b></div><div class="card"><small>月間上限</small><b class="metric-big" id="usageLimit">--</b></div><div class="card"><small>残り回数（概算）</small><b class="metric-big" id="usageRemaining">--</b></div></div><div class="item"><div class="row"><h3>月間利用状況</h3><button class="btn" id="refreshAnalytics">最新データに更新</button></div><div class="meter"><i id="usageMeter"></i></div><p class="muted" id="usageCaption">Workerから利用量を取得してください。</p></div><div class="cards" style="margin-top:12px"><div class="card"><small>フィードバック総数</small><b class="metric-big" id="feedbackTotal">--</b></div><div class="card"><small>不具合報告</small><b class="metric-big" id="feedbackBugs">--</b></div><div class="card"><small>機能提案・要望</small><b class="metric-big" id="feedbackIdeas">--</b></div></div><div class="item"><div class="row"><h3>運用状態</h3><button class="btn" id="refreshOpsStats">統計を再取得</button></div><p class="muted" id="opsHealth">接続診断・フィードバック統計を取得してください。</p></div><p class="muted" id="analyticsUpdated">未取得</p></div>
+<div class="page" id="page-monitor"><div class="eyebrow">03 / LIVE OPERATIONS</div><h2>リアルタイム監視室</h2><div class="cards"><div class="card"><small>API接続</small><b id="monitorApi">未確認</b></div><div class="card"><small>応答時間</small><b id="monitorLatency">--</b></div><div class="card"><small>KV設定</small><b id="monitorKv">未確認</b></div></div><div class="item"><div class="row"><h3><span class="live-dot"></span>接続診断</h3><button class="btn primary" id="runMonitor">接続テスト</button></div><div class="log" id="monitorLog">「接続テスト」を押すと、Worker・設定API・利用量APIを確認します。</div></div><p class="muted">これは管理画面から実行した疎通確認です。Cloudflare内部の全リクエストログやサーバーCPU使用率を表示するものではありません。</p></div>
+<div class="page" id="page-control"><div class="eyebrow">04 / GLOBAL CONTROLS</div><h2>完全機能制御</h2><p class="muted">機能フラグを共有設定として保存します。変更は共有設定APIへ保存されます。AI採点はAPI側で即時停止できます。その他の項目はアプリ側の対応状況に応じて反映されます。</p><div id="controlFeatureList"></div><button class="btn primary" id="saveControlFeatures">機能設定を共有保存</button><div class="warning">変更後、共有APIへの保存が成功したか「同期済み」表示を確認してください。</div></div>
+<div class="page" id="page-ai"><div class="eyebrow">05 / AI OPERATIONS</div><h2>AI管理センター</h2><div class="cards"><div class="card"><small>Gemini接続設定</small><b id="aiSecretStatus">未診断</b></div><div class="card"><small>AI採点</small><b id="aiEnabledStatus">ON</b></div><div class="card"><small>今月の利用量</small><b id="aiUsageStatus">--</b></div></div><div class="item"><h3>AI採点制御</h3><div class="field"><label><input id="aiEnabled" type="checkbox" class="switch"> AI採点を有効にする</label></div><div class="field"><label for="monthlyAiLimit">月間AI採点上限（1〜1000回）</label><input id="monthlyAiLimit" type="number" min="1" max="1000" value="1000"></div><div class="field"><label for="aiFocus">評価の重点</label><select id="aiFocus"><option value="balanced">総合バランス</option><option value="interaction">対話・質問力を重視</option><option value="listening">傾聴・反応を重視</option><option value="clarity">伝わりやすさを重視</option><option value="growth">改善・成長を重視</option></select></div><div class="field"><label for="aiTone">アドバイスの詳しさ</label><select id="aiTone"><option value="concise">簡潔</option><option value="standard">標準</option><option value="detailed">具体例つきで詳しく</option></select></div><div class="field"><label for="aiStrictness">評価の厳しさ</label><select id="aiStrictness"><option value="supportive">成長を促す（やや優しめ）</option><option value="balanced">標準</option><option value="strict">基準を厳密に適用</option></select></div><div class="field"><label for="aiCustom">追加の採点指示</label><textarea id="aiCustom" maxlength="600" placeholder="例：中学生にも理解できる表現で改善案を提示する"></textarea></div><button class="btn primary" id="saveAISettings">AI設定を共有保存</button><p class="muted">保存したAI方針は公開サイトのAI採点リクエストに付加されます。実際の採点プロンプトへの反映にはWorker側の対応が必要です。</p></div><div class="item"><h3>AI接続診断</h3><p class="muted">Workerの診断APIから、Geminiキーが設定されているかだけを確認します。キーそのものは表示しません。</p><button class="btn" id="checkAI">AI環境を診断</button><p class="muted" id="aiDiagnostic">未診断</p></div></div>
+<div class="page" id="page-features"><div class="eyebrow">02 / FEATURE FLAGS</div><h2>機能管理</h2><p class="muted">機能のON/OFF設定を管理します。設定はCloudflare Workerの共有KVへ保存されます。AI採点とメンテナンスはAPI側で反映されます。その他の機能フラグは、アプリ側で対応している項目のみ反映されます。</p><div id="featureList"></div><button class="btn primary" id="saveFeatures">変更を保存</button></div>
+<div class="page" id="page-scoring"><div class="eyebrow">03 / SCORING ENGINE</div><h2>採点エンジン管理</h2><p class="muted">配点は合計100点になるように調整してください。現行の5指標と異なる項目構成は、採点コード側の改修後に反映します。</p><div class="item"><table class="table"><thead><tr><th>評価項目</th><th>配点</th></tr></thead><tbody id="scoreRows"></tbody></table><div class="row" style="margin-top:12px"><b id="scoreTotal">合計：100 / 100点</b><button class="btn primary" id="saveScores">配点を保存</button></div></div><div class="field"><label>評価基準メモ</label><textarea id="scoreNotes" placeholder="評価基準や加点条件の設計メモ"></textarea></div><button class="btn" id="saveScoreNotes">基準メモを保存</button></div>
+<div class="page" id="page-design"><div class="eyebrow">04 / VISUAL SYSTEM</div><h2>デザイン管理</h2><div class="item"><h3>テーマプリセット</h3><div class="field"><label>公開サイトのテーマ</label><select id="themePreset"><option value="classic">クラシック（標準）</option><option value="disney25">ディズニー25周年ジュビリー風</option></select></div><p class="muted">選択したテーマは共有APIへ保存すると、公開サイトの再読み込み後に反映されます。</p></div><div class="item"><h3>アクセントカラー</h3><div class="cards" id="colorInputs"></div><div class="field"><label>Liquid Glass 透明度</label><input id="opacity" type="range" min="10" max="60" value="27"></div><div class="field"><label>ぼかし強度</label><input id="blur" type="range" min="0" max="50" value="32"></div><div class="row"><button class="btn primary" id="saveDesign">デザイン設定を保存</button><button class="btn" id="resetDesign">初期値に戻す</button></div></div><p class="muted">プレビューと設定値の保存まで対応。アプリ本体への全体適用は共有テーマ連携後に有効になります。</p></div>
+<div class="page" id="page-data"><div class="eyebrow">05 / DATA OPERATIONS</div><h2>データ管理</h2><div class="warning">バックアップ対象はこのブラウザの管理設定のみです。会話音声や全利用者のデータを取得・保存する機能ではありません。</div><div class="row"><button class="btn primary" id="exportData">バックアップを書き出す</button><button class="btn" id="serverBackup">サーバーにバックアップ</button><button class="btn" id="serverRestore">サーバーから復元</button><label class="btn">バックアップを復元<input type="file" id="importData" accept="application/json" hidden></label></div><div class="dangerbox" style="margin-top:18px"><b>危険操作：管理設定を初期化</b><p>保存した管理設定・ローカル操作ログを削除します。実行前にバックアップしてください。</p><button class="btn danger" id="resetData">管理データを初期化</button></div></div>
+<div class="page" id="page-lab"><div class="eyebrow">06 / DEVELOPER LAB</div><h2>テストラボ</h2><div class="item"><h3>ローカル環境診断</h3><div id="diagnostics" class="log">診断を実行してください。</div><button class="btn primary" id="runDiagnostics" style="margin-top:10px">診断を実行</button></div><div class="item"><h3>ダミー設定生成</h3><p class="muted">テスト用の初期設定を再読み込みします。</p><button class="btn" id="loadDemo">テスト設定を読み込む</button></div></div>
+<div class="page" id="page-feedback"><div class="eyebrow">10 / USER FEEDBACK</div><h2>フィードバック受信箱</h2><p class="muted">アプリ利用者から届いた不具合報告・機能提案・要望。最新100件を表示します。</p><div class="row"><button class="btn primary" id="refreshFeedback">受信内容を更新</button><span class="muted" id="feedbackInboxStatus">未取得</span></div><div id="feedbackInbox" class="stack" style="margin-top:14px"><div class="item muted">「受信内容を更新」を押してください。</div></div></div><div class="page" id="page-updates"><div class="eyebrow">07 / RELEASE MANAGEMENT</div><h2>更新管理</h2><div class="field"><label>バージョン</label><input id="version"></div><div class="field"><label>更新タイトル</label><input id="releaseTitle" placeholder="更新内容のタイトル"></div><div class="field"><label>更新内容（1行に1項目）</label><textarea id="releaseBody" placeholder="管理者メニューの初期実装"></textarea></div><button class="btn primary" id="addRelease">更新履歴に追加</button><div class="item"><h3>編集可能なローカル更新履歴</h3><div id="releaseList"></div></div></div>
+<div class="page" id="page-logs"><div class="eyebrow">08 / AUDIT TRAIL</div><h2>操作ログ</h2><div class="log" id="logList"></div><button class="btn" id="refreshLogs" style="margin-top:10px">再読み込み</button></div>
+<div class="page" id="page-security"><div class="eyebrow">09 / SECURITY</div><h2>管理者設定</h2><div class="warning"><b>この認証は暫定的なローカルロックです。</b><br>パスワードのハッシュはこのブラウザに保存されます。ソースコードを確認できる利用者から管理画面を守るものではありません。公開運用前にサーバー側認証へ移行してください。</div><div class="field"><label>新しい管理者パスワード</label><input id="newPassword" type="password" autocomplete="new-password" minlength="12" placeholder="12文字以上"></div><button class="btn primary" id="changePassword">パスワードを変更</button></div>
+</section></div><div id="commandPalette" class="palette hidden" role="dialog" aria-modal="true" aria-label="コマンドパレット"><div class="paletteBox"><div class="row"><b>COMMAND PALETTE</b><button class="btn" id="closePalette">ESC</button></div><input id="commandSearch" type="search" placeholder="機能を検索… 例：AI、監視、バックアップ"><div id="commandResults"></div><small>↑ ↓ で移動 · Enterで実行 · Escで閉じる</small></div></div><footer>ADMIN CONTROL CENTER · SHARED API CONTROL / GLOBAL SETTINGS SYNC</footer></main>
+<script src="./version-preview.js?v=1.3.0"></script>
+<script>
+const $=id=>document.getElementById(id),KEY='ti-admin-config-v1',HASH='ti-admin-password-hash',LOG='ti-admin-logs-v1',WORKER='ti-admin-worker-url';
+let remoteToken=null,saveTimer=null;
+const defaults={aiEnabled:true,monthlyAiLimit:1000,aiPreferences:{focus:'balanced',tone:'standard',strictness:'balanced',custom:''},maintenanceMode:false,maintenanceMessage:'ただいまメンテナンス中です。しばらくしてから再度アクセスしてください。',features:{'音声認識':true,'手動文字入力':true,'会話分析':true,'採点・評価':true,'AI採点':true,'ミッション機能':true,'会話履歴':true,'コーチ機能':true,'スキル分析':true,'Talk Ready':true,'結果画面':true},scores:{naturalness:20,balance:20,interaction:20,listening:20,development:20},scoreNotes:'',design:{yellow:'#f2ce48',purple:'#9875ed',green:'#55c995',blue:'#55a9ec',opacity:27,blur:32,themePreset:'classic'},releases:[{version:'2.2.0',title:'管理者メニュー初期実装',body:'ロゴ5回クリックから管理コンソールを起動\n開発者向け管理UIを追加',date:'2026.11.12'}]};
+let config=load(),page='overview';
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||'{}');return {...defaults,...saved,design:{...defaults.design,...(saved.design||{})},features:{...defaults.features,...(saved.features||{})},scores:{...defaults.scores,...(saved.scores||{})}}}catch(e){return structuredClone(defaults)}}
+function log(action){let a=[];try{a=JSON.parse(localStorage.getItem(LOG)||'[]')}catch(e){}a.unshift({time:new Date().toLocaleString('ja-JP'),action});localStorage.setItem(LOG,JSON.stringify(a.slice(0,100)));renderLogs()}
+async function remoteSave(){const base=localStorage.getItem(WORKER);if(!base||!remoteToken){$('apiStatus').textContent='未接続';return}try{const res=await fetch(base.replace(/\/$/,'')+'/admin/settings',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+remoteToken},body:JSON.stringify({settings:config})});const data=await res.json();if(!res.ok)throw Error(data.error||'共有保存に失敗');$('apiStatus').textContent='同期済み v'+data.version;$('localStatus').textContent='全体に保存済み'}catch(e){$('apiStatus').textContent='同期エラー';$('localStatus').textContent='ローカルのみ';alert('共有設定の同期に失敗しました：'+(e.message||e));console.error(e)}}
+function save(action){localStorage.setItem(KEY,JSON.stringify(config));$('localStatus').textContent='ローカル保存済み';if(action)log(action);clearTimeout(saveTimer);saveTimer=setTimeout(()=>remoteSave(),350)}
+async function digest(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function auth(){
+ const v=$('password').value,base=$('workerUrl').value.trim().replace(/\/$/,'');
+ if(base){
+  try{
+   localStorage.setItem(WORKER,base);
+   const res=await fetch(base+'/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:v})});
+   const data=await res.json();if(!res.ok)throw Error(data.error||'認証に失敗しました');
+   remoteToken=data.token;sessionStorage.setItem('ti-admin-token',remoteToken);
+   const loaded=await fetch(base+'/settings');const state=await loaded.json();if(!loaded.ok)throw Error(state.error||'共有設定を読み込めません');
+   if(state.settings?.settings)config={...defaults,...state.settings.settings};else if(state.settings)config={...defaults,...state.settings};
+   localStorage.setItem(KEY,JSON.stringify(config));$('apiStatus').textContent='接続済み';
+  }catch(e){$('authMsg').textContent=e.message;return}
+ }else{
+  const saved=localStorage.getItem(HASH);
+  if(!saved){$('authTitle').textContent='管理者パスワードの初期設定';$('authDesc').textContent='Worker URL未設定のローカル試作モードです。12文字以上。';if(v.length<12){$('authMsg').textContent='12文字以上のパスワードを入力してください。';return}localStorage.setItem(HASH,await digest(v));}
+  else if(await digest(v)!==saved){$('authMsg').textContent='パスワードが違います。';return}
+ }
+ sessionStorage.setItem('ti-admin-auth','1');$('auth').classList.add('hide');$('console').classList.remove('hide');$('password').value='';renderAll()
+}
+$('login').onclick=auth;$('password').addEventListener('keydown',e=>{if(e.key==='Enter')auth()});$('back').onclick=()=>location.href='index.html';$('logout').onclick=()=>{sessionStorage.removeItem('ti-admin-auth');sessionStorage.removeItem('ti-admin-token');location.reload()};
+$('workerUrl').value=localStorage.getItem(WORKER)||'';remoteToken=sessionStorage.getItem('ti-admin-token');
+if(sessionStorage.getItem('ti-admin-auth')==='1'){$('auth').classList.add('hide');$('console').classList.remove('hide')}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;page=b.dataset.page;document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+page))});
+function renderFeatures(){$('featureList').innerHTML=Object.entries(config.features).map(([k,v])=>'<div class="item row"><b>'+k+'</b><label><input class="switch" type="checkbox" data-feature="'+k+'" '+(v?'checked':'')+'> <span class="status">'+(v?'ON':'OFF')+'</span></label></div>').join('');$('featureList').querySelectorAll('[data-feature]').forEach(x=>x.onchange=()=>{config.features[x.dataset.feature]=x.checked;x.nextElementSibling.textContent=x.checked?'ON':'OFF';save('機能設定を自動保存')})}
+function renderScores(){$('scoreRows').innerHTML=Object.entries(config.scores).map(([k,v])=>'<tr><td>'+({naturalness:'会話の自然さ',balance:'発言バランス',interaction:'質問・返答',listening:'傾聴・反応',development:'話題の広がり'}[k]||k)+'</td><td><input type="number" min="0" max="100" data-score="'+k+'" value="'+v+'"> 点</td></tr>').join('');$('scoreRows').querySelectorAll('[data-score]').forEach(x=>x.oninput=()=>{config.scores[x.dataset.score]=Math.max(0,Math.min(100,Number(x.value)||0));$('scoreTotal').textContent='合計：'+Object.values(config.scores).reduce((a,b)=>a+b,0)+' / 100点';save('採点配点を自動保存')})}
+function renderDesign(){$('themePreset').value=config.design.themePreset||'classic';$('themePreset').onchange=()=>{config.design.themePreset=$('themePreset').value;save('公開テーマを変更')};$('colorInputs').innerHTML=['yellow','purple','green','blue'].map(k=>'<div class="field"><label>'+k.toUpperCase()+'</label><input type="color" data-color="'+k+'" value="'+config.design[k]+'"></div>').join('');$('opacity').value=config.design.opacity;$('blur').value=config.design.blur;document.querySelectorAll('[data-color]').forEach(x=>x.oninput=()=>{config.design[x.dataset.color]=x.value;save('カラー設定を自動保存')});['opacity','blur'].forEach(id=>$(id).oninput=()=>{config.design[id]=+$(id).value;save('Liquid Glass設定を自動保存')})}
+function renderReleases(){$('releaseList').innerHTML=config.releases.map((r,i)=>'<div class="item"><b>v'+r.version+' · '+r.title+'</b><p class="muted">'+r.date+'<br>'+r.body.replace(/</g,'&lt;')+'</p><button class="btn danger" data-del-release="'+i+'">削除</button></div>').join('');$('releaseList').querySelectorAll('[data-del-release]').forEach(b=>b.onclick=()=>{if(confirm('この更新履歴を削除しますか？')){config.releases.splice(+b.dataset.delRelease,1);save('更新履歴を削除');renderReleases()}})}
+function renderLogs(){let a=[];try{a=JSON.parse(localStorage.getItem(LOG)||'[]')}catch(e){}$('logList').textContent=a.map(x=>x.time+'  '+x.action).join('\n')||'操作ログはありません。'}
+function renderAll(){if(!remoteToken)config=load();renderFeatures();renderControlFeatures();renderAISettings();renderScores();renderDesign();renderReleases();renderLogs();$('scoreNotes').value=config.scoreNotes||'';$('version').value=window.TALK_INSIGHT_VERSION.number;}
+$('saveFeatures').onclick=()=>save('機能フラグを保存');$('saveScores').onclick=()=>{const total=Object.values(config.scores).reduce((a,b)=>a+b,0);if(total!==100){alert('配点合計を100点にしてください。現在：'+total+'点');return}save('採点配点を保存')};
+$('saveScoreNotes').onclick=()=>{config.scoreNotes=$('scoreNotes').value;save('採点基準メモを保存')};
+$('saveDesign').onclick=()=>{document.querySelectorAll('[data-color]').forEach(x=>config.design[x.dataset.color]=x.value);config.design.opacity=+$('opacity').value;config.design.blur=+$('blur').value;save('デザイン設定を保存')};
+$('resetDesign').onclick=()=>{if(confirm('デザイン設定を初期値に戻しますか？')){config.design={...defaults.design};save('デザイン設定を初期化');renderDesign()}};
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({config,logs:JSON.parse(localStorage.getItem(LOG)||'[]')},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='talk-insight-admin-backup.json';a.click();URL.revokeObjectURL(a.href);log('管理設定をバックアップ');};
+$('importData').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.config)throw Error();config={...defaults,...d.config};save('バックアップから設定を復元');renderAll();alert('復元しました。')}catch(err){alert('バックアップファイルを読み込めません。')}e.target.value=''};
+$('resetData').onclick=()=>{if(confirm('管理設定を初期化します。続けますか？')&&prompt('確認のため RESET と入力してください')==='RESET'){localStorage.removeItem(KEY);localStorage.removeItem(LOG);config=structuredClone(defaults);save('管理データを初期化');renderAll();alert('初期化しました。')}};
+$('runDiagnostics').onclick=()=>{const tests=[['localStorage',(()=>{try{localStorage.setItem('__ti_test','1');localStorage.removeItem('__ti_test');return 'OK'}catch(e){return 'NG: '+e.message}})()],['Web Crypto',crypto?.subtle?'利用可能':'利用不可'],['共有API','未接続（バックエンド未設定）'],['管理設定',localStorage.getItem(KEY)?'保存データあり':'初期状態'],['ブラウザ',navigator.userAgent],['画面サイズ',innerWidth+' × '+innerHeight]];$('diagnostics').textContent=tests.map(x=>x[0]+': '+x[1]).join('\n');log('システム診断を実行')};
+$('loadDemo').onclick=()=>{if(confirm('テスト用の初期設定に戻しますか？')){config=structuredClone(defaults);save('テスト設定を読み込み');renderAll()}};
+$('addRelease').onclick=()=>{const v=$('version').value.trim(),t=$('releaseTitle').value.trim(),body=$('releaseBody').value.trim();if(!v||!t||!body){alert('バージョン・タイトル・更新内容を入力してください。');return}config.releases.unshift({version:v,title:t,body,date:new Date().toLocaleDateString('ja-JP')});save('更新履歴を追加');renderReleases();$('releaseTitle').value='';$('releaseBody').value=''};
+$('refreshLogs').onclick=renderLogs;
+$('changePassword').onclick=async()=>{const p=$('newPassword').value;if(p.length<12){alert('12文字以上にしてください。');return}localStorage.setItem(HASH,await digest(p));$('newPassword').value='';log('管理者パスワードを変更');alert('このブラウザの管理者パスワードを変更しました。')};
+
+async function apiGet(path){const base=localStorage.getItem(WORKER);if(!base)throw Error('Worker URLが未設定です');const started=performance.now();const res=await fetch(base.replace(/\/$/,'')+path,{cache:'no-store'});const data=await res.json();if(!res.ok||data.ok===false)throw Error(data.error||('HTTP '+res.status));return {data,ms:Math.round(performance.now()-started)}}
+async function refreshAnalytics(){try{const {data,ms}=await apiGet('/usage');const used=Number(data.used||0),limit=Number(data.limit||config.monthlyAiLimit||1000),pct=limit?Math.min(100,used/limit*100):0;$('usageNow').textContent=used.toLocaleString();$('usageLimit').textContent=limit.toLocaleString();$('usageRemaining').textContent=Math.max(0,limit-used).toLocaleString();$('usageMeter').style.width=pct+'%';$('usageCaption').textContent='月間上限の '+pct.toFixed(1)+'% を使用 · API応答 '+ms+' ms';$('analyticsUpdated').textContent='取得時刻：'+new Date().toLocaleString('ja-JP');$('aiUsageStatus').textContent=used+'/'+limit;$('opsHealth').textContent='Worker API：正常応答 · '+ms+' ms'; }catch(e){$('usageNow').textContent='取得失敗';$('usageCaption').textContent=e.message;$('opsHealth').textContent='Worker API：取得失敗 · '+e.message}}
+function renderControlFeatures(){$('controlFeatureList').innerHTML=Object.entries(config.features).map(([k,v])=>'<div class="item row"><b>'+k+'</b><label><input class="switch" type="checkbox" data-control-feature="'+k+'" '+(v?'checked':'')+'> <span class="status">'+(v?'ON':'OFF')+'</span></label></div>').join('');$('controlFeatureList').querySelectorAll('[data-control-feature]').forEach(x=>x.onchange=()=>{config.features[x.dataset.controlFeature]=x.checked;x.nextElementSibling.textContent=x.checked?'ON':'OFF'})}
+function renderAISettings(){$('aiEnabled').checked=config.aiEnabled!==false;$('monthlyAiLimit').value=Number(config.monthlyAiLimit||1000);$('aiEnabledStatus').textContent=config.aiEnabled===false?'OFF':'ON';const p=config.aiPreferences||defaults.aiPreferences;$('aiFocus').value=p.focus||'balanced';$('aiTone').value=p.tone||'standard';$('aiStrictness').value=p.strictness||'balanced';$('aiCustom').value=p.custom||''}
+async function runMonitor(){const lines=[];$('monitorApi').textContent='確認中';$('monitorKv').textContent='確認中';$('monitorLog').textContent='診断中…';try{const h=await apiGet('/health');lines.push('HEALTH: OK ('+h.ms+' ms)');$('monitorApi').textContent='ONLINE';$('monitorKv').textContent=h.data.kvConfigured?'CONFIGURED':'未設定';lines.push('KV binding: '+(h.data.kvConfigured?'CONFIGURED':'MISSING'));lines.push('Gemini secret: '+(h.data.geminiConfigured?'CONFIGURED':'MISSING'));lines.push('Admin secrets: '+(h.data.adminConfigured?'CONFIGURED':'MISSING'));$('aiSecretStatus').textContent=h.data.geminiConfigured?'CONFIGURED':'MISSING';$('monitorLatency').textContent=h.ms+' ms';const s=await apiGet('/settings');lines.push('SETTINGS API: OK ('+s.ms+' ms)');const u=await apiGet('/usage');lines.push('USAGE API: OK ('+u.ms+' ms)');lines.push('AI usage: '+u.data.used+'/'+u.data.limit);$('monitorLog').textContent=new Date().toLocaleString('ja-JP')+'\\n'+lines.join('\\n')}catch(e){$('monitorApi').textContent='ERROR';$('monitorLatency').textContent='--';lines.push('ERROR: '+e.message);$('monitorLog').textContent=new Date().toLocaleString('ja-JP')+'\\n'+lines.join('\\n')}}
+async function saveAISettings(){const limit=Number($('monthlyAiLimit').value);if(!Number.isInteger(limit)||limit<1||limit>1000){alert('月間上限は1〜1000の整数で入力してください');return}config.aiEnabled=$('aiEnabled').checked;config.monthlyAiLimit=limit;config.aiPreferences={focus:$('aiFocus').value,tone:$('aiTone').value,strictness:$('aiStrictness').value,custom:$('aiCustom').value.trim()};save('AI設定を保存');await remoteSave();renderAISettings();if($('apiStatus').textContent.startsWith('同期済み'))alert('AI設定を共有保存しました。');else alert('共有保存を確認できません。Worker URL・ログイン状態を確認してください。')}
+$('publishAll').onclick=async()=>{try{$('publishStatus').textContent='共有APIへ保存中…';await remoteSave();if($('apiStatus').textContent.startsWith('同期済み')){$('publishStatus').textContent='反映済み：共有設定APIへの保存に成功しました。';log('全設定を共有APIへ反映')}else{$('publishStatus').textContent='失敗：Worker URL・管理者ログインを確認してください。'}}catch(e){$('publishStatus').textContent='失敗：'+e.message;alert(e.message)}};
+$('refreshAnalytics').onclick=refreshAnalytics;$('runMonitor').onclick=runMonitor;$('saveControlFeatures').onclick=()=>{save('機能フラグを共有保存');remoteSave()};$('saveAISettings').onclick=saveAISettings;$('checkAI').onclick=async()=>{try{const {data}=await apiGet('/health');$('aiDiagnostic').textContent='Gemini Secret: '+(data.geminiConfigured?'設定済み':'未設定')+' / KV: '+(data.kvConfigured?'設定済み':'未設定');$('aiSecretStatus').textContent=data.geminiConfigured?'CONFIGURED':'MISSING'}catch(e){$('aiDiagnostic').textContent='診断失敗：'+e.message}};
+
+
+/* Secure operations, command palette and server backup */
+function authHeaders(){if(!remoteToken)throw Error('ログインし直してください');return {'Content-Type':'application/json','Authorization':'Bearer '+remoteToken}}
+async function adminRequest(path,method='GET',body){const base=localStorage.getItem(WORKER);if(!base)throw Error('Worker URL未設定');const res=await fetch(base.replace(/\/$/,'')+path,{method,headers:authHeaders(),...(body?{body:JSON.stringify(body)}:{})});const d=await res.json();if(!res.ok||d.ok===false)throw Error(d.error||('HTTP '+res.status));return d}
+function syncOpsUI(){if($('maintenanceToggle')){$('maintenanceToggle').checked=!!config.maintenanceMode;$('maintenanceMessage').value=config.maintenanceMessage||'';$('maintenanceStatus').textContent=config.maintenanceMode?'メンテナンス中（利用者画面に表示）':'通常稼働中'}} 
+async function saveOps(){config.maintenanceMode=$('maintenanceToggle').checked;config.maintenanceMessage=$('maintenanceMessage').value.trim()||defaults.maintenanceMessage;save('メンテナンス設定を保存');await remoteSave();syncOpsUI()}
+$('saveMaintenance').onclick=async()=>{try{await saveOps();alert('メンテナンス設定を保存しました。')}catch(e){alert(e.message)}};
+$('emergencyStop').onclick=async()=>{if(!confirm('緊急停止します。AI採点を停止し、利用者画面をメンテナンス表示にします。続けますか？'))return;config.aiEnabled=false;config.features['AI採点']=false;config.maintenanceMode=true;config.maintenanceMessage='緊急メンテナンス中です。復旧までしばらくお待ちください。';save('緊急停止を実行');await remoteSave();renderAISettings();syncOpsUI();alert('緊急停止設定を保存しました。')};
+$('resumeService').onclick=async()=>{if(!confirm('AI採点と通常表示を再開しますか？'))return;config.aiEnabled=true;config.features['AI採点']=true;config.maintenanceMode=false;save('サービスを再開');await remoteSave();renderAISettings();syncOpsUI();alert('再開設定を保存しました。')};
+$('serverBackup').onclick=async()=>{try{const d=await adminRequest('/admin/backup');const blob=new Blob([JSON.stringify(d.backup,null,2)],{type:'application/json'});const u=URL.createObjectURL(blob);const x=document.createElement('a');x.href=u;x.download='talk-insight-server-backup-'+new Date().toISOString().slice(0,10)+'.json';x.click();URL.revokeObjectURL(u);log('サーバーバックアップを書き出し')}catch(e){alert('サーバーバックアップ失敗：'+e.message)}};
+$('serverRestore').onclick=async()=>{const f=document.createElement('input');f.type='file';f.accept='application/json';f.onchange=async()=>{const file=f.files[0];if(!file)return;try{const b=JSON.parse(await file.text());if(!b.config||typeof b.config!=='object')throw Error('バックアップ形式が不正です');if(!confirm('サーバーの共有設定をこのバックアップで上書きしますか？'))return;config={...defaults,...b.config};await adminRequest('/admin/backup','POST',{settings:config});localStorage.setItem(KEY,JSON.stringify(config));renderAll();syncOpsUI();log('サーバーバックアップから復元');alert('共有設定を復元しました。')}catch(e){alert('復元失敗：'+e.message)}};f.click()};
+const commands=[['総合司令室','overview'],['分析・統計センター','analytics'],['リアルタイム監視室','monitor'],['完全機能制御','control'],['AI管理センター','ai'],['機能管理','features'],['採点エンジン','scoring'],['デザイン管理','design'],['データ管理・バックアップ','data'],['テストラボ','lab'],['更新管理','updates'],['操作ログ','logs'],['管理者設定','security']];
+let commandIndex=0,filteredCommands=commands;
+function renderCommands(){const q=$('commandSearch').value.toLowerCase();filteredCommands=commands.filter(x=>x[0].toLowerCase().includes(q));commandIndex=0;$('commandResults').innerHTML=filteredCommands.map((x,n)=>'<button class="commandOption '+(n===0?'selected':'')+'" data-command="'+x[1]+'">⌁　'+x[0]+'</button>').join('')||'<p class="muted">該当する機能がありません</p>'; $('commandResults').querySelectorAll('[data-command]').forEach(b=>b.onclick=()=>goCommand(b.dataset.command))}
+function goCommand(p){page=p;document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===p));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+p));$('commandPalette').classList.add('hidden')}
+function openPalette(){$('commandPalette').classList.remove('hidden');$('commandSearch').value='';renderCommands();$('commandSearch').focus()}
+$('closePalette').onclick=()=>$('commandPalette').classList.add('hidden');$('commandSearch').oninput=renderCommands;
+document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPalette()}if(e.key==='Escape')$('commandPalette').classList.add('hidden');if(!$('commandPalette').classList.contains('hidden')&&['ArrowDown','ArrowUp','Enter'].includes(e.key)){e.preventDefault();const els=[...$('commandResults').querySelectorAll('[data-command]')];if(!els.length)return;if(e.key==='ArrowDown')commandIndex=(commandIndex+1)%els.length;if(e.key==='ArrowUp')commandIndex=(commandIndex-1+els.length)%els.length;els.forEach((x,n)=>x.classList.toggle('selected',n===commandIndex));if(e.key==='Enter')goCommand(els[commandIndex].dataset.command)}});
+const oldRenderAll=renderAll;
+
+const renderAllOriginal=renderAll;
+renderAll=function(){renderAllOriginal();syncOpsUI()};
+renderAll();
+if(sessionStorage.getItem('ti-admin-auth')==='1'){refreshAnalytics();runMonitor()}
+
+async function refreshFeedbackInbox(){
+ const box=$('feedbackInbox'),status=$('feedbackInboxStatus');
+ const base=localStorage.getItem(WORKER)||'https://talk-insight-api.kouei20130525.workers.dev';
+ const token=remoteToken||sessionStorage.getItem('ti-admin-token');
+ if(!token){status.textContent='サーバー認証が必要です';box.textContent='Worker URLを設定して管理者ログインしてください。';return}
+ status.textContent='取得中…';box.textContent='読み込み中…';
+ try{
+  const res=await fetch(base.replace(/\/$/,'')+'/admin/feedback',{headers:{Authorization:'Bearer '+token}});
+  const data=await res.json();if(!res.ok||!data.ok)throw Error(data.error||'取得できませんでした');
+  status.textContent=data.items.length+'件';const items=Array.isArray(data.items)?data.items:[];$('feedbackTotal').textContent=items.length.toLocaleString();$('feedbackBugs').textContent=items.filter(x=>/不具合|bug|error/i.test(String(x.type||''))).length.toLocaleString();$('feedbackIdeas').textContent=items.filter(x=>/提案|要望|feature|suggest|request/i.test(String(x.type||''))).length.toLocaleString();
+  if(!data.items.length){box.innerHTML='<div class="item muted">まだフィードバックは届いていません。</div>';return}
+  box.innerHTML=data.items.map(x=>{const state=['未確認','確認済み','確認中','対応方針決定','対応中','対応完了','見送り'].includes(x.status)?x.status:'未確認';const versionLabel=x.version==='1.0.5'?'1.0.5（旧記録・実際の版は不明）':(x.version||'不明');return '<article class="item"><div class="row" style="justify-content:space-between"><b>'+escapeFeedback(x.type)+'</b><small class="muted">'+new Date(x.createdAt).toLocaleString('ja-JP')+'</small></div><p style="white-space:pre-wrap;overflow-wrap:anywhere">'+escapeFeedback(x.message)+'</p><small class="muted">Version '+escapeFeedback(versionLabel)+' · '+escapeFeedback(x.page||'')+'</small><div class="row" style="gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap"><label class="muted" style="font-size:11px">管理状態</label><select data-feedback-status="${escapeFeedback(x.id)}" style="max-width:150px;padding:8px 10px;border:1px solid #b9cce2;border-radius:9px;background:#fff;color:#17324f"><option value="未確認" '+(state==='未確認'?'selected':'')+'>未確認</option><option value="確認中" '+(state==='確認中'?'selected':'')+'>確認中</option><option value="対応方針決定" '+(state==='対応方針決定'?'selected':'')+'>対応方針決定</option><option value="対応中" '+(state==='対応中'?'selected':'')+'>対応中</option><option value="対応完了" '+(state==='対応完了'?'selected':'')+'>対応完了</option><option value="見送り" '+(state==='見送り'?'selected':'')+'>見送り</option></select><button class="btn" type="button" data-feedback-save="' + escapeFeedback(x.id) + '">状態を保存</button><small class="muted" data-feedback-result></small></div><div style="margin-top:12px"><label class="muted" style="font-size:11px">投稿者への返信（500文字以内・本人だけに表示）</label><textarea data-feedback-reply maxlength="500" rows="3" placeholder="確認結果や対応方針を投稿者へ伝えます。" style="width:100%;margin-top:6px;padding:10px;border:1px solid #b9cce2;border-radius:10px">' + escapeFeedback(x.reply||'') + '</textarea><div class="row" style="margin-top:8px;gap:8px"><button class="btn primary" type="button" data-feedback-reply-save="' + escapeFeedback(x.id) + '">返信を保存</button><small class="muted" data-feedback-reply-result></small></div></div></article>'}).join('');
+   box.querySelectorAll('[data-feedback-save]').forEach(button=>button.addEventListener('click',async()=>{const card=button.closest('article'),select=card?.querySelector('[data-feedback-status]'),result=card?.querySelector('[data-feedback-result]');if(!select)return;button.disabled=true;if(result)result.textContent='保存中…';try{const tokenNow=remoteToken||sessionStorage.getItem('ti-admin-token');const response=await fetch(base.replace(/\/$/,'')+'/admin/feedback',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tokenNow},body:JSON.stringify({id:button.dataset.feedbackSave,status:select.value})});const saved=await response.json();if(!response.ok||!saved.ok)throw Error(saved.error||'保存できませんでした');if(result)result.textContent='保存しました';}catch(error){if(result)result.textContent=error.message||'保存に失敗しました';}finally{button.disabled=false;}}));
+   box.querySelectorAll('[data-feedback-reply-save]').forEach(button=>button.addEventListener('click',async()=>{const card=button.closest('article'),field=card?.querySelector('[data-feedback-reply]'),result=card?.querySelector('[data-feedback-reply-result]');if(!field)return;const reply=field.value.trim();if(reply.length>500){if(result)result.textContent='500文字以内で入力してください';return}button.disabled=true;if(result)result.textContent='保存中…';try{const tokenNow=remoteToken||sessionStorage.getItem('ti-admin-token');const response=await fetch(base.replace(/\/$/,'')+'/admin/feedback',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tokenNow},body:JSON.stringify({id:button.dataset.feedbackReplySave,reply})});const saved=await response.json();if(!response.ok||!saved.ok)throw Error(saved.error||'保存できませんでした');if(result)result.textContent='返信を保存しました';}catch(error){if(result)result.textContent=error.message||'返信の保存に失敗しました';}finally{button.disabled=false;}}));
+ }catch(e){status.textContent='取得失敗';box.textContent=e.message}
+}
+function escapeFeedback(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('refreshFeedback')?.addEventListener('click',refreshFeedbackInbox);$('refreshOpsStats')?.addEventListener('click',()=>{refreshAnalytics();refreshFeedbackInbox()});
+</script></body></html>
