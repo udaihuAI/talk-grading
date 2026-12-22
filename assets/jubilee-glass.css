@@ -851,3 +851,298 @@ body.ti-talk-ready .modal-box{
 :root[data-theme="dark"] body.ti-talk-ready .stair[aria-pressed="true"]{background:#BBD9FF;color:#071A3B}
 :root[data-theme="dark"] body.ti-talk-ready .sub,
 :root[data-theme="dark"] body.ti-talk-ready .tag{color:#BBD9FF}
+
+
+/* Beta 1.3.0 — Jubilee Glass secondary pages */
+body.ti-help,body.ti-updates,body.ti-privacy,body.ti-credits,body.ti-ura-privacy{
+  --ti-page-bg:#F4F8FF;--ti-page-ink:#071A3B;--ti-page-muted:#405675;
+  --ti-page-line:rgba(40,105,199,.17);--ti-page-surface:rgba(255,255,255,.82);
+  color:var(--ti-page-ink);
+  background:
+    radial-gradient(ellipse at 8% -8%,rgba(187,217,255,.52),transparent 39%),
+    radial-gradient(ellipse at 94% 7%,rgba(40,105,199,.11),transparent 34%),
+    var(--ti-page-bg)
+}
+body.ti-help .wrap,body.ti-updates .wrap,body.ti-privacy .wrap,
+body.ti-credits .wrap,body.ti-ura-privacy .wrap{
+  max-width:1040px;margin:0 auto;padding:clamp(16px,3vw,30px) clamp(14px,3vw,26px) 56px
+}
+body.ti-help .top,body.ti-updates .top,body.ti-privacy .top,
+body.ti-credits .top,body.ti-ura-privacy .top{
+  border-bottom:1px solid var(--ti-page-line);padding-bottom:15px;margin-bottom:22px
+}
+body.ti-help .brand,body.ti-updates .brand,body.ti-privacy .brand,
+body.ti-credits .brand,body.ti-ura-privacy .brand{
+  color:#174B9B;letter-spacing:1.7px;font-weight:850
+}
+body.ti-help .nav a,body.ti-updates .nav a,body.ti-privacy a,
+body.ti-credits a,body.ti-ura-privacy a{color:#174B9B;text-underline-offset:3px}
+body.ti-help .hero,body.ti-updates .hero,body.ti-privacy .hero,
+body.ti-credits .hero,body.ti-ura-privacy .hero{
+  padding:clamp(22px,4vw,38px);border:1px solid rgba(255,255,255,.9);
+  border-radius:24px;background:linear-gradient(118deg,rgba(255,255,255,.9),rgba(226,239,255,.76));
+  box-shadow:inset 0 1px #fff,0 16px 40px rgba(7,26,59,.065);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+}
+body.ti-help .kicker,body.ti-updates .kicker,body.ti-privacy .kicker,
+body.ti-credits .kicker,body.ti-ura-privacy .kicker,
+body.ti-credits .eyebrow{color:#2869C7;letter-spacing:1.6px}
+body.ti-help .hero h1,body.ti-updates .hero h1,body.ti-privacy .hero h1,
+body.ti-credits .hero h1,body.ti-ura-privacy .hero h1{color:#071A3B;letter-spacing:-.025em}
+body.ti-help .hero p,body.ti-updates .hero p,body.ti-privacy .hero p,
+body.ti-credits .hero p,body.ti-ura-privacy .hero p{color:#405675;line-height:1.85}
+body.ti-help .section,body.ti-privacy .section,body.ti-ura-privacy .section{
+  padding:clamp(17px,2.5vw,24px);margin:15px 0;border:1px solid var(--ti-page-line);
+  border-radius:18px;background:var(--ti-page-surface);
+  box-shadow:inset 0 1px rgba(255,255,255,.9),0 9px 25px rgba(7,26,59,.04)
+}
+body.ti-help .section h2,body.ti-privacy .section h2,
+body.ti-ura-privacy .section h2{color:#174B9B;line-height:1.5}
+body.ti-help p,body.ti-privacy p,body.ti-ura-privacy p,
+body.ti-help li,body.ti-privacy li,body.ti-ura-privacy li{
+  color:#314B6A;line-height:1.9
+}
+body.ti-help .step{
+  border-bottom-color:rgba(40,105,199,.14);padding:16px 2px;gap:15px
+}
+body.ti-help .num{
+  color:#174B9B;background:#E5F0FF;border:1px solid rgba(40,105,199,.16);
+  border-radius:11px;min-width:39px;height:39px;display:grid;place-items:center
+}
+body.ti-help .step b{color:#174B9B}
+body.ti-help .tip,body.ti-privacy .notice,body.ti-ura-privacy .notice{
+  color:#23486F;background:linear-gradient(120deg,rgba(187,217,255,.34),rgba(226,239,255,.62));
+  border:1px solid rgba(40,105,199,.2);border-radius:14px;padding:15px 17px;line-height:1.85
+}
+body.ti-help .faq-item{
+  border:1px solid rgba(40,105,199,.17);border-radius:14px;
+  background:rgba(255,255,255,.76);margin:9px 0;overflow:hidden
+}
+body.ti-help .faq-item summary{color:#174B9B;padding:15px 17px;line-height:1.7}
+body.ti-help .faq-answer{color:#314B6A;padding:0 17px 17px;line-height:1.9}
+body.ti-updates .list{
+  display:grid;gap:10px;margin-top:17px
+}
+body.ti-updates .item{
+  display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:start;gap:15px;
+  padding:17px 19px;border:1px solid var(--ti-page-line);border-radius:16px;
+  background:var(--ti-page-surface);box-shadow:0 7px 20px rgba(7,26,59,.04)
+}
+body.ti-updates .date{color:#526783;font-variant-numeric:tabular-nums;font-weight:700}
+body.ti-updates .name{color:#17385F;line-height:1.75;font-weight:750}
+body.ti-updates .desc{color:#526783;margin-top:5px}
+body.ti-updates .tag{
+  color:#174B9B;background:#E5F0FF;border:1px solid rgba(40,105,199,.18);
+  border-radius:99px;padding:4px 9px;letter-spacing:.7px
+}
+body.ti-privacy .policy-tabs{
+  position:sticky;top:8px;z-index:3;padding:7px;border:1px solid var(--ti-page-line);
+  border-radius:15px;background:rgba(244,248,255,.9);backdrop-filter:blur(15px);
+  box-shadow:0 8px 20px rgba(7,26,59,.06)
+}
+body.ti-privacy .policy-tab{
+  color:#405675;border-radius:10px;padding:11px 15px
+}
+body.ti-privacy .policy-tab.is-active{
+  color:#fff;background:linear-gradient(115deg,#174B9B,#2869C7);
+  box-shadow:0 5px 14px rgba(23,75,155,.18)
+}
+body.ti-privacy .content{
+  margin-top:16px;padding:clamp(18px,3vw,30px);border:1px solid var(--ti-page-line);
+  border-radius:20px;background:var(--ti-page-surface);box-shadow:0 12px 32px rgba(7,26,59,.05)
+}
+body.ti-privacy .date,body.ti-ura-privacy .date{color:#526783}
+body.ti-privacy h3,body.ti-ura-privacy h3{color:#174B9B;line-height:1.6}
+body.ti-credits .section{margin:26px 0}
+body.ti-credits .section-head h2{color:#174B9B}
+body.ti-credits .section-head>p{color:#526783}
+body.ti-credits .glass{
+  border:1px solid var(--ti-page-line);border-radius:18px;
+  background:var(--ti-page-surface);box-shadow:inset 0 1px #fff,0 10px 26px rgba(7,26,59,.05);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+}
+body.ti-credits .project,body.ti-credits .tech,body.ti-credits .design-card,
+body.ti-credits .info-list,body.ti-credits .notice{padding:19px}
+body.ti-credits .tech-name,body.ti-credits .design-card h3,
+body.ti-credits .project strong{color:#174B9B}
+body.ti-credits .tech-role,body.ti-credits .info-row{color:#23486F}
+body.ti-credits .tech-desc,body.ti-credits .design-card p,
+body.ti-credits .project p,body.ti-credits .section-head>p{color:#405675;line-height:1.85}
+body.ti-credits .swatch{border:1px solid rgba(7,26,59,.13);box-shadow:0 3px 9px rgba(7,26,59,.08)}
+body.ti-credits .footer{border-top-color:var(--ti-page-line);color:#526783}
+body.ti-ura-privacy .content{
+  padding:clamp(18px,3vw,30px);border:1px solid var(--ti-page-line);
+  border-radius:20px;background:var(--ti-page-surface);box-shadow:0 12px 32px rgba(7,26,59,.05)
+}
+body.ti-ura-privacy .joke{
+  color:#174B9B;background:rgba(226,239,255,.7);border-left:3px solid #2869C7;
+  border-radius:0 12px 12px 0;padding:12px 15px;line-height:1.8
+}
+body.ti-help a:focus-visible,body.ti-updates a:focus-visible,
+body.ti-privacy button:focus-visible,body.ti-credits a:focus-visible,
+body.ti-ura-privacy a:focus-visible{outline:3px solid #2869C7;outline-offset:3px;border-radius:5px}
+@media(max-width:680px){
+  body.ti-updates .item{grid-template-columns:1fr auto;gap:6px 10px;padding:15px}
+  body.ti-updates .date{grid-column:1/-1;font-size:.82rem}
+  body.ti-updates .info{min-width:0}
+  body.ti-updates .tag{align-self:start}
+  body.ti-help .section,body.ti-privacy .section,body.ti-ura-privacy .section{padding:16px}
+  body.ti-credits .tech-grid,body.ti-credits .design-grid{grid-template-columns:1fr}
+  body.ti-privacy .policy-tabs{top:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  body.ti-help *,body.ti-updates *,body.ti-privacy *,body.ti-credits *,body.ti-ura-privacy *{scroll-behavior:auto!important;transition:none!important}
+}
+/* Dark mode: use solid-enough navy surfaces and high-contrast text. */
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) body.ti-help,
+  :root:not([data-theme="light"]) body.ti-updates,
+  :root:not([data-theme="light"]) body.ti-privacy,
+  :root:not([data-theme="light"]) body.ti-credits,
+  :root:not([data-theme="light"]) body.ti-ura-privacy{
+    --ti-page-bg:#071A3B;--ti-page-ink:#F4F8FF;--ti-page-muted:#C4D6EB;
+    --ti-page-line:rgba(187,217,255,.18);--ti-page-surface:rgba(16,39,72,.96);
+    color:#F4F8FF;background:radial-gradient(ellipse at 10% 0%,rgba(40,105,199,.23),transparent 40%),#071A3B
+  }
+  :root:not([data-theme="light"]) body.ti-help .hero,
+  :root:not([data-theme="light"]) body.ti-updates .hero,
+  :root:not([data-theme="light"]) body.ti-privacy .hero,
+  :root:not([data-theme="light"]) body.ti-credits .hero,
+  :root:not([data-theme="light"]) body.ti-ura-privacy .hero{
+    background:linear-gradient(120deg,rgba(20,48,84,.98),rgba(13,34,64,.97));
+    border-color:rgba(187,217,255,.2);box-shadow:0 14px 35px rgba(0,0,0,.2)
+  }
+  :root:not([data-theme="light"]) body.ti-help .hero h1,
+  :root:not([data-theme="light"]) body.ti-updates .hero h1,
+  :root:not([data-theme="light"]) body.ti-privacy .hero h1,
+  :root:not([data-theme="light"]) body.ti-credits .hero h1,
+  :root:not([data-theme="light"]) body.ti-ura-privacy .hero h1{color:#F4F8FF}
+  :root:not([data-theme="light"]) body.ti-help .hero p,
+  :root:not([data-theme="light"]) body.ti-updates .hero p,
+  :root:not([data-theme="light"]) body.ti-privacy .hero p,
+  :root:not([data-theme="light"]) body.ti-credits .hero p,
+  :root:not([data-theme="light"]) body.ti-ura-privacy .hero p,
+  :root:not([data-theme="light"]) body.ti-help p,
+  :root:not([data-theme="light"]) body.ti-privacy p,
+  :root:not([data-theme="light"]) body.ti-ura-privacy p,
+  :root:not([data-theme="light"]) body.ti-help li,
+  :root:not([data-theme="light"]) body.ti-privacy li,
+  :root:not([data-theme="light"]) body.ti-ura-privacy li{color:#C4D6EB}
+  :root:not([data-theme="light"]) body.ti-help .section,
+  :root:not([data-theme="light"]) body.ti-privacy .section,
+  :root:not([data-theme="light"]) body.ti-ura-privacy .section,
+  :root:not([data-theme="light"]) body.ti-privacy .content,
+  :root:not([data-theme="light"]) body.ti-ura-privacy .content,
+  :root:not([data-theme="light"]) body.ti-credits .glass{
+    background:rgba(16,39,72,.96);border-color:rgba(187,217,255,.18);
+    box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.05)
+  }
+  :root:not([data-theme="light"]) body.ti-help .section h2,
+  :root:not([data-theme="light"]) body.ti-privacy .section h2,
+  :root:not([data-theme="light"]) body.ti-ura-privacy .section h2,
+  :root:not([data-theme="light"]) body.ti-privacy h3,
+  :root:not([data-theme="light"]) body.ti-ura-privacy h3,
+  :root:not([data-theme="light"]) body.ti-credits .section-head h2,
+  :root:not([data-theme="light"]) body.ti-credits .tech-name,
+  :root:not([data-theme="light"]) body.ti-credits .design-card h3,
+  :root:not([data-theme="light"]) body.ti-credits .project strong{color:#BBD9FF}
+  :root:not([data-theme="light"]) body.ti-updates .item{
+    background:rgba(16,39,72,.96);border-color:rgba(187,217,255,.18);
+    box-shadow:0 10px 26px rgba(0,0,0,.18)
+  }
+  :root:not([data-theme="light"]) body.ti-updates .name,
+  :root:not([data-theme="light"]) body.ti-credits .tech-role,
+  :root:not([data-theme="light"]) body.ti-credits .info-row{color:#E2EEFC}
+  :root:not([data-theme="light"]) body.ti-updates .date,
+  :root:not([data-theme="light"]) body.ti-updates .desc,
+  :root:not([data-theme="light"]) body.ti-credits .tech-desc,
+  :root:not([data-theme="light"]) body.ti-credits .design-card p,
+  :root:not([data-theme="light"]) body.ti-credits .project p{color:#C4D6EB}
+  :root:not([data-theme="light"]) body.ti-help .faq-item{
+    background:#102B4D;border-color:rgba(187,217,255,.18)
+  }
+  :root:not([data-theme="light"]) body.ti-help .faq-item summary,
+  :root:not([data-theme="light"]) body.ti-help .faq-answer{color:#D4E7FF}
+  :root:not([data-theme="light"]) body.ti-help .tip,
+  :root:not([data-theme="light"]) body.ti-privacy .notice,
+  :root:not([data-theme="light"]) body.ti-ura-privacy .notice,
+  :root:not([data-theme="light"]) body.ti-ura-privacy .joke{
+    color:#D4E7FF;background:rgba(31,66,110,.7);border-color:rgba(187,217,255,.2)
+  }
+  :root:not([data-theme="light"]) body.ti-privacy .policy-tabs{
+    background:rgba(10,29,54,.96);border-color:rgba(187,217,255,.2)
+  }
+  :root:not([data-theme="light"]) body.ti-privacy .policy-tab{color:#C4D6EB}
+  :root:not([data-theme="light"]) body.ti-privacy .policy-tab.is-active{color:#071A3B;background:#BBD9FF}
+  :root:not([data-theme="light"]) body.ti-help .brand,
+  :root:not([data-theme="light"]) body.ti-updates .brand,
+  :root:not([data-theme="light"]) body.ti-privacy .brand,
+  :root:not([data-theme="light"]) body.ti-credits .brand,
+  :root:not([data-theme="light"]) body.ti-ura-privacy .brand,
+  :root:not([data-theme="light"]) body.ti-help .nav a,
+  :root:not([data-theme="light"]) body.ti-updates .nav a,
+  :root:not([data-theme="light"]) body.ti-privacy a,
+  :root:not([data-theme="light"]) body.ti-credits a,
+  :root:not([data-theme="light"]) body.ti-ura-privacy a{color:#9BC7FF}
+}
+:root[data-theme="dark"] body.ti-help,
+:root[data-theme="dark"] body.ti-updates,
+:root[data-theme="dark"] body.ti-privacy,
+:root[data-theme="dark"] body.ti-credits,
+:root[data-theme="dark"] body.ti-ura-privacy{
+  --ti-page-bg:#071A3B;--ti-page-ink:#F4F8FF;--ti-page-muted:#C4D6EB;
+  --ti-page-line:rgba(187,217,255,.18);--ti-page-surface:rgba(16,39,72,.96);
+  color:#F4F8FF;background:radial-gradient(ellipse at 10% 0%,rgba(40,105,199,.23),transparent 40%),#071A3B
+}
+:root[data-theme="dark"] body.ti-help .hero,
+:root[data-theme="dark"] body.ti-updates .hero,
+:root[data-theme="dark"] body.ti-privacy .hero,
+:root[data-theme="dark"] body.ti-credits .hero,
+:root[data-theme="dark"] body.ti-ura-privacy .hero{
+  background:linear-gradient(120deg,rgba(20,48,84,.98),rgba(13,34,64,.97));border-color:rgba(187,217,255,.2)
+}
+:root[data-theme="dark"] body.ti-help .hero h1,
+:root[data-theme="dark"] body.ti-updates .hero h1,
+:root[data-theme="dark"] body.ti-privacy .hero h1,
+:root[data-theme="dark"] body.ti-credits .hero h1,
+:root[data-theme="dark"] body.ti-ura-privacy .hero h1{color:#F4F8FF}
+:root[data-theme="dark"] body.ti-help .section,
+:root[data-theme="dark"] body.ti-privacy .section,
+:root[data-theme="dark"] body.ti-ura-privacy .section,
+:root[data-theme="dark"] body.ti-privacy .content,
+:root[data-theme="dark"] body.ti-ura-privacy .content,
+:root[data-theme="dark"] body.ti-credits .glass{background:rgba(16,39,72,.96);border-color:rgba(187,217,255,.18)}
+:root[data-theme="dark"] body.ti-help p,
+:root[data-theme="dark"] body.ti-privacy p,
+:root[data-theme="dark"] body.ti-ura-privacy p,
+:root[data-theme="dark"] body.ti-help li,
+:root[data-theme="dark"] body.ti-privacy li,
+:root[data-theme="dark"] body.ti-ura-privacy li{color:#C4D6EB}
+:root[data-theme="dark"] body.ti-help .section h2,
+:root[data-theme="dark"] body.ti-privacy .section h2,
+:root[data-theme="dark"] body.ti-ura-privacy .section h2,
+:root[data-theme="dark"] body.ti-privacy h3,
+:root[data-theme="dark"] body.ti-ura-privacy h3,
+:root[data-theme="dark"] body.ti-credits .section-head h2,
+:root[data-theme="dark"] body.ti-credits .tech-name,
+:root[data-theme="dark"] body.ti-credits .design-card h3{color:#BBD9FF}
+:root[data-theme="dark"] body.ti-updates .item{background:rgba(16,39,72,.96);border-color:rgba(187,217,255,.18)}
+:root[data-theme="dark"] body.ti-updates .name{color:#E2EEFC}
+:root[data-theme="dark"] body.ti-updates .date,
+:root[data-theme="dark"] body.ti-updates .desc{color:#C4D6EB}
+:root[data-theme="dark"] body.ti-help .faq-item{background:#102B4D;border-color:rgba(187,217,255,.18)}
+:root[data-theme="dark"] body.ti-help .faq-item summary,
+:root[data-theme="dark"] body.ti-help .faq-answer{color:#D4E7FF}
+:root[data-theme="dark"] body.ti-privacy .policy-tabs{background:rgba(10,29,54,.96);border-color:rgba(187,217,255,.2)}
+:root[data-theme="dark"] body.ti-privacy .policy-tab{color:#C4D6EB}
+:root[data-theme="dark"] body.ti-privacy .policy-tab.is-active{color:#071A3B;background:#BBD9FF}
+:root[data-theme="dark"] body.ti-help .brand,
+:root[data-theme="dark"] body.ti-updates .brand,
+:root[data-theme="dark"] body.ti-privacy .brand,
+:root[data-theme="dark"] body.ti-credits .brand,
+:root[data-theme="dark"] body.ti-ura-privacy .brand,
+:root[data-theme="dark"] body.ti-help .nav a,
+:root[data-theme="dark"] body.ti-updates .nav a,
+:root[data-theme="dark"] body.ti-privacy a,
+:root[data-theme="dark"] body.ti-credits a,
+:root[data-theme="dark"] body.ti-ura-privacy a{color:#9BC7FF}
