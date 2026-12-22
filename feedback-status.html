@@ -66,7 +66,7 @@ const api='https://talk-insight-api.kouei20130525.workers.dev';
 const steps=['未確認','確認中','対応方針決定','対応中','対応完了'];
 const descriptions=['受付データを登録しました。','担当者が内容を確認しています。','対応する内容と方法を検討しています。','改善・修正などの作業を進めています。','対応が完了しました。'];
 function render(data){
- const current=steps.indexOf(data.status);
+ const current=steps.indexOf(data.status==='確認済み'?'確認中':data.status);
  const isDeclined=data.status==='見送り';
  result.replaceChildren();
  const summary=document.createElement('div');summary.className='summary';
